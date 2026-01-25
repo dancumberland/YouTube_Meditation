@@ -44,6 +44,32 @@ def parse_vtt_timestamp(timestamp):
 
     return total_seconds
 
+def parse_json_transcript(json_path):
+    """Parse JSON transcript file from youtube-transcript-api.
+
+    Returns list of dicts: [{"start": 12.5, "end": 18.2, "text": "hello world"}, ...]
+    """
+    with open(json_path, 'r', encoding='utf-8') as f:
+        raw_segments = json.load(f)
+
+    segments = []
+
+    for seg in raw_segments:
+        start = seg['start']
+        duration = seg['duration']
+        end = start + duration
+        text = seg['text']
+
+        segments.append({
+            'start': start,
+            'end': end,
+            'duration': duration,
+            'text': text,
+            'word_count': len(text.split())
+        })
+
+    return segments
+
 def parse_vtt_file(vtt_path):
     """Parse VTT caption file and extract timestamped segments.
 
@@ -114,7 +140,7 @@ def calculate_pauses(segments):
 
     return pauses
 
-def analyze_video(video_id, vtt_path, info_path):
+def analyze_video(video_id, transcript_path, info_path):
     """Analyze timing for a single video."""
     print(f"\n{'='*60}")
     print(f"Analyzing: {video_id}")
@@ -137,8 +163,12 @@ def analyze_video(video_id, vtt_path, info_path):
             print(f"Channel: {metadata['channel']}")
             print(f"Views: {metadata['views']:,}\n")
 
-    # Parse captions
-    segments = parse_vtt_file(vtt_path)
+    # Parse captions - support both JSON and VTT formats
+    if transcript_path.suffix == '.json':
+        segments = parse_json_transcript(transcript_path)
+    else:
+        segments = parse_vtt_file(transcript_path)
+
     pauses = calculate_pauses(segments)
 
     # Calculate statistics
@@ -326,26 +356,30 @@ def main():
     print("MEDITATION TIMING ANALYSIS")
     print("="*60)
 
-    # Find all VTT files
+    # Find all transcript files (JSON or VTT)
+    json_files = list(TRANSCRIPTS_DIR.glob("*.json"))
     vtt_files = list(TRANSCRIPTS_DIR.glob("*.vtt"))
+    transcript_files = json_files + vtt_files
 
-    if not vtt_files:
-        print("\n✗ No VTT files found in transcripts directory")
+    if not transcript_files:
+        print("\n✗ No transcript files found in transcripts directory")
         print(f"  Expected location: {TRANSCRIPTS_DIR}")
-        print("\nPlease run download_videos.py first.")
+        print("\nPlease run extract_transcripts.py first.")
         return
 
-    print(f"\nFound {len(vtt_files)} caption files")
+    print(f"\nFound {len(transcript_files)} transcript files")
+    print(f"  JSON: {len(json_files)}")
+    print(f"  VTT: {len(vtt_files)}")
 
     results = []
 
-    for vtt_path in vtt_files:
+    for transcript_path in transcript_files:
         # Extract video ID from filename
-        video_id = vtt_path.stem
+        video_id = transcript_path.stem
         info_path = DOWNLOADS_DIR / f"{video_id}.info.json"
 
         try:
-            result = analyze_video(video_id, vtt_path, info_path)
+            result = analyze_video(video_id, transcript_path, info_path)
             results.append(result)
 
             # Save individual analysis

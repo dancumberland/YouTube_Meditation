@@ -296,3 +296,39 @@
 **Recommendation**: Proceed with content creation using provided frameworks
 
 **Last Updated**: January 25, 2026
+
+## Pipeline: Dan-As-Teacher (Option 11)
+
+**Location:** `research/timing/pipeline/`
+
+**Purpose:** 5-agent pipeline for creating meditation scripts that sound like Dan teaching (not generic AI meditation)
+
+**Key Innovation:** Dan-As-Student model - "What would Dan teach if he practiced meditation for 6 months as a fellow practitioner?"
+
+### Quick Links
+
+- **Architecture:** `research/timing/pipeline/DAN_TEACHER_PIPELINE.md`
+- **Agent Prompts:** `research/timing/pipeline/agents/` (6 prompt files)
+- **How to Run:** `research/timing/pipeline/workflow/ORCHESTRATION_GUIDE.md`
+
+### The 5 Agents
+
+1. **Agent 1A:** Dan's Teaching Voice Researcher - Extracts Dan's actual teaching patterns
+2. **Agent 1B:** Meditation Practice Researcher - Filters expert content through Dan's values
+3. **Agent 2:** Opening Teacher - Writes 2-min opening in Dan's teaching voice
+4. **Agent 3:** Meditation Guide - Writes 6-min body work (expert techniques + Dan's voice)
+5. **Agent 4:** Integration Teacher - Writes 2-min closing with meaning-making
+6. **Agent 5:** Quality Gate - 3-tier validation (timing + voice + effectiveness)
+
+### Expected Timeline
+
+- **First script:** 2-3 hours (agents learning)
+- **Tenth script:** 30-45 minutes (muscle memory built)
+
+### Status
+
+- Pipeline documentation complete
+- Ready for first production test
+- Voice generation setup pending (11 Labs)
+
+**Session log:** `.claude/sessions/20260125_option11_pipeline.md`
