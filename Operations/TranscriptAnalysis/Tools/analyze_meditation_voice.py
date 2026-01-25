@@ -230,3 +230,153 @@ def main():
 
 if __name__ == '__main__':
     main()
+
+def analyze_timing_from_srt(srt_path):
+    """
+    Extract precise timing and pacing metrics from SRT timestamps.
+    SRT format includes exact timing: 00:00:00,000 --> 00:00:03,500
+    """
+    import re
+    
+    with open(srt_path, 'r', encoding='utf-8') as f:
+        content = f.read()
+    
+    blocks = content.strip().split('\n\n')
+    
+    timing_data = {
+        'total_duration': 0,
+        'phrase_durations': [],
+        'pause_durations': [],
+        'words_per_minute': 0,
+        'avg_phrase_length': 0,
+        'silence_percentage': 0
+    }
+    
+    previous_end_time = None
+    word_count = 0
+    
+    for block in blocks:
+        lines = block.split('\n')
+        
+        # Find timestamp line (format: 00:00:00,000 --> 00:00:03,500)
+        timestamp_line = None
+        text_content = []
+        
+        for line in lines:
+            if '-->' in line:
+                timestamp_line = line
+            elif line.strip() and not re.match(r'^\d+$', line.strip()):
+                # This is text content
+                text_content.append(line.strip())
+        
+        if not timestamp_line or not text_content:
+            continue
+        
+        # Parse timestamps
+        match = re.match(r'(\d{2}):(\d{2}):(\d{2}),(\d{3})\s*-->\s*(\d{2}):(\d{2}):(\d{2}),(\d{3})', timestamp_line)
+        if match:
+            # Start time
+            start_h, start_m, start_s, start_ms = map(int, match.groups()[:4])
+            start_time = start_h * 3600 + start_m * 60 + start_s + start_ms / 1000
+            
+            # End time
+            end_h, end_m, end_s, end_ms = map(int, match.groups()[4:])
+            end_time = end_h * 3600 + end_m * 60 + end_s + end_ms / 1000
+            
+            # Calculate phrase duration
+            phrase_duration = end_time - start_time
+            timing_data['phrase_durations'].append(phrase_duration)
+            
+            # Calculate pause (silence) before this phrase
+            if previous_end_time is not None:
+                pause = start_time - previous_end_time
+                if pause > 0:
+                    timing_data['pause_durations'].append(pause)
+            
+            # Count words in this phrase
+            text = ' '.join(text_content)
+            words = len(text.split())
+            word_count += words
+            
+            previous_end_time = end_time
+            timing_data['total_duration'] = end_time
+    
+    # Calculate averages
+    if timing_data['phrase_durations']:
+        timing_data['avg_phrase_length'] = sum(timing_data['phrase_durations']) / len(timing_data['phrase_durations'])
+    
+    if timing_data['total_duration'] > 0:
+        timing_data['words_per_minute'] = (word_count / timing_data['total_duration']) * 60
+        
+        total_pause_time = sum(timing_data['pause_durations']) if timing_data['pause_durations'] else 0
+        timing_data['silence_percentage'] = (total_pause_time / timing_data['total_duration']) * 100
+    
+    return timing_data
+
+# Add to main() function - insert before output generation
+def main_with_timing():
+    """Enhanced main with timing analysis"""
+    transcript_dir = Path(__file__).parent.parent / 'Data' / 'transcripts'
+    output_dir = Path(__file__).parent.parent / 'Data' / 'analysis_output'
+    output_dir.mkdir(parents=True, exist_ok=True)
+    
+    srt_files = list(transcript_dir.glob('*.srt'))
+    
+    if not srt_files:
+        print(f"No .srt files found in {transcript_dir}")
+        return
+    
+    print(f"Analyzing {len(srt_files)} meditation transcripts...\n")
+    
+    all_timing_data = []
+    
+    for srt_file in srt_files:
+        print(f"Analyzing {srt_file.name}...")
+        
+        # Extract timing data
+        timing = analyze_timing_from_srt(srt_file)
+        timing['source'] = srt_file.stem
+        all_timing_data.append(timing)
+    
+    # Generate timing analysis report
+    output = []
+    output.append("# Meditation Timing & Pacing Analysis\n\n")
+    output.append(f"**Analyzed**: {len(srt_files)} meditation videos\n\n")
+    output.append("---\n\n")
+    
+    output.append("## Timing Metrics\n\n")
+    output.append("| Video | Duration | Words/Min | Avg Phrase (s) | Silence % |\n")
+    output.append("|-------|----------|-----------|----------------|-----------|\n")
+    
+    for timing in all_timing_data:
+        duration_min = int(timing['total_duration'] // 60)
+        output.append(f"| {timing['source'][:40]} | {duration_min}m | {timing['words_per_minute']:.1f} | {timing['avg_phrase_length']:.2f} | {timing['silence_percentage']:.1f}% |\n")
+    
+    # Calculate overall averages
+    avg_wpm = sum(t['words_per_minute'] for t in all_timing_data) / len(all_timing_data)
+    avg_phrase = sum(t['avg_phrase_length'] for t in all_timing_data) / len(all_timing_data)
+    avg_silence = sum(t['silence_percentage'] for t in all_timing_data) / len(all_timing_data)
+    
+    output.append("\n## Overall Pacing Patterns\n\n")
+    output.append(f"**Average Speaking Rate**: {avg_wpm:.1f} words per minute\n")
+    output.append(f"**Average Phrase Length**: {avg_phrase:.2f} seconds\n")
+    output.append(f"**Average Silence**: {avg_silence:.1f}% of total time\n\n")
+    
+    output.append("### Meditation Pacing Guidelines\n\n")
+    output.append(f"- **Target speaking rate**: {avg_wpm-10:.0f}-{avg_wpm+10:.0f} WPM (meditation is slower than normal speech at ~150 WPM)\n")
+    output.append(f"- **Phrase pacing**: {avg_phrase:.1f}s per phrase (allows processing time)\n")
+    output.append(f"- **Silence is critical**: {avg_silence:.0f}% silence gives space for reflection\n")
+    output.append(f"- **Breath cues**: Insert pauses every 15-20 seconds for breath awareness\n")
+    
+    # Write timing report
+    timing_path = output_dir / 'meditation_timing_analysis.md'
+    with open(timing_path, 'w', encoding='utf-8') as f:
+        f.writelines(output)
+    
+    print(f"\n✓ Timing analysis complete!")
+    print(f"✓ Output: {timing_path}")
+
+if __name__ == '__main__':
+    # Run both voice and timing analysis
+    main()  # Original voice analysis
+    main_with_timing()  # New timing analysis
