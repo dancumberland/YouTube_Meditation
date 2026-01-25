@@ -1,0 +1,651 @@
+Dan
+Buster, thank you so much for joining me today. Welcome to the Mini Movement podcast.
+
+Buster
+Thank you. I'm really excited to be here.
+
+Dan
+So the question I'd like to begin with, as you know, is how do you begin to talk about what you do?
+
+Buster
+This is a great question, because my mom always asked me this question and I practiced this answer for 20 years plus never satisfactorily.
+
+
+So let me give it a try. I like to think about solving my own problems first and foremost, and I have many, but the one that really grabs me that has sort of followed me as a thread throughout my career, tech and in entrepreneurship and writing has been how do we change ourselves? How do we use the tools that we have and are like the software in our head to improve ourselves, to see the world more clearly. And so that becomes sort of the jumping point for almost all my projects and sort of how do we use the world as a mirror?
+
+
+How do we use conversation and critical thinking as tools to understand the world and ourselves better? Hmm. And so that's a pretty broad point, but it's one that is the foundation of everything I try to do.
+
+Dan
+I love it. I love it. I guess a good kind of maybe place to dig into that is what has that look like?
+
+
+What are some of the projects that have been manifested through that lens?
+
+Buster
+Yeah, so I've had a few startups. One of them was forty three things, which was the goal making website. So trying to use the Internet early days like two thousand three to make a list of goals publicly and connect you with other people with those goals in the service of like love it, maybe other people can help you and once you do it you can help other people do it.
+
+
+There was another one called Habit Labs and Health Month that was about zeroing in on behavior change specifically like how do I how do I use the Internet to help me change my own habits and behaviors?
+
+
+That start up was around 20 tannish.
+
+Dan
+Yeah.
+
+Buster
+And then there's 750 words, which is a website that's still around. I'm turning 10 this year and it's a private journaling website. So you you try to get into the flow state with private journaling and just brain dump everything. And I provide analytics and streak's and other things to motivate you to write every day, because that's one of the habits that I have found to be the most rewarding long term in terms of just understanding what's in my head.
+
+Dan
+Yeah,
+
+Buster
+and I've also been a product manager. So the day job has been engineer, designer, product manager, most recently at companies like Amazon, Twitter Stock and Patreon. And each time each of those companies has been about using technology to somehow hopefully improve our lives and connect us better and make us more productive, make us enjoy life more.
+
+
+And most recently, I've moved to writing a book called Where Yelling, which is about using the art of productive disagreement as a way to have livelier conversations, to build our relationships, to enjoy life more. So those are of it, a bunch of it.
+
+Dan
+It's a great legacy that you're creating.
+
+
+And I think, you know, one thing that really stands out to me is just how you answer that question. Is that of the project that you listed your your day job is kind of what came came last time list.
+
+Buster
+Yeah.
+
+Dan
+Yeah. And I'm curious. I don't know. Have you always had lots of irons in the fire? Have you always just been attracted to having lots of things going at once?
+
+Buster
+I go through cycles, so I go through cycles of having too many projects and then the cycles of not having enough. And I know I'm actually in the low depth of the cycle with I got one major project and I'm trying to keep it that way for a while and it sort of sit there.
+
+Dan
+Yeah,
+
+Buster
+I don't last long with lots of projects, but I use that lots of projects stage as a way to try lots of things and see what works and then remove the things that don't work and stick with the ones that do. And yeah. So but yeah, I definitely go through stages and have burnt out multiple times of my career.
+
+Dan
+I can imagine. I can imagine because I've been there too. I think I should add that to that bias with you.
+
+
+So has tech always been kind of your trajectory like from an early age? Did you know that you wanted to be involved in creating software on computers? You know, those kinds of things?
+
+Buster
+Absolutely not, no. In fact, it was my last choice. I think when I was growing up, my father was a computer engineer. He was a CTO at a database company back in the day. My grandfather was an engineer in aerospace and like myself, flying planes and laser guided missiles and things like that for the government. And so I was the rebellion. I want to be a poet and a painter and I wanted to write a novel.
+
+
+And so I had this fight with them, with my grandfather, my father. My father was like, just do what you love. You know, my grandfather's like computers are the only path you can take. You must take it. Or you were like, oh, no, I'm not gonna do that. Yeah. And then it wasn't till I graduating from from college with a creative writing degree that I looked in the paper like, OK, where are my jobs?
+
+
+And I saw a copy editor position on Amazon and I was currently a guard at the Seattle Art Museum. So that was my job. I quit and they were just like, hey, you know, if this doesn't work out with Internet, you can always come back and be a guard at the museum.
+
+
+Sweet.
+
+
+But then what's joining Amazon? I saw, like, this whole other world and like, blogging was beginning to take off. This was like nineteen ninety eight. Yeah. And I was just enamored by the whole thing and applied all that creative energy. Towards tech, which has always been my my strong suit, and later on sort of falling into the general category and sort of trying to survive in a world of increasingly crowded specialists for every single possible thing.
+
+
+But, yeah, that's I'm not I'm not a natural I'm not a native of the Internet. I'm more of a you know, I was lucky in the right place at the right time.
+
+Dan
+Yeah. Interesting. So along the way, I know that you're a product manager by day or at least have been. What are some of the titles that you've held along the way?
+
+Buster
+Yeah, so I started off as a customer support agent, you know, on the night shift at Amazon, and I was a trainer training other support agents. Then I was a web developer. I talked my way into like getting a web developer job in the other building. Then I was a software engineer.
+
+
+Then I was a technical product program manager. Then I was a designer and that was my tenure at Amazon. And then I became I started a startup. So I was a CTO of Robocop and had a number of sort of vague titles in startup land where they don't really exist in the country form.
+
+
+And then, you know, 10 years later, when I had to get a job again, I got a job as senior software engineer at a Twitter. And I moved into part management from there and then project manager from there on from like entry level to sort of director level. And he's resisting every single promotion because I didn't want to I always wanted to be in the ground, like getting my hands dirty with the engineers and the designers. So that's why I love it.
+
+Dan
+I love it.
+
+
+It's a it's a cool and kind of inspiring journey that like
+
+Buster
+the wandering path. Yeah.
+
+Dan
+Yeah.
+
+
+But it's a wandering path. But I think that, you know, the story I had made up in my head about you is that you were a developer from the day you were born, and that's what you're doing now. And so it's really, really fun for me to kind of fill out the picture and find that it's actually much more interesting than I had assumed. So, yeah, yeah.
+
+Buster
+I like to complicate the narrative. That's my my main goal.
+
+
+So as long as that's achieved,
+
+Dan
+I think that's what's important. You have people listening are typically in some sort of a complicated narrative themselves. And so to hear stories like yours and to say, OK, there's not a linear path,
+
+
+no
+
+
+one person's career path is not someone else's. And so I think it's great.
+
+
+It's great to hear, great to see as you made those transitions and whether those be I don't know if you want to answer this from the standpoint of your projects or from your job or, you know, I don't know how much those kind of interweave for you, but like what are some of the questions that that you ask to help you understand when it's time to make a move and make change?
+
+Buster
+Yeah, I mean, that's an easy one. I always ask, you know, what can I learn and what I might be learning? What am I mastering?
+
+
+What am I what am I done learning and then always thinking about it in the long term of like I'm just trying to create this life of mine where I have sort of a breath of skills and experiences that can be used together that sort of have connections with each other and so often encourages me to try something different if I've hit a wall of, like, knowing my job too well. And most of the time I quit my job search like, oh yeah, I see the roadmap for a year and a half going forward and I sort of know how to do that.
+
+
+So that's change.
+
+
+And so I think a lot about just acquiring skills, acquiring, learning and acquiring sort of a different perspective from that and hoping that each time I add one to the one skill to the toolbox, I get more than one amount more than that in return in terms of like having seeing how these different skills interact with one another, sort of being able to find the connections, skip the the inefficient connections between them, because oftentimes, you know, when you get really specialized, you have to create an interface between every single skill.
+
+
+And each of those interfaces creates delay and lag and debts and all these other things.
+
+
+So
+
+Dan
+interesting. Yeah. Yeah, I love it. I love it. As you know, people are listening. They're often in similar places where they're wondering about, you know, is it time to make that move? Is it time to leave. What I'm doing now to step out, I'm curious if you have any thoughts that you would offer to people that are kind of contemplating the leap?
+
+Buster
+Yeah, this is one of my favorite. And so I do offer like, if someone's in a hard decision, I'm always like, OK, let's talk for an hour and figure out what your options are and sort of how to think about it, because I love that question. I love that problem because first of all, because usually the mistakes we make in that situation are pretty common. We make the same kinds of mistakes where we narrow it down immediately to two options and then spent a lot of time considering those two options.
+
+
+And what I like to do is to take those to sort of understand what the values are behind them and how they sort of speak to different values and then use those values to produce a lot more options and from their.
+
+
+Are saying, OK, well, you want to have something that's going to help you grow in this, you've found one way to do that. What are other ways to do that? Just to open the box a little bit and help you realize that it's not a this or that answer. It's more of a choose your own adventure and also, like create your own adventure, because when you only have to you have to, like, really deliver that you have a thousand options.
+
+
+You have to come up with a framework to decide. And it often comes to the case like 10 of them or even 15 of them are all going to be OK and they're going to be good. And it's what you make of it. So that's that's freeing to a lot of people to then say, OK, well, yeah, I see how it's really in my control versus what do I not know? What am I going to what mistakes I make, what regrets I'm going to have and see.
+
+
+That's like a bigger picture.
+
+Dan
+I love that. It really, really speaks to me also about like it's almost like a process of instead of looking at what are the options on the table, what's out there in front of me, and then making a decision solely based on that to then kind of look also look more inward into where else could this go, which is just really freeing the freeing process, much less backed into a corner.
+
+Buster
+Yeah, I mean, I think that's one of the things that continue to surprise me in a lot of these problems that I'm trying to solve is that we often get to a point where we feel stuck and it's usually because we've narrowed it down to a small number of options and none of them seem good. And so they all seem like trade offs and sort of black boxes to us. And just the act of seeing like where do these answers come from?
+
+
+This is where my thoughts are on bias and systems thinking have really so helped me look at the bigger picture because our biases are really about narrowing down options and we can sort of look at the bias of like favoring familiar things or some cost or really only picking out the things that are available to us if we think about it and then work backwards from that and think about like, what have I missed, what am I not to considering that I should consider and using other people as members to come up with more options, to see it from a different perspective, to have more conversations, to just go into the exploratory phase.
+
+
+That versus the selection phase.
+
+Dan
+Yeah.
+
+Buster
+Yeah, I love that.
+
+Dan
+Yeah. And I know you've been you've been doing some work around cognitive biases and I guess, you know, this be a good time to just talk a little bit more about about your book, which ties into that, which is why are we yelling the art of productive disagreement, which is fantastic.
+
+
+Lost I want to pick your brain about related to that. But just to to kind of dig into cognitive biases for a moment, can you even just define that more fully for us?
+
+
+Like what is a cognitive bias?
+
+Buster
+Yeah.
+
+
+So there's a lot of ways to define that.
+
+
+The one that I find the most easy to understand in a short period is like biases are sort of apps in our brains that have been installed over time through evolution to help us make choices and oftentimes to make choices with as little energy as possible so that we can do other things with our energy because our brain is very high, takes a lot of energy to run. So it's doing these things in the background saying, OK, well, we've got to make a choice.
+
+
+Let's even before we let the conscious mind. No, let's just eliminate 80 percent first. And so what things are that does those three functions? Primarily one of them is to filter out options, filter out information, because otherwise we'd be overwhelmed by everything to help us connect the dots and make something meaningful to tell a story about it. So affecting it to our the rest of our constellation of meanings in our head. And then also the third one is what to do and how to do it.
+
+
+Like what? What is the action we can take based on the story and based on this information that will get us to the the goal as quickly as possible. So if you take those three buckets, they're really hard problems to solve. There's no way we'll ever be able to process all the information in the universe. There's no way we will ever tell the perfect story about what's happening. And there's no way we'll ever be able to choose the perfect action based on all of that.
+
+
+And so we have to take these shortcuts and that's what the biases do. They do it in a low energy kind of way. And so they actually give us the ability to survive in the world at the same time as they create these blind spots. And those blind spots are systemic and consistent. So over time, the kind of debt and the mistakes that you make will be similar to the other ones you've made. And it will create another problem that you'll have to deal with later on.
+
+
+And so we have to we have to be mindful of that, too.
+
+Dan
+I love it. Could you I'm putting you on the spot a little bit with this question, but could you give us a some examples?
+
+Buster
+Yeah.
+
+
+So one that everyone's familiar with is confirmation bias, where we're looking around and we only see like a tiny fraction of the universe when we're looking around based on sort of what we're looking for and we pick out the thing that we're looking for and ignore everything else. And the things that we're not looking at are the things that would be a problem for us, the things that disconfirm our beliefs or that would be inconsistent or complicate the situation. So that's a very famous one, I suppose.
+
+
+One of the ones that I like to talk about is naive realism, because this is sort of a class of biases that I think is really applicable to today's sort of political conversation, a national conversation around like when we run into someone and they say something that doesn't make sense to us, we will interpret that as them being dumb. Right, or them being them not understanding or seeing the world as clearly as we do. And it causes us something that you might have heard people say before.
+
+
+It's like, I can't believe why you would ever do this. You must be an idiot. The conclusion is you're an idiot because I can't believe I can't understand why you would do this, although the alternative to that could be I can't believe why you would do this. Can you tell me sort of how that came about? What were these beliefs came from where these actions came from? Help me understand your perspective on this. And that naive realism is the thing that makes us project and say my projection of this person is correct and I don't have to ask them to correct me.
+
+
+And that's that's incredibly damaging and harmful long term if we continue to do that.
+
+Dan
+Yeah, yeah. It seems like the sum of the invitation with the cognitive biases and becoming more aware of biases as one is to note that they're important and necessary. But then secondly, to be aware of those blind spots and I guess just more aware of when when you're using them and to make sure that you want to be using them in those situations.
+
+Buster
+Yeah, yeah. And I try to I mean, I get this question a lot, which is like how do I become less biased? And, you know, my my answer at this point is don't don't try to become less biased directly because your brain is not designed to do that task. It will convince you that you're not biased really before you ever become unbiased. So the better strategy is to look for damage that your biases have caused and to repair that.
+
+
+And by doing that, you're not directly looking into your own brain. You're looking into the world of you. Well, how did you know? The way that I handled these situations helped make me neglect or undervalue some other options that could have been there and then do work to help bring some of those neglected options back onto the table and do that repeatedly. That's sort of in the maintenance mode kind of thing. And you'll then begin to see when you're doing the thing that causes that kind of thing to happen indirectly.
+
+
+And it's a little bit less anxiety inducing because nobody likes to. I just constantly doubt themselves. And that can be, you know, for some people really enough reason not to do it, right?
+
+Dan
+Yeah. Yeah. I love it. I love it. I'd love to just dig in a little bit to Why Are We Yelling, which is one of my favorite book covers, which I know it's a podcast. You can't see a book cover, but there's like a I don't know if it's like a gorilla mouth or maybe a hippo with sharp teeth on one side and the alligator's mouth on the other. And it's it's just really fun.
+
+Buster
+So, yeah, it's a fantastic, fantastic read. Many, many takeaways. And I know for myself personally I'll be returning to but I'd love to hear even just I mean, I think we've already started to talk about it a little bit, but.
+
+Dan
+But why why write a book about disagreement? Where did this where did this come from?
+
+Buster
+Again, it was a long journey. It started as a book about cognitive biases. The first title I had was Thinking as hard
+
+Dan
+look,
+
+Buster
+my publisher didn't like it as much, and so I changed it.
+
+
+So I. I was trying to understand, like, Windu biases become the most sort of important for us to to consider. And it always came back to this disagreement. Disagreement is basically the social ritual that biases were perfectly designed for because they're they're there to help you grab everything that you can to help you win by pulling all the confirming details, by motivating overconfidence, all these things that you can do to help you win that have nothing to do with actual whether or not you're right.
+
+
+But so I decided that by focusing on disagreement, I'm actually focusing on the most applicable in everyday and relatable thing that causes bias.
+
+
+And after thinking is hard, it was arguing it's hard and they didn't like that one either. And then so why are we yelling? Was the like the final obviously better title that sort of captured that.
+
+
+And it really came out of like, you know, this is something that we all do every day, almost every single role that we play in life, we're always having conversations. And so I saw conversation and the relationship was sort of polarity, polarization and bias and all these things as like a high leverage area to think about because everyone can benefit from getting one percent better at disagreeing. And as soon as I realized that, I was like, wow, OK, there must be a lot written about this.
+
+
+And I just went everywhere and collected all my notes and sort of thought through this lens of the art of collective disagreement, which is really just everyday conversations about how do I personally make it practical. I don't need the theory. I don't need the. The experts telling me what to do necessarily need just like give me the practical stuff, and that's how the book is organized around the eight things to try it, which are basically just conversational habits that can help you practice this.
+
+
+And that's that was my goal. And
+
+Dan
+I love it.
+
+Buster
+It took a long time to get there, but it's I think it's the useful toolbox of things to consider.
+
+Dan
+Yeah. Yeah. I couldn't I couldn't agree more. I think one of the most obvious for you, but but I think it was really helpful for me is just kind of reframing disagreement as instead of something. I guess I should preface this by saying I know that I'm a very agreeable person. I tend to I like people. I like people to like me. I like to, you know, in conversation, in podcast interviews, align myself with guests as much as I can like.
+
+
+Disagreement is not a very comfortable space for me a lot of times. And one of the things that I just thought was really helpful about the book is just how much opportunity there is and disagreement. That disagreement, it's not necessarily just arguing. It's more than that. And just I don't know, I guess I felt like walking away from the book, like I just felt more, I don't know, more equipt, less scared of disagreement.
+
+Buster
+Yeah, yeah.
+
+
+Most people dread it. Most people consider like, OK, well, if I'm indiscreet, I'm going to come away frustrated and even feeling more stuck than I was going in.
+
+Dan
+Yeah,
+
+Buster
+but if you can start to practice it, unless, you know, sort of heated places and sort of build confidence around the skill, you can start to see it as like this opportunity for a really exciting time.
+
+
+Right. Like it comes with all the things that like a great game has, like it's got your your blood, your blood pressure spikes in your heart. It's all excited. And like, you get to, like, sort of confront the unknown and understand something in a new way and hopefully even have fun. We all experience disagreements that have been fun.
+
+Dan
+Yeah.
+
+Buster
+We don't know what caused that to happen, but I think there are pretty predictable ways to sort of shift it over. And once once you see it that way, then suddenly the world was a lot bigger. You can have so many more conversations.
+
+Dan
+Yeah. I'm curious how in your research and exploration of the topic, even your own interactions were shaped by your studying, by your research?
+
+Buster
+Yeah. Yeah, definitely changed my life. You know, sort of like I became the person that could write the book during the process.
+
+
+That's why it took so
+
+Dan
+hard work really hard
+
+Buster
+because, you know, it's hard to find the right level.
+
+
+Most video games and sports are designed to sort of level you up according to your skill. All the opportunities are all, but the world isn't really structured that way. And so you have to go out and sort of find them and notice them when they occur. And so what I found was that, you know, first of all, they're everywhere of all. Resolving a disagreement isn't always the goal. Right? There's many other fruit of disagreement than simply agreeing on something.
+
+
+It could be about learning about the other person's perspective. It could be about building a relationship. It could be about just pure enjoyment. And alignment could also come out of those things. But it's not the only thing that can come out of it. And as far as how to change my own life, I started seeing where I was avoiding disagreements and opening up that door a little bit and said, OK, well, let's have that disagreement. Let's sort of figure out what's going on there.
+
+
+And that actually led to a lot of change in my life, because sometimes it's a thing on the other side of disagreement is like quitting a job or like sort of changing the structure of your relationship or all these other things that once you sort of open the box, like, wow, I can now design the outcomes and something is going to change for the better. And I don't know what it is yet because I haven't really gotten there yet. And I realized how many, like boulders in my life there were like, oh yeah, there's something interesting over there.
+
+
+And if I go look at it, something interesting will happen.
+
+Dan
+Yeah.
+
+Buster
+And so I really feel like the the super power that comes out of it is like the world becomes bigger, like all these locked doors in your life. Open up and start to meet people that you would never consider meeting. You could start to do things that you never considered doing in a growth sense of like, no, I'm now able to confront them and sort of meet that challenge.
+
+Dan
+Yeah, I love it. I love it. I a couple of concepts for me that I wrote down my notes like is just really, really interesting. Are you kind of boil down the, I guess the core of of a disagreement to like three three categories.
+
+
+You labeled the head, the head, the heart and the hand.
+
+
+I'd love for you to if you're up for it, just just walk us through that process and how that's helpful in, you know, when you're in a disagreement, when you're working on on solving solving that disagreement problem.
+
+Buster
+Yeah. Yeah.
+
+
+And this was this is common knowledge in the world of disagreement where you're at the end of a really frustrating, grueling, unproductive disagreement and you're like, what was that even about arguing?
+
+
+Or you're in the middle of it and you're like and someone saying something like, that's not what this is about. I'm talking about this. And they say, like the same thing like that. That's not what this is about.
+
+
+Oh, well. The three realms are a way to sort of figure out why that happens, sometimes we end up having a conversation that's a disagreement when we're having actually two different disagreements and oftentimes one of them is about information. So I consider that the head conflicts of the head as conflicts about information, like, can I just go out and find this, look it up in the dictionary and find the actual definition of this word and then the disagreements resolved?
+
+
+We think all disagreements are like that, but it turns out very few of them are.
+
+Dan
+Yeah.
+
+Buster
+And so one person oftentimes to try to collapse that disagreement into something that's like about a technical definition somewhere, the biggest one and sort of like know with your name, your podcast, like the heart is is about meaning. It's like what's important to me. Why is it important to me? You know, what is the story behind this?
+
+
+What are the beliefs, the values, principles, preferences, all that stuff where you can't actually resolve where the best hot dog is in your city by going out and crunching numbers?
+
+
+It's really just a personal preference. And even I've been like hot dogs. And so you don't you're not to ever convince someone to not like hot dogs if they do. And so if you're in that kind of argument, you shouldn't be trying to resolve it with information. You should be trying to understand their belief system, understand the story, understand there's a lot of questions in the book about like try to unpack that belief in a way that leads to a really rich conversation, like how did this belief help you as that formed all these other things?
+
+
+And then the last one hands as my favorite one, because this is the one that is hardest to describe. But it's about the how how will what's the best way for us to improve the country? Like who's the best person to elect and why and how will we get there? You can't actually resolve that with information. You can't resolve it just by self reflection. You have to actually do something and then see what happens and learn from it and then do it again and and do it again.
+
+
+So I consider like the head as the what the heart as to why and the hands as to how and when we're in the heart section, which is oftentimes I would say like ninety percent of the time something about values. It's better to turn it into a conflict of of hands like the how then about what you can say like this is this is the policy, this is a gun policy that should exist because it's important to me rather than saying like here's statistics about other countries and guns, you can say like, OK, well, let's design a policy and sort of pick it apart and say I see how it would work and see if we can come to agreements on the different pieces we're playing around with and then try something and see what works.
+
+
+And that's actually much easier to resolve in a really bad disagreement than than just tossing around information.
+
+Dan
+I love it. I love it. Yeah. And for whatever reason, just as you're talking about, you know, about going from these concepts to to actually putting it into play and seeing how it plays out, it reminds me of what you what you said about when you're in those places where you're trying to make a decision and you need to like, narrow like instead of looking at just these two options, like you look look at the values and expand from there.
+
+Buster
+I just think it's just interesting the connection there to find meaning and then find the application, I guess.
+
+Dan
+Yeah.
+
+Buster
+We don't have the language or the the courses. The teachers teach us these things as young adults or even mature adults. So it's hard to talk about in a way that doesn't sort of fall into cliché territory sometimes. But yeah, in practice, like that's where it can become real, just like taking something like a disagreement and saying like, okay, well, let's both come up with a plan and propose something and then see if we have pieces in common and then try it out and see what happens.
+
+
+You know, start ups have stumbled on this sort of innovation.
+
+
+I think it's a great benefit to them to turn it into an experiment and see what happens versus arguing about it. And we can do that and lots of other avenues of our life as well.
+
+Dan
+I love it. I love it. I know that another part of the book that really spoke to me and I even think about the word disagreement, the first word that also comes to mind for me is anxiety.
+
+
+And like all of the feelings that come up in it.
+
+
+But you talk about the internal voices, which I just love, how you just kind of just come out and just name it. But, you know, there's disagreements are not just interpersonal, but they're also, you know.
+
+Buster
+Yeah,
+
+Dan
+intrapersonal. And that you have like four kind of categories of internal voices that you kind of have to talk to in the midst of a disagreement. And I would love for you to just kind of walk us through those.
+
+
+Yeah. If you're if you're up for
+
+Buster
+sure. Yeah.
+
+
+So this is you know, it's a I guess and then the authorization of our own mind. Right. And a lot of ways. So I think of our brains as having multiple voices in them. And oftentimes in an argument you can imagine yourself like getting into the stage where like you're in a battle neuropsych, you just want to smash the enemy and you'd be done with it. And I call that the voice of power, the voice of power. I'm just going to I'm going to win by being louder, stronger, meaner, whatever it is like forcing it.
+
+Dan
+Yeah, yeah.
+
+Buster
+And it's like the one that we inherited from being an animal. Right. It's the one that bears do and birds do. And whoever grabs the berry and flies away with. Faster, like gets to eat it, and we you know, up until even like the 18th century, like a lot of politics, I guess even today, like a lot of politics, is just like intimidation and force. And you don't get a choice.
+
+
+We're just going to force it on you kind of strength. And we have that voice in our head. We go there when we're feeling stressed and like the fight or flight sort of mechanism pops. And the other one, which we oftentimes think is the opposite of power, is reason. And I think this is a voice that's like, oh, let's prove that this is true or not. Let's go to the evidence. Let's figure it out through.
+
+
+Let's go talk to our boss and figure out what that person thinks. Let's go look at the legal code. Let's take it to court and all these things. It's like we're going to invoke some kind of higher authority and then use that system to help us resolve this disagreement. That could be just like, let's flip a coin or it could be let's run an experiment. All these things are delegations to a higher power, but that only works if both sides believe in the same higher power.
+
+
+If one side like, let's resolve this with a flip of a coin and the person is like, no, let's let's resolve this with the sword fight, like you're not going to resolve the fact that you have different higher authorities with reason.
+
+
+And we find ourselves in that situation a lot when we're talking across tribes, across ideologies and demographics, where the thing that I use to resolve disagreements is not the one that you use. And who's to say which one is better or both useful in their context. And so we have to come up with another one. And that's why so many of us feel like the third voice is really becoming louder and louder, which is the voice of avoidance.
+
+
+The voice of avoidance is like, well, I don't want to overpower the person. And that reason doesn't seem to work. So I'm just going to do nothing right. Sort of this part of our brain that's like there must be there's only two choices here. Neither of them work. I'm going to opt out entirely. I'm just not going to talk about it because it's not going to be productive. And more and more, I realized, like as I was sort of running these experiments in my own life, I guess that more people are in that stage than in the recent state.
+
+
+There are some people that I like on Twitter every day, like battling evil with tweets. Right. And then there's a lot of people that are just like shutting down their phones and like turning everything on and avoiding it. And that's a great book by Margaret Heffernan called Willful Blindness about how this also occurs in the workplace and how most of us know problems that we don't speak up about in every venue of our life. Like eighty five percent of people when surveyed will say, I know about a problem that I don't feel safe talking about that impacts the rest of the group.
+
+
+And that's the scariest one. But it's also, I would say, a hopeful one, because it's already figured out the power and reason aren't going to work. It just doesn't know what the other options are.
+
+Dan
+Yeah.
+
+Buster
+And so that's where the fourth voice comes in for me is the voice of possibility. So asking like, OK, nothing seems to be working. What am I missing. It's like it's the voice of possibility, curiosity, acknowledging that I don't see everything, that I can't understand everything.
+
+
+So I'm going to keep on looking. So asking like what's missing, what else could happen here and what if we did nothing? All these other questions that can become the third and fourth and the fifth options and might be more viable than the other two. And that will sort of, you know, sort of speaking to like the earlier questions, like open up the playing field to more possibilities and also helps us move into that state of, like, reaching out to people instead of shutting them down and trying to understand them, instead of trying to project our own biases onto them.
+
+
+Yeah. So those are the four I definitely advocate for the last one. You're feeling stuck in this. Let's just sort of go into avoidance and stick in there. Let's go to possibility. Ask a question. That's a good question. Find the best advocate of the other position that you don't understand and sort of learn from them and come up with a plan to move forward that that you could both agree on.
+
+Dan
+I love that because it's such an invitation to approach a disagreement and someone else's viewpoint in a posture of curiosity. And like your goal isn't to win, your goal isn't to change them, but just to learn and just get stuck.
+
+
+Yeah. Yeah. And I think that that's it's inspiring. It feels like that's more of what we need in the world.
+
+Buster
+Right.
+
+Dan
+I think even just before I open the book and I can like disagreements, it's just going to be about, I think at the former about power and reason and, you know, arguing better.
+
+Buster
+Right.
+
+Dan
+Even I think some of my when I first saw you, you know, probably a couple of years ago talking about cognitive biases on Twitter, at first I was like, oh, like logical fallacy is I don't know that I really want to you know, I don't I don't know that I want to dig into how to argue better. Like, that's not
+
+Buster
+right.
+
+Dan
+But obviously that was my misunderstanding. But I think that, yeah, there's just so much goodness that can come in from entering into disagreement with that sense of like that.
+
+
+There's something for me to learn here, not for me to educate or or change in the other person.
+
+Buster
+Exactly. Yeah.
+
+
+Yeah. First and foremost, it helps that there's a lot of like that feeling of being Zaetta in frustration and feeling stuck and all that stuff. Like that's the thing we're trying to solve, but we're just using the wrong tools to do that. The tools we're using are just making us feel more stuck. And so there is this sort of relaxing, the sort of unburdening that you can.
+
+
+Come across like, oh, OK, you know, I can now I'm not a soldier anymore, I can I can be the explorer, I could be someone that is going to go about and have have some adventures and sort of learn from the world rather than just being the the missionary that goes like you like try to convert everyone.
+
+Dan
+Yeah.
+
+
+Yeah. And I think it feels like it also reduces the anxiety because the point of the disagreement is no longer about whether you win or lose, but whether or not you learn which it's like you don't have a dog in the fight as much. I said, you just observing I guess I love it.
+
+Buster
+Yeah.
+
+
+And acting. And then we can learn to act in, you know, in ambiguity. Right. Like there's always something that we always have to do this. We always have to take what we know and make an educated guess and act. But we can act on the problem instead of acting against the opponent. And I think that's we spent all this time arguing about these problems with our opponents. Yes, I'm actually working on the problem.
+
+Dan
+Yes.
+
+Buster
+Yeah,
+
+Dan
+yeah.
+
+Buster
+So,
+
+Dan
+yeah, I think that's totally
+
+Buster
+the big shift. Yeah.
+
+Dan
+It's almost like we're arguing about the solutions and not talking about the problem or, you know, we didn't move back up the up the chain.
+
+Buster
+Yeah. If we ever did convince everyone that you know about our climate change agenda, we would still have to do all the work. In the meantime, you could be working on the problem at the same time. And people aren't doing this, but they're not the people that you necessarily see in the battles that are happening as much.
+
+Dan
+It's not what the headlines are geared towards because. Right. Headlines, you know, I think are written to provoke our anxiety and to to to get us into the fight or flight stance.
+
+Buster
+Right.
+
+Dan
+What you're advocating for us is something different, which is what you think about the book. What is your hope, hope for the impact that it would have in the world?
+
+Buster
+Yeah, well, what you said earlier was actually very close to the impact that I want.
+
+
+I want people to sort of see that argument isn't a thing to avoid. I think that's the biggest one. And I thing that you can practice the thing that has like the superpower element to it, where the more you practice conversation and disagreement and productive disagreement and get like one percent, five percent, six percent better, the more that opens up so many other skills for you, like so many other parts of your life, can now start improving again that have been stopped.
+
+
+And I think one of the things that we do is we just we like we see what's happening in the world. We're like, well, who's at the top? They must be doing something wrong. But we don't have a really tangible feeling of like, what should they be doing instead? All we know is that somebody else should replace them, that it's better than them. And I think if we can practice disagreement and productive disagreement and sort of feel it and experience it, that we will then have the ability to imagine our leaders also having that trait.
+
+
+And we will expect them to have that trait. And when they run for office, we will vote for them because they have that trait. And I think that's the only way for us to like sort of change the pattern that's happening here. We're just trying to fight on brute force and reason and rather than trying to vote, trying to sort of fight on the on the realm of like exploration and learning and actually solving problems and expecting people to be good at this because we have no examples to point to and we can't.
+
+
+So therefore, we have to be the first example to ourselves.
+
+
+And then from there,
+
+Dan
+I love it. I love it. Well, that's a great vision. And I I'm really, really grateful for you to to be doing this work and leading us all in this in this direction.
+
+
+It's a it's a needed direction.
+
+Buster
+Thank you.
+
+Dan
+I think it's worth noting, you know, kind of going back to the beginning of our our conversation about I asked you if you'd always thought you'd be in tech.
+
+
+And he said when you were you were young, you wanted to be a poet and a novelist, and it almost feels like you've come full circle a little bit. You did the computer thing, I mean, which obviously I say it like that sounds demeaning.
+
+
+I don't mean it like that. Obviously still a big part of your life.
+
+
+But like now you're you're a writer and like, that's kind of your main focus, at least at this very moment. And it's cool to see that who you are is really, you know, coming to fruition here, which is
+
+Buster
+absolutely
+
+Dan
+I don't know. There's no question there as much as just an observation, I guess.
+
+Buster
+Yeah.
+
+
+And I've certainly enjoyed it. I've worked at lots of places where I've always been like the platform person building the platform for creators and people using Twitter and people using slack and people using, you know, all these other things, Amazon. But now I get to be one of the people and I love that.
+
+Dan
+Yeah.
+
+Buster
+You know, I don't have to just be put in the platform anymore. There's a platform in conversation because I'm trying to build in a better way.
+
+
+But I also get to be a person with beliefs and thoughts as well, which is great and
+
+Dan
+I love it.
+
+
+Fantastic. Well, thank you so much for taking the time to be on the show with me today. I just really you know, I followed your work for a long time and I really appreciate everything that you do. And I know I shared with you before we started recording that my blog was more or less birthed on seven hundred and fifty words.
+
+
+So most most of my content has gone through that platform. So I'm very sorry you should.
+
+Buster
+I thoroughly enjoyed the. Conversation, too. You know, I think it's such an interesting topic, and I always love to hear how other people interpret it and where people are sick of it.
+
+Dan
+I love it.
+
+
+And I think also know if all goes according to plan, my production, this episode should be going live. You know, the week after the book is out. So just love to invite everyone to pick up a copy and check it out. Is there anything else that you would like to invite people to you that are interested in following along with you and your work?
+
+Buster
+The most of the book information, there's going to be some like bonus material stuff released on my blog. So osteopaths income will also obviously be linked to from my Twitter account, Adbusters. So those are the easiest ways to find me. But, you know, I'm on the Internet, so easy to find
+
+Dan
+beautiful.
+
+
+I'll make sure to link up to those in the show notes. And thank you so much for joining us here today.
+
+Buster
+Thank you. Pleasure.
+

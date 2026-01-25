@@ -1,0 +1,312 @@
+{
+  "article_slug": "imposter-syndrome",
+  "research_date": "2026-01-20",
+  "citations": [
+    {
+      "id": "C001",
+      "claim": "Imposter syndrome is a behavioral health phenomenon described as self-doubt of intellect, skills, or accomplishments among high-achieving individuals who cannot internalize their success",
+      "source_title": "Imposter Phenomenon - StatPearls - NCBI Bookshelf",
+      "source_url": "https://www.ncbi.nlm.nih.gov/books/NBK585058/",
+      "source_type": "Academic",
+      "published_date": "2024",
+      "quote": "Self-doubt of intellect, skills, or accomplishments among high-achieving individuals",
+      "confidence": "High",
+      "verified_independent": true,
+      "notes": "Peer-reviewed medical textbook chapter, updated 2024"
+    },
+    {
+      "id": "C002",
+      "claim": "Imposter syndrome was first described in 1978 by Suzanne Imes, Ph.D., and Pauline Rose Clance, Ph.D.",
+      "source_title": "The imposter phenomenon in high achieving women: Dynamics and therapeutic intervention",
+      "source_url": "https://paulineroseclance.com/pdf/ip_high_achieving_women.pdf",
+      "source_type": "Academic",
+      "published_date": "1978",
+      "quote": "The term impostor phenomenon is used to designate an internal experience of intellectual phonies",
+      "confidence": "High",
+      "verified_independent": true,
+      "notes": "Original seminal research paper, published in Psychotherapy Theory, Research and Practice, Volume 15, #3"
+    },
+    {
+      "id": "C003",
+      "claim": "Approximately 70% of adults experience imposter syndrome at least once in their lifetime",
+      "source_title": "Imposter Phenomenon - StatPearls - NCBI Bookshelf",
+      "source_url": "https://www.ncbi.nlm.nih.gov/books/NBK585058/",
+      "source_type": "Academic",
+      "published_date": "2024",
+      "quote": null,
+      "confidence": "High",
+      "verified_independent": true,
+      "notes": "Cited in multiple sources including Psychology Today; represents best estimate from research literature"
+    },
+    {
+      "id": "C004",
+      "claim": "Imposter syndrome is NOT a recognized psychiatric disorder in DSM-5",
+      "source_title": "Imposter Phenomenon - StatPearls - NCBI Bookshelf",
+      "source_url": "https://www.ncbi.nlm.nih.gov/books/NBK585058/",
+      "source_type": "Academic",
+      "published_date": "2024",
+      "quote": null,
+      "confidence": "High",
+      "verified_independent": true,
+      "notes": "Important clarification - it's a psychological phenomenon, not a diagnosable disorder"
+    },
+    {
+      "id": "C005",
+      "claim": "Prevalence rates range from 9 to 82% depending on screening method, threshold, and population studied",
+      "source_title": "Prevalence, Predictors, and Treatment of Impostor Syndrome: a Systematic Review",
+      "source_url": "https://link.springer.com/article/10.1007/s11606-019-05364-1",
+      "source_type": "Academic",
+      "published_date": "2020",
+      "quote": null,
+      "confidence": "High",
+      "verified_independent": true,
+      "notes": "Systematic review in peer-reviewed journal; wide range reflects methodological differences"
+    },
+    {
+      "id": "C006",
+      "claim": "Among physicians, 22% to 60% experience impostor phenomenon",
+      "source_title": "Prevalence, Predictors, and Treatment of Impostor Syndrome: a Systematic Review",
+      "source_url": "https://link.springer.com/article/10.1007/s11606-019-05364-1",
+      "source_type": "Academic",
+      "published_date": "2020",
+      "quote": null,
+      "confidence": "High",
+      "verified_independent": true,
+      "notes": "From systematic review of multiple studies on physician populations"
+    },
+    {
+      "id": "C007",
+      "claim": "71% of U.S. CEOs experience symptoms of imposter syndrome in their role",
+      "source_title": "71% of U.S. CEOs Experience Imposter Syndrome, New Korn Ferry Research Finds",
+      "source_url": "https://www.kornferry.com/about-us/press/71percent-of-us-ceos-experience-imposter-syndrome-new-korn-ferry-research-finds",
+      "source_type": "Practitioner",
+      "published_date": "2023",
+      "quote": null,
+      "confidence": "High",
+      "verified_independent": true,
+      "notes": "Original Korn Ferry research; widely cited but single source (echo chamber in secondary sources)"
+    },
+    {
+      "id": "C008",
+      "claim": "Senior management including CEOs (71%) and executives (65%) are more likely than early-stage professionals (33%) to exhibit signs of imposter syndrome",
+      "source_title": "71% of U.S. CEOs Experience Imposter Syndrome, New Korn Ferry Research Finds",
+      "source_url": "https://www.kornferry.com/about-us/press/71percent-of-us-ceos-experience-imposter-syndrome-new-korn-ferry-research-finds",
+      "source_type": "Practitioner",
+      "published_date": "2023",
+      "quote": null,
+      "confidence": "High",
+      "verified_independent": true,
+      "notes": "Counter-intuitive finding that imposter syndrome increases with seniority"
+    },
+    {
+      "id": "C009",
+      "claim": "One in three American workers (33%) report that they often doubt their professional abilities or achievements",
+      "source_title": "Despite Professional Successes Many Women Still Experience Imposter Syndrome",
+      "source_url": "https://www.americansurveycenter.org/women-are-achieving-greater-professional-success-yet-self-doubt-is-common/",
+      "source_type": "Practitioner",
+      "published_date": "undated",
+      "quote": null,
+      "confidence": "High",
+      "verified_independent": true,
+      "notes": "Survey Center on American Life research on American workers"
+    },
+    {
+      "id": "C010",
+      "claim": "More than half of women (54%) feel they have experienced imposter syndrome, compared with 38% of men",
+      "source_title": "Despite Professional Successes Many Women Still Experience Imposter Syndrome",
+      "source_url": "https://www.americansurveycenter.org/women-are-achieving-greater-professional-success-yet-self-doubt-is-common/",
+      "source_type": "Practitioner",
+      "published_date": "undated",
+      "quote": null,
+      "confidence": "Medium",
+      "verified_independent": false,
+      "notes": "Conflicts with systematic review finding that half of studies show no gender difference; may reflect reporting rather than prevalence"
+    },
+    {
+      "id": "C011",
+      "claim": "Half of studies that evaluated gender effects found no difference in rates of men and women suffering from impostor syndrome",
+      "source_title": "Prevalence, Predictors, and Treatment of Impostor Syndrome: a Systematic Review",
+      "source_url": "https://link.springer.com/article/10.1007/s11606-019-05364-1",
+      "source_type": "Academic",
+      "published_date": "2020",
+      "quote": null,
+      "confidence": "High",
+      "verified_independent": true,
+      "notes": "Important nuance - prevalence may be similar but workplace experiences differ"
+    },
+    {
+      "id": "C012",
+      "claim": "Impostor syndrome is a stronger predictor of mental health issues than minority status stress",
+      "source_title": "Prevalence, Predictors, and Treatment of Impostor Syndrome: a Systematic Review",
+      "source_url": "https://link.springer.com/article/10.1007/s11606-019-05364-1",
+      "source_type": "Academic",
+      "published_date": "2020",
+      "quote": null,
+      "confidence": "High",
+      "verified_independent": true,
+      "notes": "Significant finding about relative impact on mental health"
+    },
+    {
+      "id": "C013",
+      "claim": "High-achieving employees who belong to a minority or marginalized group are particularly at risk of suffering from imposter syndrome",
+      "source_title": "Impostor Phenomenon in Racially/Ethnically Minoritized Groups: Current Knowledge and Future Directions",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11245362/",
+      "source_type": "Academic",
+      "published_date": "2024",
+      "quote": null,
+      "confidence": "High",
+      "verified_independent": true,
+      "notes": "Due to systemic factors including discrimination, underrepresentation, and microaggressions"
+    },
+    {
+      "id": "C014",
+      "claim": "There are five types of imposter syndrome: The Perfectionist, The Expert, The Soloist, The Natural Genius, and The Superhuman",
+      "source_title": "5 Types of Imposter Syndrome",
+      "source_url": "https://impostorsyndrome.com/articles/5-types-of-impostor-syndrome/",
+      "source_type": "Thought Leader",
+      "published_date": "undated",
+      "quote": null,
+      "confidence": "Medium",
+      "verified_independent": false,
+      "notes": "Framework by Dr. Valerie Young based on clinical observations; widely cited but not empirically validated"
+    },
+    {
+      "id": "C015",
+      "claim": "The Perfectionist type focuses on how something is done, with even a single minor flaw considered a failure",
+      "source_title": "5 Types of Imposter Syndrome",
+      "source_url": "https://impostorsyndrome.com/articles/5-types-of-impostor-syndrome/",
+      "source_type": "Thought Leader",
+      "published_date": "undated",
+      "quote": null,
+      "confidence": "Medium",
+      "verified_independent": false,
+      "notes": "Part of Dr. Valerie Young's framework"
+    },
+    {
+      "id": "C016",
+      "claim": "Cognitive Behavioral Therapy (CBT) is highly effective for addressing imposter syndrome through cognitive restructuring",
+      "source_title": "Top Therapy Tips to Overcome Imposter Syndrome",
+      "source_url": "https://bayareacbtcenter.com/top-therapy-tips-to-overcome-imposter-syndrome/",
+      "source_type": "Practitioner",
+      "published_date": "undated",
+      "quote": null,
+      "confidence": "High",
+      "verified_independent": true,
+      "notes": "Supported by multiple therapeutic sources; CBT effectiveness well-established for related conditions"
+    },
+    {
+      "id": "C017",
+      "claim": "The more successful someone becomes, the more susceptible they are to self-doubt (the paradox of success)",
+      "source_title": "Imposter Syndrome Explained: Why High Achievers Constantly Doubt Their Success",
+      "source_url": "https://www.medicaldaily.com/imposter-syndrome-explained-why-high-achievers-constantly-doubt-their-success-474396",
+      "source_type": "Practitioner",
+      "published_date": "undated",
+      "quote": "The more successful someone becomes, the more susceptible they are to self-doubt",
+      "confidence": "High",
+      "verified_independent": true,
+      "notes": "Supported by Korn Ferry research showing higher rates among CEOs than early-stage professionals"
+    },
+    {
+      "id": "C018",
+      "claim": "The high-achiever paradox: the mind optimized for progress becomes allergic to peace",
+      "source_title": "Imposter Syndrome: The High Achiever's Glitch in The OS",
+      "source_url": "https://jakesmolarek.com/articles/imposter-syndrome/",
+      "source_type": "Thought Leader",
+      "published_date": "undated",
+      "quote": "The high-achiever paradox is that the mind optimized for progress becomes allergic to peace",
+      "confidence": "Medium",
+      "verified_independent": false,
+      "notes": "Conceptual explanation of mechanism; not empirical research"
+    },
+    {
+      "id": "C019",
+      "claim": "Imposter syndrome is strongly associated with attribution bias, where individuals credit success to luck while internalizing failure as proof of incompetence",
+      "source_title": "The Hidden Battle: Unmasking Imposter Syndrome in High Achievers",
+      "source_url": "https://centerforhci.org/the-hidden-battle-unmasking-imposter-syndrome-in-high-achievers/",
+      "source_type": "Practitioner",
+      "published_date": "undated",
+      "quote": null,
+      "confidence": "High",
+      "verified_independent": true,
+      "notes": "Attribution bias mechanism well-documented in psychology literature"
+    },
+    {
+      "id": "C020",
+      "claim": "Common causes include highly critical parents, comparison to siblings or peers, and acceptance/praise contingent on achievements",
+      "source_title": "7 Signs You Might Have Imposter Syndrome—and What to Do About It",
+      "source_url": "https://www.psychologytoday.com/us/blog/urban-survival/202412/7-signs-you-might-have-imposter-syndrome-and-what-to-do-about-it",
+      "source_type": "Practitioner",
+      "published_date": "2024-12",
+      "quote": null,
+      "confidence": "High",
+      "verified_independent": true,
+      "notes": "Family dynamics causes identified in original Clance & Imes research"
+    },
+    {
+      "id": "C021",
+      "claim": "Amy Cuddy's concept of 'presence' is described as a potent antidote to impostor syndrome",
+      "source_title": "Harvard Social Psychologist Amy Cuddy on Mastering the Antidote to Anxiety, Self-Consciousness, and Impostor Syndrome",
+      "source_url": "https://www.themarginalian.org/2016/01/28/amy-cuddy-presence/",
+      "source_type": "Thought Leader",
+      "published_date": "2016",
+      "quote": "Authenticity doesn't just mean you're not filtering what you're saying; it's about being able to know and access the best parts of yourself and bring them forward",
+      "confidence": "Medium",
+      "verified_independent": false,
+      "notes": "From Amy Cuddy's book 'Presence'; conceptual rather than empirical"
+    },
+    {
+      "id": "C022",
+      "claim": "Imposter syndrome should be understood as a systemic workplace issue, not just individual pathology - focus on fixing workplaces, not fixing women",
+      "source_title": "Stop Telling Women They Have Imposter Syndrome",
+      "source_url": "https://hbr.org/2021/02/stop-telling-women-they-have-imposter-syndrome",
+      "source_type": "Thought Leader",
+      "published_date": "2021-02",
+      "quote": null,
+      "confidence": "Medium",
+      "verified_independent": true,
+      "notes": "Represents evolving understanding of systemic factors; somewhat controversial reframing"
+    },
+    {
+      "id": "C023",
+      "claim": "The Dunning-Kruger effect represents the opposite phenomenon: overestimating abilities despite low competence",
+      "source_title": "Dunning-Kruger and Imposter syndrome: a reflection from my PhD",
+      "source_url": "https://medium.com/@arthurbnetto/dunning-kruger-and-imposter-syndrome-a-reflection-from-my-phd-34e535971193",
+      "source_type": "Practitioner",
+      "published_date": "undated",
+      "quote": null,
+      "confidence": "High",
+      "verified_independent": true,
+      "notes": "Useful contrast to understand imposter syndrome; Dunning-Kruger is well-established research"
+    },
+    {
+      "id": "C024",
+      "claim": "Imposter syndrome differs from self-doubt in frequency (persistent vs occasional), impact (chronic vs temporary), and response to evidence (persists despite proof)",
+      "source_title": "Self-doubt and impostor syndrome",
+      "source_url": "https://www.workplacestrategiesformentalhealth.com/resources/self-doubt-and-impostor-syndrome",
+      "source_type": "Practitioner",
+      "published_date": "undated",
+      "quote": null,
+      "confidence": "High",
+      "verified_independent": true,
+      "notes": "Clear distinction helps readers self-assess"
+    }
+  ],
+  "unverified_claims": [],
+  "echo_chambers_detected": [
+    {
+      "fact": "71% of US CEOs experience imposter syndrome",
+      "apparent_sources": ["Multiple news outlets", "Career websites", "Leadership publications"],
+      "true_origin": "Korn Ferry original research 2023"
+    },
+    {
+      "fact": "Five types of imposter syndrome (Perfectionist, Expert, Soloist, Natural Genius, Superhuman)",
+      "apparent_sources": ["Multiple psychology websites", "Career coaching sites", "Mental health resources"],
+      "true_origin": "Dr. Valerie Young's clinical framework"
+    },
+    {
+      "fact": "73% of medical students from Canadian institutions had moderate to severe imposter syndrome symptoms",
+      "apparent_sources": ["Various medical education articles"],
+      "true_origin": "Single study of 1,450 students from three Canadian medical schools cited in Springer systematic review"
+    }
+  ]
+}

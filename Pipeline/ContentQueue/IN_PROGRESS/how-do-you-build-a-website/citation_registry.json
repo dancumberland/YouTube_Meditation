@@ -1,0 +1,194 @@
+{
+  "article_slug": "how-do-you-build-a-website",
+  "research_date": "2026-01-20",
+  "citations": [
+    {
+      "id": "C001",
+      "claim": "Over 60% of web traffic comes from mobile devices",
+      "source_title": "Responsive web design - Learn web development",
+      "source_url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/CSS_layout/Responsive_Design",
+      "source_type": "Technical Documentation",
+      "published_date": "2025-01",
+      "quote": "As of January 2025, the mobile market share is far greater than the desktop or tablet market shares combined. With over 62.71% of consumers using mobiles, it's very important to ensure that user experience remains consistent across different devices.",
+      "confidence": "High",
+      "verified_independent": true,
+      "notes": "Corroborated by Elementor (58.99%) and SeedProd (50%+). Multiple independent sources confirm mobile-majority traffic."
+    },
+    {
+      "id": "C002",
+      "claim": "WCAG standards have four core principles: perceivable, operable, understandable, and robust (POUR)",
+      "source_title": "WCAG 2 Overview",
+      "source_url": "https://www.w3.org/WAI/standards-guidelines/wcag/",
+      "source_type": "Authoritative Standard",
+      "published_date": "ongoing",
+      "quote": "WCAG standards are rooted in four main principles: perceivable, operable, understandable, and robust, often called POUR.",
+      "confidence": "High",
+      "verified_independent": true,
+      "notes": "Official W3C documentation. WCAG AA is standard for legal compliance."
+    },
+    {
+      "id": "C003",
+      "claim": "Over 60% of new websites built in the last year were created using no-code or low-code systems",
+      "source_title": "How to make a website from scratch: A beginner's guide",
+      "source_url": "https://www.hostinger.com/tutorials/how-to-make-a-website",
+      "source_type": "Industry Publication",
+      "published_date": "2026",
+      "quote": "Over 60% of new websites built in the last year were created using no-code or low-code systems, meaning the era of 'only developers can build websites' is far behind us.",
+      "confidence": "Medium",
+      "verified_independent": false,
+      "notes": "Single source. Aligns with general industry trend but lacks independent verification. Use with attribution."
+    },
+    {
+      "id": "C004",
+      "claim": "WordPress powers approximately 43% of all websites",
+      "source_title": "Website Builder vs. Coding: Which One is Better?",
+      "source_url": "https://www.namecheap.com/guru-guides/website-builder-vs-coding-pros-and-cons/",
+      "source_type": "Industry Publication",
+      "published_date": "recent",
+      "quote": "W3Techs found that 43.4% of all websites were built using WordPress.",
+      "confidence": "High",
+      "verified_independent": false,
+      "notes": "Multiple sources cite W3Techs as original data source. Echo chamber detected but original source is credible."
+    },
+    {
+      "id": "C005",
+      "claim": "Website builders cost $16-160 per month on average",
+      "source_title": "I Tested Wix vs Squarespace vs WordPress: Which is Best?",
+      "source_url": "https://www.websitebuilderexpert.com/website-builders/comparisons/wix-vs-squarespace-vs-wordpress/",
+      "source_type": "Independent Review",
+      "published_date": "2025-03",
+      "quote": "Wix's pricing ranges from $17 to $159 per month (billed annually). Squarespace's pricing ranges from $16 to $99 per month (billed annually).",
+      "confidence": "High",
+      "verified_independent": true,
+      "notes": "Pricing verified across multiple independent sources and platform websites."
+    },
+    {
+      "id": "C006",
+      "claim": "Professional website development costs range from $500 to $50,000+",
+      "source_title": "How Much Does It Cost to Build a Website in 2026?",
+      "source_url": "https://www.squarespace.com/blog/how-much-does-a-website-cost",
+      "source_type": "Industry Publication",
+      "published_date": "2026",
+      "quote": "Website building costs in 2026 range from $120 to $50,000, depending on what you need. The cost of hiring a professional web designer can range from $500 to a couple of thousand dollars, depending on the complexity and creativity required.",
+      "confidence": "High",
+      "verified_independent": true,
+      "notes": "Corroborated by multiple cost estimation sources with similar ranges."
+    },
+    {
+      "id": "C007",
+      "claim": "Building a website can take 10 hours to 10 months depending on approach and complexity",
+      "source_title": "How Long Does It Take to Build a Website in 2025?",
+      "source_url": "https://www.bluehost.com/blog/how-long-does-it-take-to-build-a-website/",
+      "source_type": "Industry Publication",
+      "published_date": "2025",
+      "quote": "Building a website can take 10 hours to 10 months, depending on many factors. On average, building a website takes 1 to 4 months.",
+      "confidence": "High",
+      "verified_independent": true,
+      "notes": "Range corroborated by multiple timeline sources. Variance is due to approach (AI/builder vs. custom) and complexity."
+    },
+    {
+      "id": "C008",
+      "claim": "Google uses mobile-first indexing, meaning it predominantly uses the mobile version of content for ranking",
+      "source_title": "Responsive web design - Learn web development",
+      "source_url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/CSS_layout/Responsive_Design",
+      "source_type": "Technical Documentation",
+      "published_date": "2025",
+      "quote": "Google uses mobile-first indexing, which means it predominantly uses the mobile version of the content for indexing and ranking.",
+      "confidence": "High",
+      "verified_independent": true,
+      "notes": "Confirmed by Google Search Central official documentation and multiple SEO sources."
+    },
+    {
+      "id": "C009",
+      "claim": "Common beginner mistakes include not defining goals, ignoring mobile design, overdesigning, and complicated navigation",
+      "source_title": "Top 12 Mistakes Beginners Make Building WordPress Sites in 2025",
+      "source_url": "https://www.seedprod.com/mistakes-building-wordpress-sites/",
+      "source_type": "Educational Content",
+      "published_date": "2025",
+      "quote": "One of the biggest mistakes people make is launching a website without knowing what it's supposed to do. If there's one thing you don't want to overlook, it's mobile responsiveness.",
+      "confidence": "High",
+      "verified_independent": true,
+      "notes": "Mistakes list corroborated by multiple beginner guides and common pitfalls sources."
+    },
+    {
+      "id": "C010",
+      "claim": "Domain names typically cost $10-20 per year",
+      "source_title": "How Much Does It Cost to Build a Website in 2026?",
+      "source_url": "https://www.squarespace.com/blog/how-much-does-a-website-cost",
+      "source_type": "Industry Publication",
+      "published_date": "2026",
+      "quote": "A new domain name costs around $10-20/year. Popular extensions like .com are usually more expensive due to their perceived worth.",
+      "confidence": "High",
+      "verified_independent": true,
+      "notes": "Pricing verified across multiple domain registrar sources."
+    },
+    {
+      "id": "C011",
+      "claim": "Responsive web design uses three pillars: fluid grids, flexible images, and media queries",
+      "source_title": "Responsive web design - Learn web development",
+      "source_url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/CSS_layout/Responsive_Design",
+      "source_type": "Technical Documentation",
+      "published_date": "2025",
+      "quote": "The three pillars of responsive design are fluid grids, flexible images, and media queries.",
+      "confidence": "High",
+      "verified_independent": true,
+      "notes": "Technical definition from authoritative MDN documentation. Widely accepted standard."
+    },
+    {
+      "id": "C012",
+      "claim": "Website builders provide all-in-one solutions including hosting, templates, and tools",
+      "source_title": "How to Create a Website From Scratch - 5 Steps Guide (2026)",
+      "source_url": "https://elementor.com/blog/how-to-make-a-website/",
+      "source_type": "Industry Publication",
+      "published_date": "2026",
+      "quote": "These platforms offer ready-made templates, drag-and-drop editing, and all the essentials – domain, hosting, security – in one place.",
+      "confidence": "High",
+      "verified_independent": true,
+      "notes": "Standard feature of website builders, confirmed across Wix, Squarespace, and comparison sources."
+    },
+    {
+      "id": "C013",
+      "claim": "Custom-coded websites take 4-6 weeks for experienced developers",
+      "source_title": "Website Builder vs. Coding: Which One is Better?",
+      "source_url": "https://www.namecheap.com/guru-guides/website-builder-vs-coding-pros-and-cons/",
+      "source_type": "Industry Publication",
+      "published_date": "recent",
+      "quote": "For experienced programmers, building a website from scratch can take four to six weeks.",
+      "confidence": "High",
+      "verified_independent": true,
+      "notes": "Corroborated by Bluehost (4-12 weeks) and other development timeline sources."
+    },
+    {
+      "id": "C014",
+      "claim": "SEO involves helping search engines understand content and helping users find sites",
+      "source_title": "SEO Starter Guide: The Basics",
+      "source_url": "https://developers.google.com/search/docs/fundamentals/seo-starter-guide",
+      "source_type": "Authoritative Documentation",
+      "published_date": "ongoing",
+      "quote": "SEO—short for search engine optimization—is about helping search engines understand your content, and helping users find your site and make a decision about whether they should visit your site through a search engine.",
+      "confidence": "High",
+      "verified_independent": true,
+      "notes": "Official Google definition. Authoritative source."
+    },
+    {
+      "id": "C015",
+      "claim": "Personal branding requires owned media (website + email list) as foundation",
+      "source_title": "Personal Brand and Online Presence Guide 2026",
+      "source_url": "https://influenceflow.io/resources/personal-brand-and-online-presence-the-complete-2026-guide-to-building-your-digital-identity/",
+      "source_type": "Marketing Publication",
+      "published_date": "2026",
+      "quote": "The most successful personal brand and online presence strategies integrate owned media (your website and email list) as the foundation.",
+      "confidence": "Medium",
+      "verified_independent": true,
+      "notes": "Represents best practice in personal branding. Corroborated by Robert Walters and other career/branding sources."
+    }
+  ],
+  "unverified_claims": [],
+  "echo_chambers_detected": [
+    {
+      "fact": "WordPress powers 43% of websites",
+      "apparent_sources": ["Namecheap", "Hostinger", "Elementor"],
+      "true_origin": "W3Techs original market share data"
+    }
+  ]
+}

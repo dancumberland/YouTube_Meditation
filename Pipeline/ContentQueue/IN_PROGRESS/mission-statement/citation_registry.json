@@ -1,0 +1,187 @@
+{
+  "article_slug": "mission-statement",
+  "research_date": "2026-01-20",
+  "citations": [
+    {
+      "id": "C001",
+      "claim": "Mission statement effectiveness depends on: (1) rationale for development, (2) development process, (3) content and form, (4) individual attitudes toward it",
+      "source_title": "Effectiveness of Mission Statements in Organizations – A Review",
+      "source_url": "https://www.researchgate.net/publication/257342552_Effectiveness_of_Mission_Statements_in_Organizations_-_A_Review",
+      "source_type": "Academic",
+      "published_date": "2013",
+      "quote": null,
+      "confidence": "High",
+      "verified_independent": true,
+      "notes": "Peer-reviewed research by Desmidt, Prinzie, & Decramer"
+    },
+    {
+      "id": "C002",
+      "claim": "Over 200 studies in last 10 years show perceiving a calling is linked with increased meaning and satisfaction in career, work, and life",
+      "source_title": "Work as a Calling: A Theoretical Model",
+      "source_url": "http://drryanduffy.com/uploads/3/1/7/2/31724447/duffy_et_al.__2018_.pdf",
+      "source_type": "Academic",
+      "published_date": "2018",
+      "quote": "Those who are living out a calling tend to be the happiest, most committed, and most engaged employees",
+      "confidence": "High",
+      "verified_independent": true,
+      "notes": "Research by Ryan D. Duffy et al., University of Florida, published in Journal of Career Assessment"
+    },
+    {
+      "id": "C003",
+      "claim": "Personal mission statement is a 'personal constitution' that serves as basis for making major life decisions",
+      "source_title": "Habit 2: Begin With the End in Mind (7 Habits of Highly Effective People)",
+      "source_url": "https://www.franklincovey.com/the-7-habits/habit-2/",
+      "source_type": "Thought Leader",
+      "published_date": "1989",
+      "quote": "A personal mission statement based on correct principles becomes... a personal constitution, the basis for making major, life-directing decisions",
+      "confidence": "High",
+      "verified_independent": true,
+      "notes": "Stephen Covey's foundational work on personal mission statements"
+    },
+    {
+      "id": "C004",
+      "claim": "Your WHY is your purpose, cause, what you believe in - people don't buy what you do, they buy why you do it",
+      "source_title": "Start With Why / The Optimism Company",
+      "source_url": "https://simonsinek.com/our-why/",
+      "source_type": "Thought Leader",
+      "published_date": "2009",
+      "quote": "People don't buy what you do, they buy why you do it",
+      "confidence": "High",
+      "verified_independent": true,
+      "notes": "Simon Sinek's Golden Circle framework"
+    },
+    {
+      "id": "C005",
+      "claim": "90%+ of companies with well-defined purpose deliver growth/profits at or above industry average",
+      "source_title": "To Give Your Employees Meaning, Start With Mission",
+      "source_url": "https://hbr.org/2012/12/to-give-your-employees-meaning",
+      "source_type": "Thought Leader",
+      "published_date": "2012",
+      "quote": null,
+      "confidence": "Medium",
+      "verified_independent": false,
+      "notes": "HBR article by Zinger & Folkman - correlation, not causation; single source"
+    },
+    {
+      "id": "C006",
+      "claim": "Mission statement focuses on present (what you do now); vision statement focuses on future (where you're going)",
+      "source_title": "The difference: Mission vs Vision Statements",
+      "source_url": "https://www.atlassian.com/work-management/strategic-planning/mission-and-vision",
+      "source_type": "Practitioner",
+      "published_date": "2024",
+      "quote": "Your mission statement is what your company is doing right now, while your vision statement is what you hope to achieve in the future",
+      "confidence": "High",
+      "verified_independent": true,
+      "notes": "Verified by multiple independent sources (Indeed, business publications)"
+    },
+    {
+      "id": "C007",
+      "claim": "Personal mission statement helps stay focused on goals, values, passions and serves as compass for career decisions",
+      "source_title": "How to Write a Personal Mission Statement (Step-by-Step Guide with Examples)",
+      "source_url": "https://www.indeed.com/career-advice/career-development/personal-mission-statement-examples",
+      "source_type": "Practitioner",
+      "published_date": "2024",
+      "quote": null,
+      "confidence": "High",
+      "verified_independent": true,
+      "notes": "Verified by multiple career development sources"
+    },
+    {
+      "id": "C008",
+      "claim": "Common mission statement mistakes: too long, too vague, too much jargon, confusing mission with vision, being inauthentic",
+      "source_title": "Build a Better Mission Statement by Avoiding This Top Mistake",
+      "source_url": "https://www.inc.com/wanda-thibodeaux/the-1-thing-companies-get-wrong-about-mission-statements.html",
+      "source_type": "Practitioner",
+      "published_date": "2023",
+      "quote": null,
+      "confidence": "High",
+      "verified_independent": true,
+      "notes": "Consistent across multiple business/career sources"
+    },
+    {
+      "id": "C009",
+      "claim": "90% of people say living with purpose is important, but only 25% feel they're actually doing it",
+      "source_title": "Living with Purpose: How to Find and Live Your Life's Meaning",
+      "source_url": "https://themeaningmovement.com/living-with-purpose-guide/",
+      "source_type": "Practitioner",
+      "published_date": "undated",
+      "quote": "Research from the Greater Good Science Center shows that while 90% of people say living with purpose is important, only 25% feel they're actually doing it",
+      "confidence": "Medium-High",
+      "verified_independent": true,
+      "notes": "TMM citing Greater Good Science Center research; original source should be traced for full verification"
+    },
+    {
+      "id": "C010",
+      "claim": "People with clear sense of purpose report 23% higher life satisfaction",
+      "source_title": "Finding Purpose in Life: The Long Guide to Finding Your Life's Work",
+      "source_url": "https://themeaningmovement.com/finding-purpose-in-life/",
+      "source_type": "Practitioner",
+      "published_date": "undated",
+      "quote": "Research shows that people with a clear sense of purpose report 23% higher life satisfaction and greater resilience when times get hard",
+      "confidence": "Medium",
+      "verified_independent": false,
+      "notes": "TMM content; original research source not specified in this article"
+    },
+    {
+      "id": "C011",
+      "claim": "Manifesto is a written declaration of core beliefs, values, and vision; serves as compass and public commitment",
+      "source_title": "Write Your Manifesto (here's how)",
+      "source_url": "https://themeaningmovement.com/write-your-manifesto/",
+      "source_type": "Practitioner",
+      "published_date": "undated",
+      "quote": "A manifesto sends a message to the world that you're doing something. It declares your intentions to the world",
+      "confidence": "High",
+      "verified_independent": true,
+      "notes": "TMM's perspective on manifestos; consistent with broader manifesto definition"
+    },
+    {
+      "id": "C012",
+      "claim": "People with deep, lasting connection with purpose are significantly less vulnerable to burnout, but over-engagement in meaningful work has risks",
+      "source_title": "Does a Meaningful Job Need to Burn You Out?",
+      "source_url": "https://greatergood.berkeley.edu/article/item/does_a_meaningful_job_need_to_burn_you_out",
+      "source_type": "Academic",
+      "published_date": "2020",
+      "quote": null,
+      "confidence": "High",
+      "verified_independent": true,
+      "notes": "Greater Good Science Center research-based article on meaningful work and burnout"
+    },
+    {
+      "id": "C013",
+      "claim": "Personal mission statements should be concise (ideally 1-2 sentences, under 50 words)",
+      "source_title": "How To Write a Career Mission Statement",
+      "source_url": "https://trainingindustry.com/articles/professional-development/how-to-write-a-career-mission-statement/",
+      "source_type": "Practitioner",
+      "published_date": "undated",
+      "quote": null,
+      "confidence": "Medium-High",
+      "verified_independent": true,
+      "notes": "Consensus across career advice sources; Covey allows for more depth"
+    },
+    {
+      "id": "C014",
+      "claim": "Mission statement definition: something that states the purpose or goal of a business or organization",
+      "source_title": "Mission Statement Definition",
+      "source_url": "https://www.merriam-webster.com/dictionary/mission%20statement",
+      "source_type": "Academic",
+      "published_date": "ongoing",
+      "quote": null,
+      "confidence": "High",
+      "verified_independent": true,
+      "notes": "Authoritative dictionary definition"
+    }
+  ],
+  "unverified_claims": [],
+  "echo_chambers_detected": [
+    {
+      "fact": "Stephen Covey's 'Habit 2: Begin With the End in Mind' and personal mission statement concept",
+      "apparent_sources": ["FranklinCovey", "Indeed", "Multiple career sites"],
+      "true_origin": "Stephen Covey's 7 Habits of Highly Effective People (1989)"
+    },
+    {
+      "fact": "Simon Sinek's 'Start With Why' and Golden Circle framework",
+      "apparent_sources": ["Multiple business sources", "Career advice sites"],
+      "true_origin": "Simon Sinek's Start With Why (2009)"
+    }
+  ]
+}

@@ -1,0 +1,246 @@
+{
+  "article_slug": "making-a-website-for-a-small-business",
+  "research_date": "2026-01-20",
+  "citations": [
+    {
+      "id": "C001",
+      "claim": "73% of small businesses in the U.S. have a website",
+      "source_title": "Small Business Website Statistics",
+      "source_url": "https://www.networksolutions.com/blog/small-business-website-statistics/",
+      "source_type": "Practitioner",
+      "published_date": "2023",
+      "quote": null,
+      "confidence": "High",
+      "verified_independent": false,
+      "notes": "Original source is Zippia 2023; cited across multiple industry publications"
+    },
+    {
+      "id": "C002",
+      "claim": "81% of shoppers conduct online research before making a purchase",
+      "source_title": "Small Business Website Statistics",
+      "source_url": "https://www.networksolutions.com/blog/small-business-website-statistics/",
+      "source_type": "Practitioner",
+      "published_date": "2023",
+      "quote": null,
+      "confidence": "High",
+      "verified_independent": false,
+      "notes": "Original source is Zippia 2023; widely cited across industry"
+    },
+    {
+      "id": "C003",
+      "claim": "Five essential pages for small business websites: Homepage, About Us, Products/Services, Contact, Testimonials",
+      "source_title": "5 Essential Pages For Your Small Business Website",
+      "source_url": "https://www.sba.gov/blog/5-essential-pages-your-small-business-website",
+      "source_type": "Authoritative",
+      "published_date": "2024",
+      "quote": null,
+      "confidence": "High",
+      "verified_independent": true,
+      "notes": "U.S. Small Business Administration - government source"
+    },
+    {
+      "id": "C004",
+      "claim": "Homepage visitors have less than 10 seconds to convey value proposition",
+      "source_title": "5 Essential Pages For Your Small Business Website",
+      "source_url": "https://www.sba.gov/blog/5-essential-pages-your-small-business-website",
+      "source_type": "Authoritative",
+      "published_date": "2024",
+      "quote": "Research from the Nielsen Norman Group highlights that you have less than 10 seconds to convey your value proposition",
+      "confidence": "High",
+      "verified_independent": true,
+      "notes": "SBA citing Nielsen Norman Group research"
+    },
+    {
+      "id": "C005",
+      "claim": "DIY website builders cost under $30/month while professional design costs $2,500-$7,500",
+      "source_title": "Which is Better - Hiring a Web Developer or Using a DIY Website Builder?",
+      "source_url": "https://www.sba.gov/blog/which-better-hiring-web-developer-or-using-diy-website-builder",
+      "source_type": "Authoritative",
+      "published_date": "2024",
+      "quote": null,
+      "confidence": "High",
+      "verified_independent": true,
+      "notes": "U.S. Small Business Administration - government source"
+    },
+    {
+      "id": "C006",
+      "claim": "Wix is the best overall website builder for small businesses, scoring 4.8/5",
+      "source_title": "5 Best Small Business Website Builders for 2026",
+      "source_url": "https://www.websitebuilderexpert.com/website-builders/small-business/",
+      "source_type": "Practitioner",
+      "published_date": "2025-12-15",
+      "quote": null,
+      "confidence": "High",
+      "verified_independent": true,
+      "notes": "Based on 300+ hours of hands-on testing across 12 platforms"
+    },
+    {
+      "id": "C007",
+      "claim": "Squarespace was identified as the easiest website builder to use in 50 user tests",
+      "source_title": "5 Best Small Business Website Builders for 2026",
+      "source_url": "https://www.websitebuilderexpert.com/website-builders/small-business/",
+      "source_type": "Practitioner",
+      "published_date": "2025-12-15",
+      "quote": null,
+      "confidence": "High",
+      "verified_independent": true,
+      "notes": "Website Builder Expert proprietary testing"
+    },
+    {
+      "id": "C008",
+      "claim": "WordPress powers 43.4% of all websites",
+      "source_title": "How to Make a Small Business Website - Step by Step (2026)",
+      "source_url": "https://www.wpbeginner.com/wp-tutorials/how-to-make-a-small-business-website-step-by-step/",
+      "source_type": "Thought Leader",
+      "published_date": "2026",
+      "quote": null,
+      "confidence": "High",
+      "verified_independent": true,
+      "notes": "Aligns with W3Techs data"
+    },
+    {
+      "id": "C009",
+      "claim": "A small business website can be created in 60 minutes with three essentials: domain, hosting, and time",
+      "source_title": "How to Make a Small Business Website - Step by Step (2026)",
+      "source_url": "https://www.wpbeginner.com/wp-tutorials/how-to-make-a-small-business-website-step-by-step/",
+      "source_type": "Thought Leader",
+      "published_date": "2026",
+      "quote": null,
+      "confidence": "Medium",
+      "verified_independent": true,
+      "notes": "Represents optimistic timeline for basic setup"
+    },
+    {
+      "id": "C010",
+      "claim": "52% of customers judge a business's credibility based on its domain name",
+      "source_title": "How to Create a Website for a Small Business – 2026 Step-by-Step Guide",
+      "source_url": "https://elementor.com/blog/how-to-create-a-website-for-a-small-business/",
+      "source_type": "Practitioner",
+      "published_date": "2026",
+      "quote": null,
+      "confidence": "Medium",
+      "verified_independent": false,
+      "notes": "Single source; could not independently verify original study"
+    },
+    {
+      "id": "C011",
+      "claim": "Mobile devices account for approximately 62-70% of all internet traffic worldwide",
+      "source_title": "How To Create a Website for Your Business (2026)",
+      "source_url": "https://www.shopify.com/blog/how-to-create-a-website-for-my-business",
+      "source_type": "Practitioner",
+      "published_date": "2026",
+      "quote": null,
+      "confidence": "High",
+      "verified_independent": true,
+      "notes": "Verified across multiple sources including Statista"
+    },
+    {
+      "id": "C012",
+      "claim": "80% of local mobile searches lead to a conversion",
+      "source_title": "Local SEO: The Definitive Small Business Guide [2024]",
+      "source_url": "https://www.crowdspring.com/blog/local-seo/",
+      "source_type": "Practitioner",
+      "published_date": "2024",
+      "quote": null,
+      "confidence": "Medium",
+      "verified_independent": false,
+      "notes": "Commonly cited statistic but original source unclear"
+    },
+    {
+      "id": "C013",
+      "claim": "Users make snap evaluations of website design within 50 milliseconds",
+      "source_title": "Website Statistics & Trends for 2025",
+      "source_url": "https://www.convergine.com/blog/must-know-website-statistics-in-2025-trends-insights-and-what-they-mean-for-you/",
+      "source_type": "Practitioner",
+      "published_date": "2025",
+      "quote": null,
+      "confidence": "High",
+      "verified_independent": true,
+      "notes": "Based on established UX research"
+    },
+    {
+      "id": "C014",
+      "claim": "Professional custom website typically takes 2-4 weeks to complete",
+      "source_title": "The Ultimate Guide to Small Business Website Design in 2025",
+      "source_url": "https://www.highervisibility.com/website-design/learn/small-business-website-design/",
+      "source_type": "Practitioner",
+      "published_date": "2025",
+      "quote": null,
+      "confidence": "High",
+      "verified_independent": true,
+      "notes": "Aligns with industry standards"
+    },
+    {
+      "id": "C015",
+      "claim": "75% of small business sites do not use analytics tools to track performance",
+      "source_title": "[Study Results] 20 Most Common Small Business Website Mistakes",
+      "source_url": "https://gillandrews.com/common-website-mistakes-small-business/",
+      "source_type": "Practitioner",
+      "published_date": "undated",
+      "quote": null,
+      "confidence": "Medium",
+      "verified_independent": false,
+      "notes": "Based on consultant's study; methodology not fully detailed"
+    },
+    {
+      "id": "C016",
+      "claim": "Hostinger Website Builder starts at $2.99 per month",
+      "source_title": "5 Best Small Business Website Builders for 2026",
+      "source_url": "https://www.websitebuilderexpert.com/website-builders/small-business/",
+      "source_type": "Practitioner",
+      "published_date": "2025-12-15",
+      "quote": null,
+      "confidence": "High",
+      "verified_independent": true,
+      "notes": "Pricing subject to change; verify at publication"
+    },
+    {
+      "id": "C017",
+      "claim": "Average domain name is 11-13 characters long; domains under 10 characters are more memorable",
+      "source_title": "2025 Guide to Choosing the Perfect Domain Name",
+      "source_url": "https://www.nominus.com/blog/ultimate-guide-domain-name-registration-2025",
+      "source_type": "Practitioner",
+      "published_date": "2025",
+      "quote": null,
+      "confidence": "High",
+      "verified_independent": true,
+      "notes": "Industry standard guidance"
+    },
+    {
+      "id": "C018",
+      "claim": "Over 90% of successful startups (valued at $100M+) launched with a .com domain",
+      "source_title": "2025 Guide to Choosing the Perfect Domain Name",
+      "source_url": "https://www.nominus.com/blog/ultimate-guide-domain-name-registration-2025",
+      "source_type": "Practitioner",
+      "published_date": "2025",
+      "quote": null,
+      "confidence": "Medium",
+      "verified_independent": false,
+      "notes": "Could not independently verify original study"
+    }
+  ],
+  "unverified_claims": [
+    {
+      "claim": "Most small businesses fail without a website",
+      "reason": "No credible source found; correlation vs causation issues",
+      "recommendation": "Omit"
+    },
+    {
+      "claim": "Specific conversion rate improvements from website elements",
+      "reason": "Varies too widely by industry to cite specific numbers",
+      "recommendation": "Omit specific percentages"
+    }
+  ],
+  "echo_chambers_detected": [
+    {
+      "fact": "73% of small businesses have a website",
+      "apparent_sources": ["NetworkSolutions", "Wix", "BusinessDasher", "Multiple industry compilations"],
+      "true_origin": "Zippia 2023"
+    },
+    {
+      "fact": "81% of shoppers research online before purchase",
+      "apparent_sources": ["NetworkSolutions", "Wix", "BusinessDasher", "Multiple industry compilations"],
+      "true_origin": "Zippia 2023"
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "article": {
+    "title": "Mission Statement Examples",
+    "slug": "mission-statement-examples",
+    "type": "blog",
+    "target_keyword": "mission statement examples",
+    "search_volume": 33900,
+    "topic_hub": "brand manifesto"
+  },
+  "status": {
+    "current_stage": 9,
+    "pipeline_status": "initialized",
+    "hitl_approved": true,
+    "last_agent_result": "pass"
+  },
+  "tracking": {
+    "created_at": "2026-01-20T16:04:06.761451",
+    "updated_at": "2026-01-20T17:35:39.757925"
+  },
+  "pipeline_history": {
+    "agent_1_research": {
+      "status": "pass",
+      "date": "2026-01-20"
+    },
+    "agent_2_brief": {
+      "status": "pass",
+      "date": "2026-01-20"
+    },
+    "agent_3_draft": {
+      "status": "pass",
+      "date": "2026-01-20"
+    },
+    "agent_4_factcheck": {
+      "status": "pass",
+      "date": "2026-01-20"
+    },
+    "agent_5_technical": {
+      "status": "pass",
+      "date": "2026-01-20"
+    },
+    "agent_6_voice": {
+      "status": "pass",
+      "date": "2026-01-20"
+    },
+    "agent_7_engagement": {
+      "status": "pass",
+      "date": "2026-01-20"
+    },
+    "agent_8_finalization": {
+      "status": "pass",
+      "date": "2026-01-20"
+    },
+    "agent_9_image": {
+      "status": "pass",
+      "date": "2026-01-20"
+    }
+  }
+}

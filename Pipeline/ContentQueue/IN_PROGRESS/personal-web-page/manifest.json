@@ -1,0 +1,20 @@
+{
+  "article": {
+    "title": "Personal Web Page",
+    "slug": "personal-web-page",
+    "type": "blog",
+    "target_keyword": "personal web page",
+    "search_volume": 6790,
+    "topic_hub": "building a personal brand online"
+  },
+  "status": {
+    "current_stage": 0,
+    "pipeline_status": "initialized",
+    "hitl_approved": false
+  },
+  "tracking": {
+    "created_at": "2026-01-21T14:14:33.936640",
+    "updated_at": "2026-01-21T14:14:33.936645"
+  },
+  "pipeline_history": {}
+}

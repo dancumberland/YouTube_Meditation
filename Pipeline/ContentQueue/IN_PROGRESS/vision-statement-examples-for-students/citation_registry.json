@@ -1,0 +1,225 @@
+{
+  "article_slug": "vision-statement-examples-for-students",
+  "research_date": "2026-01-20",
+  "citations": [
+    {
+      "id": "C001",
+      "claim": "Writing down goals increases achievement by approximately 42%",
+      "source_title": "The Impact of Commitment, Accountability, and Written Goals on Goal Achievement",
+      "source_url": "https://scholar.dominican.edu/psychology-faculty-conference-presentations/3/",
+      "source_type": "Academic",
+      "published_date": "2015",
+      "quote": "My study provides empirical evidence for the effectiveness of three coaching tools: accountability, commitment, and writing down one's goals.",
+      "confidence": "High",
+      "verified_independent": true,
+      "notes": "Primary source for goal-writing research. 267 participants. Widely cited but all citations trace back to this single study."
+    },
+    {
+      "id": "C002",
+      "claim": "76% success rate achieved with written goals plus weekly accountability partner",
+      "source_title": "Goals Research Summary - Dominican University",
+      "source_url": "https://www.dominican.edu/sites/default/files/2020-02/gailmatthews-harvard-goals-researchsummary.pdf",
+      "source_type": "Academic",
+      "published_date": "2015",
+      "quote": "More than 70 percent of the participants who sent weekly updates to a friend reported successful goal achievement, compared to 35 percent of those who kept their goals to themselves.",
+      "confidence": "High",
+      "verified_independent": true,
+      "notes": "From Matthews study summary document"
+    },
+    {
+      "id": "C003",
+      "claim": "Specific and challenging goals lead to better performance than vague or easy goals",
+      "source_title": "New Directions in Goal-Setting Theory",
+      "source_url": "https://home.ubalt.edu/tmitch/642/articles syllabus/locke latham new dir gs curr dir psy sci 2006.pdf",
+      "source_type": "Academic",
+      "published_date": "2006",
+      "quote": null,
+      "confidence": "High",
+      "verified_independent": true,
+      "notes": "Foundational goal-setting theory research. Among most validated theories in organizational psychology. Multiple independent replications."
+    },
+    {
+      "id": "C004",
+      "claim": "Students with vivid personal vision are more committed to their semester goals",
+      "source_title": "The Role of a Vivid and Challenging Personal Vision in Goal Hierarchies",
+      "source_url": "https://www.researchgate.net/publication/44591588_The_Role_of_a_Vivid_and_Challenging_Personal_Vision_in_Goal_Hierarchies",
+      "source_type": "Academic",
+      "published_date": "2010",
+      "quote": "Students who naturally set a challenging and vivid personal vision also set more difficult and specific college goals.",
+      "confidence": "High",
+      "verified_independent": true,
+      "notes": "Best student-specific vision research found. Published in The Journal of Psychology."
+    },
+    {
+      "id": "C005",
+      "claim": "People with calling orientation report higher life and work satisfaction",
+      "source_title": "Jobs, Careers, and Callings: People's Relations to Their Work",
+      "source_url": "https://www.sciencedirect.com/science/article/abs/pii/S0092656697921620",
+      "source_type": "Academic",
+      "published_date": "1997",
+      "quote": null,
+      "confidence": "High",
+      "verified_independent": true,
+      "notes": "Foundational research by Amy Wrzesniewski. Replicated in subsequent studies. Connects vision clarity to calling orientation."
+    },
+    {
+      "id": "C006",
+      "claim": "Meaning in the PERMA model involves using signature strengths in service of something larger than yourself",
+      "source_title": "Martin Seligman's Positive Psychology Theory",
+      "source_url": "https://positivepsychology.com/positive-psychology-theory/",
+      "source_type": "Thought Leader",
+      "published_date": "2011",
+      "quote": "Using your signature strengths and virtues in the service of something much larger than you are.",
+      "confidence": "High",
+      "verified_independent": true,
+      "notes": "PERMA model from Seligman's 'Flourish' (2011). Secondary source article but accurately represents primary work."
+    },
+    {
+      "id": "C007",
+      "claim": "Vision statement is future-focused; mission statement is present-focused",
+      "source_title": "A Step-By-Step Guide To Creating a Personal Vision Statement",
+      "source_url": "https://www.indeed.com/career-advice/career-development/personal-vision-statement",
+      "source_type": "Practitioner",
+      "published_date": "2024",
+      "quote": null,
+      "confidence": "High",
+      "verified_independent": true,
+      "notes": "Industry consensus across multiple sources (Indeed, YourDictionary, Fisher OSU). Independently verified."
+    },
+    {
+      "id": "C008",
+      "claim": "Recommended vision statement length is 30-40 words",
+      "source_title": "A Step-By-Step Guide To Creating a Personal Vision Statement",
+      "source_url": "https://www.indeed.com/career-advice/career-development/personal-vision-statement",
+      "source_type": "Practitioner",
+      "published_date": "2024",
+      "quote": "A vision statement typically communicates your goal in 30 to 40 words.",
+      "confidence": "Medium",
+      "verified_independent": false,
+      "notes": "Single source guideline. Present as recommendation, not rule."
+    },
+    {
+      "id": "C009",
+      "claim": "Only 4% of college student passions are work-related",
+      "source_title": "On Passion and Its Discontents",
+      "source_url": "https://calnewport.com/on-passion-and-its-discontents/",
+      "source_type": "Thought Leader",
+      "published_date": "2012",
+      "quote": "One key study found that while 84% of college students had a 'passion,' almost all of them were related to hobbies like sports or music—not actual careers. Only 4% of passions were work-related.",
+      "confidence": "Medium",
+      "verified_independent": false,
+      "notes": "Cal Newport citing Vallerand study. Single secondary source. Include with attribution."
+    },
+    {
+      "id": "C010",
+      "claim": "Career vision statements should be based on values and evolve over time",
+      "source_title": "The Why and How of Career Vision Statements",
+      "source_url": "https://fisher.osu.edu/blogs/leadreadtoday/why-and-how-career-vision-statements",
+      "source_type": "Practitioner",
+      "published_date": "2024",
+      "quote": null,
+      "confidence": "Medium",
+      "verified_independent": false,
+      "notes": "Academic institution (OSU Fisher College) but no formal citations in article. Practitioner guidance."
+    },
+    {
+      "id": "C011",
+      "claim": "Western ikigai Venn diagram was created by Andres Zuzunaga in 2011, not traditional Japanese",
+      "source_title": "What is Ikigai? Ikigai Misunderstood and the Origin of the Ikigai Venn Diagram",
+      "source_url": "https://ikigaitribe.com/ikigai/ikigai-misunderstood/",
+      "source_type": "Third-Party",
+      "published_date": "2020",
+      "quote": "Full credit for the Venn diagram of Purpose should go to Spanish author and psychological astrologer, Andres Zuzunaga, who created it in 2011.",
+      "confidence": "High",
+      "verified_independent": true,
+      "notes": "Important cultural distinction. If using ikigai, note this is Western interpretation, not traditional Japanese."
+    },
+    {
+      "id": "C012",
+      "claim": "Only 31% of Japanese consider work their ikigai",
+      "source_title": "What is Ikigai? Ikigai Misunderstood and the Origin of the Ikigai Venn Diagram",
+      "source_url": "https://ikigaitribe.com/ikigai/ikigai-misunderstood/",
+      "source_type": "Third-Party",
+      "published_date": "2020",
+      "quote": "In a survey of 2,000 Japanese men and women conducted by Central Research Services in 2010, just 31% of recipients considered work as their ikigai.",
+      "confidence": "Medium",
+      "verified_independent": false,
+      "notes": "Single survey cited. Include only if discussing ikigai cultural context."
+    },
+    {
+      "id": "C013",
+      "claim": "Five years is effective timeframe for student vision statements",
+      "source_title": "Personal Vision Statement Examples To Educate and Inspire",
+      "source_url": "https://www.yourdictionary.com/articles/personal-vision-examples",
+      "source_type": "Practitioner",
+      "published_date": "2024",
+      "quote": "Five years is a big life jump for students, and it's the perfect time frame for your vision statement.",
+      "confidence": "Medium",
+      "verified_independent": true,
+      "notes": "Common framing across multiple practitioner sources. Not universally required."
+    },
+    {
+      "id": "C014",
+      "claim": "Logotherapy holds that 'will to meaning' is primary human motivation",
+      "source_title": "Logotherapy: Viktor Frankl's Theory of Meaning",
+      "source_url": "https://positivepsychology.com/viktor-frankl-logotherapy/",
+      "source_type": "Thought Leader",
+      "published_date": "undated",
+      "quote": "Logotherapy is founded on the premise that the primary motivational force of individuals is to find meaning in life.",
+      "confidence": "High",
+      "verified_independent": true,
+      "notes": "Foundational psychological theory. Viktor Frankl's work widely recognized."
+    },
+    {
+      "id": "C015",
+      "claim": "Personal manifesto is related but distinct from vision statement - longer and more emotional",
+      "source_title": "Write Your Manifesto (here's how)",
+      "source_url": "https://themeaningmovement.com/write-your-manifesto/",
+      "source_type": "Practitioner",
+      "published_date": "undated",
+      "quote": null,
+      "confidence": "High",
+      "verified_independent": true,
+      "notes": "TMM hub pillar content. Establishes manifesto vs. mission/vision distinctions."
+    }
+  ],
+  "unverified_claims": [
+    {
+      "claim": "Most students don't know what they want for their future",
+      "reason": "No specific data found quantifying this. Common assumption but not empirically verified.",
+      "recommendation": "Include with caveat - use 'many students' rather than 'most students'"
+    },
+    {
+      "claim": "Harvard/Yale 1953 goal study showed written goals lead to success",
+      "reason": "This study never existed - debunked urban legend",
+      "recommendation": "Omit entirely. Reference Matthews (2015) study instead."
+    },
+    {
+      "claim": "Specific success rates for vision boards",
+      "reason": "No peer-reviewed research found on vision board effectiveness",
+      "recommendation": "Omit specific numbers. Can mention vision boards as related tool without claims about effectiveness."
+    }
+  ],
+  "echo_chambers_detected": [
+    {
+      "fact": "Writing goals down increases achievement by 42%",
+      "apparent_sources": ["Multiple blog posts", "Career advice sites", "Business publications"],
+      "true_origin": "Matthews (2015) Dominican University study - all citations trace to this single study"
+    },
+    {
+      "fact": "Harvard/Yale 1953 goal study",
+      "apparent_sources": ["Fast Company article", "Various motivational content"],
+      "true_origin": "Urban legend - study never existed. Debunked in 1996 Fast Company article."
+    },
+    {
+      "fact": "PERMA model elements",
+      "apparent_sources": ["Multiple positive psychology websites"],
+      "true_origin": "Seligman 'Flourish' (2011) - all accurate citations but trace to single source"
+    },
+    {
+      "fact": "Ikigai as career-finding Venn diagram",
+      "apparent_sources": ["Career coaching sites", "Purpose-finding blogs", "Life coaching content"],
+      "true_origin": "Western creation by Marc Winn (2014), combining Zuzunaga's Purpose Venn (2011) with Japanese ikigai concept. Not traditional Japanese."
+    }
+  ]
+}

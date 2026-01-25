@@ -1,0 +1,20 @@
+{
+  "article": {
+    "title": "Define Values",
+    "slug": "define-values",
+    "type": "blog",
+    "target_keyword": "define values",
+    "search_volume": 5490,
+    "topic_hub": "personal values"
+  },
+  "status": {
+    "current_stage": 0,
+    "pipeline_status": "initialized",
+    "hitl_approved": false
+  },
+  "tracking": {
+    "created_at": "2026-01-21T14:14:33.937194",
+    "updated_at": "2026-01-21T14:14:33.937196"
+  },
+  "pipeline_history": {}
+}

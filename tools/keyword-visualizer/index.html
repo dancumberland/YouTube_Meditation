@@ -1,0 +1,1455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Redwood Content Strategy | Keyword Architecture</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: linear-gradient(135deg, #040955 0%, #0F172A 50%, #1E293B 100%);
+            min-height: 100vh;
+            color: #FFFFFF;
+            overflow-x: hidden;
+        }
+
+        header {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem 1rem 1rem;
+            position: relative;
+        }
+
+        .logo {
+            position: absolute;
+            left: 1.5rem;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 48px;
+            height: 48px;
+        }
+
+        .logo a {
+            display: block;
+            width: 100%;
+            height: 100%;
+        }
+
+        .logo img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        footer {
+            position: fixed;
+            bottom: 0.5rem;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-size: 0.7rem;
+            color: #64748B;
+            z-index: 200;
+        }
+
+        footer a {
+            color: #94A3B8;
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        footer a:hover {
+            color: #F0FF1E;
+        }
+
+        footer .linkedin-icon {
+            width: 14px;
+            height: 14px;
+            vertical-align: middle;
+        }
+
+        .header-content {
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 1.8rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        header p {
+            color: #94A3B8;
+            font-size: 0.95rem;
+        }
+
+        .stats-container {
+            text-align: center;
+            padding-bottom: 1rem;
+        }
+
+        .stats {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #F0FF1E;
+        }
+
+        .stat-label {
+            font-size: 0.75rem;
+            color: #94A3B8;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        #canvas-container {
+            position: relative;
+            width: 100%;
+            height: calc(100vh - 180px);
+            min-height: 500px;
+            overflow: hidden;
+        }
+
+        canvas {
+            display: block;
+            cursor: grab;
+        }
+
+        canvas.dragging {
+            cursor: grabbing;
+        }
+
+        .tooltip {
+            position: absolute;
+            background: rgba(15, 23, 42, 0.95);
+            border: 1px solid #D21476;
+            border-radius: 8px;
+            padding: 12px 16px;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.2s;
+            max-width: 280px;
+            z-index: 100;
+        }
+
+        .tooltip.visible {
+            opacity: 1;
+        }
+
+        .tooltip.locked {
+            border-color: #F0FF1E;
+            border-width: 2px;
+            pointer-events: auto;
+        }
+
+        .tooltip h3 {
+            color: #F0FF1E;
+            font-size: 0.9rem;
+            margin-bottom: 4px;
+        }
+
+        .tooltip p {
+            color: #CBD5E1;
+            font-size: 0.8rem;
+            line-height: 1.4;
+        }
+
+        .tooltip .type {
+            display: inline-block;
+            background: #D21476;
+            color: white;
+            font-size: 0.65rem;
+            padding: 2px 6px;
+            border-radius: 3px;
+            margin-bottom: 6px;
+            text-transform: uppercase;
+        }
+
+        .legend {
+            position: fixed;
+            bottom: 1rem;
+            left: 1rem;
+            background: rgba(15, 23, 42, 0.9);
+            border: 1px solid #334155;
+            border-radius: 8px;
+            padding: 12px 16px;
+            font-size: 0.75rem;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 6px;
+        }
+
+        .legend-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .legend-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+        }
+
+        .legend-dot.center { background: #D21476; }
+        .legend-dot.pillar { background: #D21476; border: 2px solid #F0FF1E; }
+        .legend-dot.support { background: #040955; border: 2px solid #D21476; }
+        .legend-dot.spoke { background: #1E293B; border: 2px solid #D21476; }
+
+        .instructions {
+            position: fixed;
+            bottom: 1rem;
+            right: 1rem;
+            background: rgba(15, 23, 42, 0.9);
+            border: 1px solid #334155;
+            border-radius: 8px;
+            padding: 12px 16px;
+            font-size: 0.75rem;
+            color: #94A3B8;
+        }
+
+        .instructions strong {
+            color: #F0FF1E;
+        }
+
+        @media (max-width: 768px) {
+            header h1 { font-size: 1.4rem; }
+            .stats { gap: 1rem; }
+            .legend, .instructions { display: none; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo">
+            <a href="https://dancumberlandlabs.com" target="_blank" rel="noopener">
+                <img src="logo.png" alt="DC Labs">
+            </a>
+        </div>
+        <div class="header-content">
+            <h1>Redwood Valuation Content Architecture</h1>
+            <p>Interactive keyword strategy map — 200+ articles organized in hub/spoke clusters</p>
+        </div>
+    </header>
+    <div class="stats-container">
+        <div class="stats">
+            <div class="stat">
+                <div class="stat-value">10</div>
+                <div class="stat-label">Pillar Hubs</div>
+            </div>
+            <div class="stat">
+                <div class="stat-value">46</div>
+                <div class="stat-label">Supporting Hubs</div>
+            </div>
+            <div class="stat">
+                <div class="stat-value">182</div>
+                <div class="stat-label">Spoke Articles</div>
+            </div>
+            <div class="stat">
+                <div class="stat-value">238</div>
+                <div class="stat-label">Total Pages</div>
+            </div>
+        </div>
+    </div>
+
+    <div id="canvas-container">
+        <canvas id="canvas"></canvas>
+        <div class="tooltip" id="tooltip"></div>
+    </div>
+
+    <div class="legend">
+        <div class="legend-item"><div class="legend-dot center"></div> Central Hub</div>
+        <div class="legend-item"><div class="legend-dot pillar"></div> Pillar Hub (10)</div>
+        <div class="legend-item"><div class="legend-dot support"></div> Supporting Hub (46)</div>
+        <div class="legend-item"><div class="legend-dot spoke"></div> Spoke Article (182)</div>
+    </div>
+
+    <div class="instructions">
+        <strong>Click pillar</strong> to expand/collapse<br>
+        <strong>Click node</strong> to lock tooltip<br>
+        <strong>Scroll</strong> to zoom in/out<br>
+        <strong>Drag</strong> to pan around
+    </div>
+
+    <div class="zoom-controls" id="zoom-controls">
+        <button id="zoom-in" title="Zoom In">+</button>
+        <button id="zoom-reset" title="Reset View">Reset</button>
+        <button id="zoom-out" title="Zoom Out">−</button>
+    </div>
+
+    <style>
+        .zoom-controls {
+            position: fixed;
+            top: 50%;
+            right: 1rem;
+            transform: translateY(-50%);
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            z-index: 100;
+        }
+
+        .zoom-controls button {
+            width: 36px;
+            height: 36px;
+            background: rgba(15, 23, 42, 0.9);
+            border: 1px solid #334155;
+            border-radius: 6px;
+            color: #F0FF1E;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: background 0.2s, border-color 0.2s;
+        }
+
+        .zoom-controls button:hover {
+            background: rgba(30, 41, 59, 0.95);
+            border-color: #D21476;
+        }
+
+        #zoom-reset {
+            font-size: 0.65rem;
+            font-weight: 600;
+        }
+
+        @media (max-width: 768px) {
+            .zoom-controls { display: none; }
+        }
+    </style>
+
+    <script>
+        // Content data structure - Complete keyword architecture from strategy docs
+        const data = {
+            center: {
+                id: 'center',
+                label: 'Redwood\nValuation',
+                type: 'center',
+                description: 'Full-service valuation firm: 409A, ASC 820, litigation support, fairness opinions, M&A, estate/gift, IP, and digital assets.'
+            },
+            pillars: [
+                // === PRIMARY HEAD KEYWORDS (Tier 1) ===
+                {
+                    id: 'p1',
+                    label: '409A\nValuation',
+                    type: 'pillar',
+                    description: '~33% of practice. Series B through pre-IPO. Complete guide covering safe harbor, methods, compliance.',
+                    color: '#D21476',
+                    supports: [
+                        { id: 's1_1', label: 'SaaS Companies', description: 'Industry-specific methodology for ARR multiples, churn considerations',
+                          spokes: [
+                              { id: 'sp1_1', label: 'Fintech 409A' },
+                              { id: 'sp1_2', label: 'Biotech 409A' },
+                              { id: 'sp1_3', label: 'AI/ML Companies' },
+                              { id: 'sp1_4', label: 'What is 409A' }
+                          ]
+                        },
+                        { id: 's1_2', label: 'Down Round', description: 'Distressed valuations, anti-dilution, repricing scenarios',
+                          spokes: [
+                              { id: 'sp1_5', label: 'ISO vs NSO' },
+                              { id: 'sp1_6', label: 'Founder Options' },
+                              { id: 'sp1_7', label: 'Post-Acquisition' },
+                              { id: 'sp1_8', label: 'Anti-Dilution' }
+                          ]
+                        },
+                        { id: 's1_3', label: 'Safe Harbor', description: 'Compliance-focused guide for audit defense and IRS protection',
+                          spokes: [
+                              { id: 'sp1_9', label: 'Safe Harbor Explained' },
+                              { id: 'sp1_10', label: 'OPM Method' },
+                              { id: 'sp1_11', label: 'PWERM Method' },
+                              { id: 'sp1_12', label: 'Backsolve Method' }
+                          ]
+                        },
+                        { id: 's1_4', label: 'Board Guide', description: 'Decision-maker perspective on fiduciary duty and oversight',
+                          spokes: [
+                              { id: 'sp1_13', label: 'Audit Defense' },
+                              { id: 'sp1_14', label: 'IPO Planning' },
+                              { id: 'sp1_15', label: 'Common vs Preferred' },
+                              { id: 'sp1_16', label: 'QSBS Considerations' }
+                          ]
+                        },
+                        { id: 's1_5', label: 'Cost & Timeline', description: 'Pricing, timing, and refresh requirements',
+                          spokes: [
+                              { id: 'sp1_17', label: '409A Cost Guide' },
+                              { id: 'sp1_18', label: '409A Timeline' },
+                              { id: 'sp1_19', label: 'Refresh Schedule' },
+                              { id: 'sp1_20', label: 'When Required' }
+                          ]
+                        }
+                    ]
+                },
+                {
+                    id: 'p2',
+                    label: 'ASC 820\nPortfolio',
+                    type: 'pillar',
+                    description: '~33% of practice. Fund CFO audience. Fair value measurement for venture and PE funds.',
+                    color: '#D21476',
+                    supports: [
+                        { id: 's2_1', label: 'Level 3 Disclosure', description: 'Compliance guide for audit defense and LP reporting',
+                          spokes: [
+                              { id: 'sp2_1', label: 'What is ASC 820' },
+                              { id: 'sp2_2', label: 'Level 1/2/3 Difference' },
+                              { id: 'sp2_3', label: 'Valuation Methods' },
+                              { id: 'sp2_4', label: 'Documentation Req' }
+                          ]
+                        },
+                        { id: 's2_2', label: 'Venture Funds', description: 'VC-specific methodology for early-stage and binary outcomes',
+                          spokes: [
+                              { id: 'sp2_5', label: 'Revaluation Frequency' },
+                              { id: 'sp2_6', label: 'Subsequent Events' },
+                              { id: 'sp2_7', label: 'Cost vs Fair Value' },
+                              { id: 'sp2_8', label: 'Early-Stage Methods' }
+                          ]
+                        },
+                        { id: 's2_3', label: 'PE Funds', description: 'Buyout valuation with EBITDA multiples and control premiums',
+                          spokes: [
+                              { id: 'sp2_9', label: 'Carried Interest' },
+                              { id: 'sp2_10', label: 'Down Round Treatment' },
+                              { id: 'sp2_11', label: 'Secondary Transactions' },
+                              { id: 'sp2_12', label: 'Control Premiums' }
+                          ]
+                        },
+                        { id: 's2_4', label: 'Quarterly Process', description: 'Operational workflow guide for efficiency',
+                          spokes: [
+                              { id: 'sp2_13', label: 'LP Reporting' },
+                              { id: 'sp2_14', label: 'WACC Calculation' },
+                              { id: 'sp2_15', label: 'Terminal Value' },
+                              { id: 'sp2_16', label: 'Exit Scenarios' }
+                          ]
+                        },
+                        { id: 's2_5', label: 'Audit Defense', description: 'Documentation and auditor question preparation',
+                          spokes: [
+                              { id: 'sp2_17', label: 'ASC 820 vs IFRS 13' },
+                              { id: 'sp2_18', label: 'Auditor Questions' },
+                              { id: 'sp2_19', label: 'Calibration' },
+                              { id: 'sp2_20', label: 'Disclosure Examples' }
+                          ]
+                        }
+                    ]
+                },
+                {
+                    id: 'p3',
+                    label: 'Litigation\nSupport',
+                    type: 'pillar',
+                    description: '$750K year-one target. Expert witness and damages analysis for lawyers and litigation teams.',
+                    color: '#D21476',
+                    supports: [
+                        { id: 's3_1', label: 'Expert Testimony', description: 'Preparation, deposition, and trial process guide',
+                          spokes: [
+                              { id: 'sp3_1', label: 'Expert Testimony Basics' },
+                              { id: 'sp3_2', label: 'Deposition Prep' },
+                              { id: 'sp3_3', label: 'Report Requirements' },
+                              { id: 'sp3_4', label: 'Daubert Standards' },
+                              { id: 'sp3_5', label: 'Cross-Examination Prep' }
+                          ]
+                        },
+                        { id: 's3_2', label: 'Lost Profits', description: 'Before/after, yardstick, and but-for analysis methods',
+                          spokes: [
+                              { id: 'sp3_6', label: 'How to Calculate' },
+                              { id: 'sp3_7', label: 'Before/After Method' },
+                              { id: 'sp3_8', label: 'Yardstick Method' },
+                              { id: 'sp3_9', label: 'Startup Lost Profits' },
+                              { id: 'sp3_10', label: 'Business Interruption' }
+                          ]
+                        },
+                        { id: 's3_3', label: 'Forensic Accounting', description: 'Document analysis, tracing, and fraud detection',
+                          spokes: [
+                              { id: 'sp3_11', label: 'Breach of Contract' },
+                              { id: 'sp3_12', label: 'IP Infringement' },
+                              { id: 'sp3_13', label: 'Financial Fraud' },
+                              { id: 'sp3_14', label: 'Discovery Support' }
+                          ]
+                        },
+                        { id: 's3_4', label: 'Divorce Valuation', description: 'Marital estate and personal goodwill allocation',
+                          spokes: [
+                              { id: 'sp3_15', label: 'Personal Goodwill' },
+                              { id: 'sp3_16', label: 'Marital Dissolution' },
+                              { id: 'sp3_17', label: 'Professional Practice' },
+                              { id: 'sp3_18', label: 'Business vs Personal' }
+                          ]
+                        },
+                        { id: 's3_5', label: 'Shareholder Disputes', description: 'Oppression claims and fair value determination',
+                          spokes: [
+                              { id: 'sp3_19', label: 'Oppression Claims' },
+                              { id: 'sp3_20', label: 'Minority Squeeze-Out' },
+                              { id: 'sp3_21', label: 'Buy-Sell Disputes' },
+                              { id: 'sp3_22', label: 'Fair Value Standard' }
+                          ]
+                        }
+                    ]
+                },
+                {
+                    id: 'p4',
+                    label: 'Fairness\nOpinion',
+                    type: 'pillar',
+                    description: '$400K+ engagements. M&A focus for board members. Currently zero content on site.',
+                    color: '#D21476',
+                    supports: [
+                        { id: 's4_1', label: 'vs 409A Valuation', description: 'Comparison clarifying scope and standard differences',
+                          spokes: [
+                              { id: 'sp4_1', label: 'What is Fairness Opinion' },
+                              { id: 'sp4_2', label: 'When Required' },
+                              { id: 'sp4_3', label: 'vs Business Valuation' },
+                              { id: 'sp4_4', label: 'Scope Differences' }
+                          ]
+                        },
+                        { id: 's4_2', label: 'Going Private/LBO', description: 'Management buyout and sponsor-backed transactions',
+                          spokes: [
+                              { id: 'sp4_5', label: 'Leveraged Buyouts' },
+                              { id: 'sp4_6', label: 'Family Business Sale' },
+                              { id: 'sp4_7', label: 'MBO Considerations' },
+                              { id: 'sp4_8', label: 'Sponsor-Backed' }
+                          ]
+                        },
+                        { id: 's4_3', label: 'Shareholder Vote', description: 'Proxy disclosure and SEC requirements',
+                          spokes: [
+                              { id: 'sp4_9', label: 'Board Approval' },
+                              { id: 'sp4_10', label: 'Standard of Review' },
+                              { id: 'sp4_11', label: 'Legal Defensibility' },
+                              { id: 'sp4_12', label: 'Litigation Risk' }
+                          ]
+                        },
+                        { id: 's4_4', label: 'Process & Timeline', description: 'Engagement through delivery workflow',
+                          spokes: [
+                              { id: 'sp4_13', label: 'How Long' },
+                              { id: 'sp4_14', label: 'Cost Guide' },
+                              { id: 'sp4_15', label: 'Preparation Checklist' },
+                              { id: 'sp4_16', label: 'Document Requirements' }
+                          ]
+                        },
+                        { id: 's4_5', label: 'Fiduciary Duty', description: 'Business judgment rule and entire fairness standard',
+                          spokes: [
+                              { id: 'sp4_17', label: 'Market vs DCF' },
+                              { id: 'sp4_18', label: 'Premium Analysis' },
+                              { id: 'sp4_19', label: 'Contribution Analysis' },
+                              { id: 'sp4_20', label: 'Entire Fairness' }
+                          ]
+                        }
+                    ]
+                },
+                {
+                    id: 'p5',
+                    label: 'Token\nValuation',
+                    type: 'pillar',
+                    description: 'High-growth area. Competitive vs Teknos. Pre-TGE through trading lifecycle.',
+                    color: '#D21476',
+                    supports: [
+                        { id: 's5_1', label: 'Pre-Launch Method', description: 'Seed and private round valuation methodology',
+                          spokes: [
+                              { id: 'sp5_1', label: 'Token Methods' },
+                              { id: 'sp5_2', label: 'Pre vs Post TGE' },
+                              { id: 'sp5_3', label: 'Before Trading' },
+                              { id: 'sp5_4', label: 'Seed Round Pricing' }
+                          ]
+                        },
+                        { id: 's5_2', label: 'TGE Valuation', description: 'Token generation event pricing and allocation',
+                          spokes: [
+                              { id: 'sp5_5', label: 'Tokenomics Impact' },
+                              { id: 'sp5_6', label: 'Utility vs Security' },
+                              { id: 'sp5_7', label: 'Vesting & Lockups' },
+                              { id: 'sp5_8', label: 'Allocation Impact' }
+                          ]
+                        },
+                        { id: 's5_3', label: 'DeFi Protocols', description: 'Governance, utility, and yield token valuation',
+                          spokes: [
+                              { id: 'sp5_9', label: 'Governance Tokens' },
+                              { id: 'sp5_10', label: 'Yield Tokens' },
+                              { id: 'sp5_11', label: 'Protocol Revenue' },
+                              { id: 'sp5_12', label: 'TVL Analysis' }
+                          ]
+                        },
+                        { id: 's5_4', label: 'Tax Reporting', description: 'IRS guidance and cost basis determination',
+                          spokes: [
+                              { id: 'sp5_13', label: 'Staking Rewards' },
+                              { id: 'sp5_14', label: 'Fork Events' },
+                              { id: 'sp5_15', label: 'Burn Mechanics' },
+                              { id: 'sp5_16', label: 'IRS Guidance' }
+                          ]
+                        },
+                        { id: 's5_5', label: 'Estate Planning', description: 'Digital asset transfer and illiquidity discounts',
+                          spokes: [
+                              { id: 'sp5_17', label: 'Founder Allocation' },
+                              { id: 'sp5_18', label: 'Crypto vs Token' },
+                              { id: 'sp5_19', label: 'Token vs 409A' },
+                              { id: 'sp5_20', label: 'Illiquidity Discount' }
+                          ]
+                        }
+                    ]
+                },
+                // === SECONDARY HEAD KEYWORDS (Tier 2) ===
+                {
+                    id: 'p6',
+                    label: 'M&A\nValuation',
+                    type: 'pillar',
+                    description: 'Business valuation for sale. Transaction support, synergy analysis, earnout structuring.',
+                    color: '#D21476',
+                    supports: [
+                        { id: 's6_1', label: 'Pre-Sale Prep', description: 'Getting ready for sale, maximizing value',
+                          spokes: [
+                              { id: 'sp6_1', label: 'Business for Sale' },
+                              { id: 'sp6_2', label: 'Value Drivers' },
+                              { id: 'sp6_3', label: 'Due Diligence Prep' },
+                              { id: 'sp6_4', label: 'Seller Reps' }
+                          ]
+                        },
+                        { id: 's6_2', label: 'PPA/ASC 805', description: 'Purchase price allocation for acquirers',
+                          spokes: [
+                              { id: 'sp6_5', label: 'What is PPA' },
+                              { id: 'sp6_6', label: 'ASC 805 Guide' },
+                              { id: 'sp6_7', label: 'Goodwill Allocation' },
+                              { id: 'sp6_8', label: 'Bargain Purchase' }
+                          ]
+                        },
+                        { id: 's6_3', label: 'Synergy Analysis', description: 'Quantifying deal value beyond standalone',
+                          spokes: [
+                              { id: 'sp6_9', label: 'Revenue Synergies' },
+                              { id: 'sp6_10', label: 'Cost Synergies' },
+                              { id: 'sp6_11', label: 'Integration Value' },
+                              { id: 'sp6_12', label: 'Synergy Timeline' }
+                          ]
+                        },
+                        { id: 's6_4', label: 'Earnout Structure', description: 'Contingent consideration valuation',
+                          spokes: [
+                              { id: 'sp6_13', label: 'Earnout Basics' },
+                              { id: 'sp6_14', label: 'Milestone Triggers' },
+                              { id: 'sp6_15', label: 'Contingent Consider' },
+                              { id: 'sp6_16', label: 'Monte Carlo' }
+                          ]
+                        }
+                    ]
+                },
+                {
+                    id: 'p7',
+                    label: 'Intangible\nAssets',
+                    type: 'pillar',
+                    description: '50-70% of enterprise value. Customer relationships, technology, trade names, goodwill.',
+                    color: '#D21476',
+                    supports: [
+                        { id: 's7_1', label: 'Customer Relationships', description: 'Valuing customer base and contracts',
+                          spokes: [
+                              { id: 'sp7_1', label: 'Customer Value' },
+                              { id: 'sp7_2', label: 'Attrition Analysis' },
+                              { id: 'sp7_3', label: 'Contract Value' },
+                              { id: 'sp7_4', label: 'MEEM Method' }
+                          ]
+                        },
+                        { id: 's7_2', label: 'Developed Technology', description: 'Software, patents, proprietary tech',
+                          spokes: [
+                              { id: 'sp7_5', label: 'Software Valuation' },
+                              { id: 'sp7_6', label: 'Patent Value' },
+                              { id: 'sp7_7', label: 'Relief from Royalty' },
+                              { id: 'sp7_8', label: 'Cost Approach' }
+                          ]
+                        },
+                        { id: 's7_3', label: 'Trade Names', description: 'Brand, trademark, and trade name value',
+                          spokes: [
+                              { id: 'sp7_9', label: 'Brand Valuation' },
+                              { id: 'sp7_10', label: 'Trademark Value' },
+                              { id: 'sp7_11', label: 'Royalty Rates' },
+                              { id: 'sp7_12', label: 'Brand Strength' }
+                          ]
+                        },
+                        { id: 's7_4', label: 'Goodwill Analysis', description: 'Residual value and impairment testing',
+                          spokes: [
+                              { id: 'sp7_13', label: 'What Triggers Test' },
+                              { id: 'sp7_14', label: 'ASC 350 Guide' },
+                              { id: 'sp7_15', label: 'Impairment Process' },
+                              { id: 'sp7_16', label: 'Reporting Units' }
+                          ]
+                        }
+                    ]
+                },
+                {
+                    id: 'p8',
+                    label: 'Estate &\nGift Tax',
+                    type: 'pillar',
+                    description: 'High-value planning. FLP/LLC structures, QFOBI, succession planning.',
+                    color: '#D21476',
+                    supports: [
+                        { id: 's8_1', label: 'Estate Planning', description: 'Comprehensive estate valuation strategies',
+                          spokes: [
+                              { id: 'sp8_1', label: 'Estate Tax Basics' },
+                              { id: 'sp8_2', label: 'Exemption Planning' },
+                              { id: 'sp8_3', label: 'Portability' },
+                              { id: 'sp8_4', label: 'State Estate Tax' }
+                          ]
+                        },
+                        { id: 's8_2', label: 'Gift Tax Planning', description: 'Lifetime transfer strategies',
+                          spokes: [
+                              { id: 'sp8_5', label: 'Gift Tax Basics' },
+                              { id: 'sp8_6', label: 'Annual Exclusion' },
+                              { id: 'sp8_7', label: 'Split Gifts' },
+                              { id: 'sp8_8', label: 'Valuation Timing' }
+                          ]
+                        },
+                        { id: 's8_3', label: 'FLP/LLC Structures', description: 'Entity discounts and structures',
+                          spokes: [
+                              { id: 'sp8_9', label: 'FLP Valuation' },
+                              { id: 'sp8_10', label: 'LLC Discounts' },
+                              { id: 'sp8_11', label: 'Lack of Control' },
+                              { id: 'sp8_12', label: 'Marketability' }
+                          ]
+                        },
+                        { id: 's8_4', label: 'QFOBI Deduction', description: 'Qualified family-owned business',
+                          spokes: [
+                              { id: 'sp8_13', label: 'QFOBI Eligibility' },
+                              { id: 'sp8_14', label: 'Deduction Calc' },
+                              { id: 'sp8_15', label: 'Requirements' },
+                              { id: 'sp8_16', label: 'Succession Rules' }
+                          ]
+                        }
+                    ]
+                },
+                {
+                    id: 'p9',
+                    label: 'QSBS\nSection 1202',
+                    type: 'pillar',
+                    description: 'Growing tax planning area. Section 1202 eligibility, exit optimization.',
+                    color: '#D21476',
+                    supports: [
+                        { id: 's9_1', label: 'Eligibility Requirements', description: 'Meeting QSBS qualification tests',
+                          spokes: [
+                              { id: 'sp9_1', label: 'What is QSBS' },
+                              { id: 'sp9_2', label: 'Active Business Test' },
+                              { id: 'sp9_3', label: 'Gross Asset Test' },
+                              { id: 'sp9_4', label: 'Holding Period' }
+                          ]
+                        },
+                        { id: 's9_2', label: 'Exit Planning', description: 'Maximizing tax benefits at exit',
+                          spokes: [
+                              { id: 'sp9_5', label: 'Exclusion Amount' },
+                              { id: 'sp9_6', label: 'Stacking Benefits' },
+                              { id: 'sp9_7', label: 'Rollover Rules' },
+                              { id: 'sp9_8', label: 'Gift Strategies' }
+                          ]
+                        },
+                        { id: 's9_3', label: 'Valuation Issues', description: 'Basis, timing, and substantiation',
+                          spokes: [
+                              { id: 'sp9_9', label: 'Basis Allocation' },
+                              { id: 'sp9_10', label: 'Original Issue' },
+                              { id: 'sp9_11', label: 'Conversion Stock' },
+                              { id: 'sp9_12', label: 'Documentation' }
+                          ]
+                        },
+                        { id: 's9_4', label: 'Recent Changes', description: 'Tax law updates and planning',
+                          spokes: [
+                              { id: 'sp9_13', label: '2025 Updates' },
+                              { id: 'sp9_14', label: 'State Treatment' },
+                              { id: 'sp9_15', label: 'AMT Impact' },
+                              { id: 'sp9_16', label: 'Audit Defense' }
+                          ]
+                        }
+                    ]
+                },
+                {
+                    id: 'p10',
+                    label: 'IP\nValuation',
+                    type: 'pillar',
+                    description: 'Intellectual property: patents, trademarks, trade secrets, software.',
+                    color: '#D21476',
+                    supports: [
+                        { id: 's10_1', label: 'Patent Valuation', description: 'Utility, design, and provisional patents',
+                          spokes: [
+                              { id: 'sp10_1', label: 'Patent Portfolio' },
+                              { id: 'sp10_2', label: 'Licensing Value' },
+                              { id: 'sp10_3', label: 'Patent Life' },
+                              { id: 'sp10_4', label: 'Infringement Value' }
+                          ]
+                        },
+                        { id: 's10_2', label: 'Software & Tech', description: 'Proprietary software and algorithms',
+                          spokes: [
+                              { id: 'sp10_5', label: 'Software IP' },
+                              { id: 'sp10_6', label: 'SaaS Valuation' },
+                              { id: 'sp10_7', label: 'Algorithm Value' },
+                              { id: 'sp10_8', label: 'Data Assets' }
+                          ]
+                        },
+                        { id: 's10_3', label: 'Trade Secrets', description: 'Confidential business information',
+                          spokes: [
+                              { id: 'sp10_9', label: 'Trade Secret Value' },
+                              { id: 'sp10_10', label: 'Protection Value' },
+                              { id: 'sp10_11', label: 'Misappropriation' },
+                              { id: 'sp10_12', label: 'Non-Compete' }
+                          ]
+                        },
+                        { id: 's10_4', label: 'IP Transactions', description: 'Licensing, sale, and spin-out',
+                          spokes: [
+                              { id: 'sp10_13', label: 'IP Licensing' },
+                              { id: 'sp10_14', label: 'IP Sale' },
+                              { id: 'sp10_15', label: 'Spin-Out Value' },
+                              { id: 'sp10_16', label: 'Transfer Pricing' }
+                          ]
+                        }
+                    ]
+                }
+            ]
+        };
+
+        // Canvas setup
+        const canvas = document.getElementById('canvas');
+        const ctx = canvas.getContext('2d');
+        const container = document.getElementById('canvas-container');
+        const tooltip = document.getElementById('tooltip');
+
+        let width, height, centerX, centerY;
+        let nodes = [];
+        let expandedPillar = null;
+        let hoveredNode = null;
+        let lockedNode = null; // Click-to-lock state
+        let animationProgress = 0;
+        let animating = false;
+
+        // Zoom and pan state
+        let zoom = 1;
+        let panX = 0;
+        let panY = 0;
+        let isDragging = false;
+        let dragStartX = 0;
+        let dragStartY = 0;
+        let panStartX = 0;
+        let panStartY = 0;
+        const MIN_ZOOM = 0.5;
+        const MAX_ZOOM = 3;
+        const ZOOM_STEP = 0.08;
+
+        // Colors
+        const colors = {
+            center: '#D21476',
+            pillar: '#D21476',
+            pillarBorder: '#F0FF1E',
+            support: '#040955',
+            spoke: '#1E293B',
+            line: 'rgba(210, 20, 118, 0.4)',
+            lineActive: 'rgba(210, 20, 118, 0.8)',
+            text: '#FFFFFF',
+            textMuted: '#94A3B8'
+        };
+
+        function resize() {
+            width = container.clientWidth;
+            height = container.clientHeight;
+            canvas.width = width * window.devicePixelRatio;
+            canvas.height = height * window.devicePixelRatio;
+            canvas.style.width = width + 'px';
+            canvas.style.height = height + 'px';
+            ctx.scale(window.devicePixelRatio, window.devicePixelRatio);
+            centerX = width / 2;
+            centerY = height / 2;
+            calculatePositions();
+            draw();
+        }
+
+        function calculatePositions() {
+            nodes = [];
+
+            // Center node
+            const centerRadius = Math.min(width, height) * 0.055;
+            nodes.push({
+                ...data.center,
+                x: centerX,
+                y: centerY,
+                radius: centerRadius,
+                visible: true
+            });
+
+            // Pillar nodes around center - much further out for 10 pillars
+            const pillarDistance = Math.min(width, height) * 0.38;
+            const pillarRadius = Math.min(width, height) * 0.042;
+
+            data.pillars.forEach((pillar, i) => {
+                const angle = (i / data.pillars.length) * Math.PI * 2 - Math.PI / 2;
+                const px = centerX + Math.cos(angle) * pillarDistance;
+                const py = centerY + Math.sin(angle) * pillarDistance;
+
+                nodes.push({
+                    ...pillar,
+                    x: px, y: py,
+                    radius: pillarRadius,
+                    angle,
+                    visible: true
+                });
+
+                // Supporting hubs - fan out in an arc from the pillar
+                const numSupports = pillar.supports.length;
+                const supportDistance = Math.min(width, height) * 0.22;
+                const supportRadius = Math.min(width, height) * 0.028;
+                const supportSpread = 0.55; // Wider angle spread
+
+                pillar.supports.forEach((support, j) => {
+                    const centerOffset = (numSupports - 1) / 2;
+                    const supportAngle = angle + ((j - centerOffset) * supportSpread);
+                    const sx = px + Math.cos(supportAngle) * supportDistance;
+                    const sy = py + Math.sin(supportAngle) * supportDistance;
+
+                    nodes.push({
+                        ...support,
+                        type: 'support',
+                        parentId: pillar.id,
+                        x: sx, y: sy,
+                        angle: supportAngle,
+                        radius: supportRadius,
+                        visible: false,
+                        spokeIds: support.spokes ? support.spokes.map(s => s.id) : []
+                    });
+
+                    // Spokes for this support - fan out from the support hub
+                    if (support.spokes) {
+                        const numSpokes = support.spokes.length;
+                        const spokeDistance = Math.min(width, height) * 0.14;
+                        const spokeRadius = Math.min(width, height) * 0.020;
+                        const spokeSpread = 0.38; // Wider spread for spokes
+
+                        support.spokes.forEach((spoke, k) => {
+                            const spokeCenterOffset = (numSpokes - 1) / 2;
+                            const spokeAngle = supportAngle + ((k - spokeCenterOffset) * spokeSpread);
+                            const spx = sx + Math.cos(spokeAngle) * spokeDistance;
+                            const spy = sy + Math.sin(spokeAngle) * spokeDistance;
+
+                            nodes.push({
+                                ...spoke,
+                                type: 'spoke',
+                                parentId: pillar.id,
+                                supportId: support.id,
+                                x: spx, y: spy,
+                                radius: spokeRadius,
+                                visible: false,
+                                description: `Long-tail article targeting "${spoke.label}" search intent`
+                            });
+                        });
+                    }
+                });
+            });
+        }
+
+        function draw() {
+            ctx.clearRect(0, 0, width, height);
+
+            // Apply zoom and pan transforms
+            ctx.save();
+            ctx.translate(width / 2 + panX, height / 2 + panY);
+            ctx.scale(zoom, zoom);
+            ctx.translate(-width / 2, -height / 2);
+
+            // Draw connections first (behind nodes)
+            drawConnections();
+
+            // Draw nodes
+            nodes.forEach(node => {
+                if (node.visible || (node.parentId === expandedPillar && animating)) {
+                    drawNode(node);
+                }
+            });
+
+            ctx.restore();
+        }
+
+        function drawConnections() {
+            // Center to pillars
+            const centerNode = nodes[0];
+            nodes.filter(n => n.type === 'pillar').forEach(pillar => {
+                drawLine(centerNode.x, centerNode.y, pillar.x, pillar.y, colors.line, 2);
+            });
+
+            // Draw expanded cluster connections
+            if (expandedPillar) {
+                const pillar = nodes.find(n => n.id === expandedPillar);
+                if (pillar) {
+                    const alpha = animating ? animationProgress : 1;
+
+                    // Pillar to supports
+                    nodes.filter(n => n.parentId === expandedPillar && n.type === 'support' && n.visible).forEach(support => {
+                        const isHighlighted = hoveredNode === support.id ||
+                                             (hoveredNode && nodes.find(n => n.id === hoveredNode)?.supportId === support.id);
+                        const lineColor = isHighlighted
+                            ? `rgba(240, 255, 30, ${0.9 * alpha})`  // Yellow highlight
+                            : `rgba(210, 20, 118, ${0.6 * alpha})`;
+                        const lineWidth = isHighlighted ? 3 : 2;
+                        drawLine(pillar.x, pillar.y, support.x, support.y, lineColor, lineWidth);
+
+                        // Support to its spokes
+                        nodes.filter(n => n.supportId === support.id && n.visible).forEach(spoke => {
+                            const spokeHighlighted = isHighlighted || hoveredNode === spoke.id;
+                            const spokeColor = spokeHighlighted
+                                ? `rgba(240, 255, 30, ${0.8 * alpha})`
+                                : `rgba(210, 20, 118, ${0.4 * alpha})`;
+                            const spokeWidth = spokeHighlighted ? 2 : 1;
+                            drawLine(support.x, support.y, spoke.x, spoke.y, spokeColor, spokeWidth);
+                        });
+                    });
+                }
+            }
+
+            // Cross-cluster connections (dotted) - showing relationships between pillars
+            const crossLinks = [
+                ['p1', 'p2', 'Portfolio'],      // 409A <-> ASC 820
+                ['p1', 'p9', 'Tax Planning'],   // 409A <-> QSBS
+                ['p3', 'p4', 'M&A'],            // Litigation <-> Fairness
+                ['p4', 'p6', 'Transactions'],   // Fairness <-> M&A
+                ['p5', 'p1', 'Hybrid'],         // Token <-> 409A
+                ['p2', 'p5', 'Digital'],        // ASC 820 <-> Token
+                ['p6', 'p7', 'Intangibles'],    // M&A <-> Intangibles
+                ['p7', 'p10', 'IP Assets'],     // Intangibles <-> IP
+                ['p8', 'p9', 'Tax'],            // Estate <-> QSBS
+                ['p1', 'p8', 'Planning']        // 409A <-> Estate
+            ];
+
+            crossLinks.forEach(([from, to]) => {
+                const fromNode = nodes.find(n => n.id === from);
+                const toNode = nodes.find(n => n.id === to);
+                if (fromNode && toNode) {
+                    drawDottedLine(fromNode.x, fromNode.y, toNode.x, toNode.y, 'rgba(148, 163, 184, 0.3)', 1);
+                }
+            });
+        }
+
+        function drawLine(x1, y1, x2, y2, color, width) {
+            ctx.beginPath();
+            ctx.moveTo(x1, y1);
+            ctx.lineTo(x2, y2);
+            ctx.strokeStyle = color;
+            ctx.lineWidth = width;
+            ctx.stroke();
+        }
+
+        function drawDottedLine(x1, y1, x2, y2, color, lineWidth) {
+            ctx.beginPath();
+            ctx.setLineDash([5, 5]);
+            ctx.moveTo(x1, y1);
+            ctx.lineTo(x2, y2);
+            ctx.strokeStyle = color;
+            ctx.lineWidth = lineWidth;
+            ctx.stroke();
+            ctx.setLineDash([]);
+        }
+
+        function drawNode(node) {
+            const isHovered = hoveredNode === node.id;
+            const isLocked = lockedNode === node.id;
+
+            // Check if this node is in the highlighted chain (from hover OR lock)
+            const activeNode = lockedNode || hoveredNode;
+            const activeNodeObj = activeNode ? nodes.find(n => n.id === activeNode) : null;
+            const isInHighlightChain =
+                isHovered || isLocked ||
+                // If hovering/locked a support, highlight its spokes
+                (node.type === 'spoke' && node.supportId === activeNode) ||
+                // If hovering/locked a spoke, highlight its parent support
+                (node.type === 'support' && activeNodeObj?.supportId === node.id);
+
+            const scale = (isHovered || isLocked) ? 1.15 : (isInHighlightChain ? 1.08 : 1);
+            const radius = node.radius * scale;
+
+            // Glow effect for hovered, locked, or highlighted
+            if (isHovered || isLocked || isInHighlightChain) {
+                ctx.beginPath();
+                ctx.arc(node.x, node.y, radius + ((isHovered || isLocked) ? 10 : 6), 0, Math.PI * 2);
+                ctx.fillStyle = (isHovered || isLocked) ? 'rgba(240, 255, 30, 0.4)' : 'rgba(240, 255, 30, 0.25)';
+                ctx.fill();
+            }
+
+            // Node fill
+            ctx.beginPath();
+            ctx.arc(node.x, node.y, radius, 0, Math.PI * 2);
+
+            if (node.type === 'center') {
+                ctx.fillStyle = colors.center;
+            } else if (node.type === 'pillar') {
+                ctx.fillStyle = colors.pillar;
+            } else if (node.type === 'support') {
+                ctx.fillStyle = isInHighlightChain ? '#1a1a6e' : colors.support;
+            } else {
+                ctx.fillStyle = isInHighlightChain ? '#2d3a50' : colors.spoke;
+            }
+            ctx.fill();
+
+            // Border
+            if (isInHighlightChain && node.type !== 'pillar') {
+                ctx.strokeStyle = '#F0FF1E'; // Yellow highlight border
+                ctx.lineWidth = 3;
+            } else {
+                ctx.strokeStyle = node.type === 'pillar' ? colors.pillarBorder : colors.pillar;
+                ctx.lineWidth = node.type === 'center' || node.type === 'pillar' ? 3 : 2;
+            }
+            ctx.stroke();
+
+            // Label
+            ctx.fillStyle = colors.text;
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+
+            const fontSize = node.type === 'center' ? 14 :
+                            node.type === 'pillar' ? 11 :
+                            node.type === 'support' ? 10 : 8;
+            ctx.font = `600 ${fontSize}px system-ui, -apple-system, sans-serif`;
+
+            // Multi-line text
+            const lines = node.label.split('\n');
+            const lineHeight = fontSize * 1.2;
+            const startY = node.y - ((lines.length - 1) * lineHeight) / 2;
+
+            lines.forEach((line, i) => {
+                ctx.fillText(line, node.x, startY + i * lineHeight);
+            });
+        }
+
+        // Convert screen coordinates to world coordinates (accounting for zoom/pan)
+        function screenToWorld(screenX, screenY) {
+            const worldX = (screenX - width / 2 - panX) / zoom + width / 2;
+            const worldY = (screenY - height / 2 - panY) / zoom + height / 2;
+            return { x: worldX, y: worldY };
+        }
+
+        function getNodeAt(screenX, screenY) {
+            const { x, y } = screenToWorld(screenX, screenY);
+
+            // Check in reverse order (top nodes first)
+            for (let i = nodes.length - 1; i >= 0; i--) {
+                const node = nodes[i];
+                if (!node.visible) continue;
+
+                const dx = x - node.x;
+                const dy = y - node.y;
+                const dist = Math.sqrt(dx * dx + dy * dy);
+
+                if (dist <= node.radius) {
+                    return node;
+                }
+            }
+            return null;
+        }
+
+        let clickStartX = 0;
+        let clickStartY = 0;
+
+        function handleMouseDown(e) {
+            const rect = canvas.getBoundingClientRect();
+            clickStartX = e.clientX - rect.left;
+            clickStartY = e.clientY - rect.top;
+            dragStartX = e.clientX;
+            dragStartY = e.clientY;
+            panStartX = panX;
+            panStartY = panY;
+            isDragging = true;
+            canvas.classList.add('dragging');
+        }
+
+        function handleMouseUp(e) {
+            const rect = canvas.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+
+            // Only process click if mouse didn't move much (not a drag)
+            const dragDist = Math.sqrt(Math.pow(x - clickStartX, 2) + Math.pow(y - clickStartY, 2));
+
+            if (isDragging && dragDist < 5) {
+                // This was a click, not a drag
+                const node = getNodeAt(x, y);
+
+                if (node && node.type === 'pillar') {
+                    // Pillar click: expand/collapse cluster
+                    if (expandedPillar === node.id) {
+                        collapseCluster();
+                    } else {
+                        if (expandedPillar) {
+                            collapseCluster(() => expandCluster(node.id));
+                        } else {
+                            expandCluster(node.id);
+                        }
+                    }
+                    // Clear lock when changing clusters
+                    lockedNode = null;
+                } else if (node) {
+                    // Non-pillar node click: toggle lock
+                    if (lockedNode === node.id) {
+                        lockedNode = null; // Unlock
+                        tooltip.classList.remove('locked');
+                    } else {
+                        lockedNode = node.id; // Lock to this node
+                        tooltip.classList.add('locked');
+                        updateTooltip(node, x, y);
+                    }
+                    draw();
+                } else {
+                    // Click on empty space: clear lock
+                    if (lockedNode) {
+                        lockedNode = null;
+                        tooltip.classList.remove('locked');
+                        tooltip.classList.remove('visible');
+                        draw();
+                    }
+                }
+            }
+
+            isDragging = false;
+            canvas.classList.remove('dragging');
+        }
+
+        function handleMouseMoveDrag(e) {
+            if (!isDragging) return;
+
+            const dx = e.clientX - dragStartX;
+            const dy = e.clientY - dragStartY;
+            panX = panStartX + dx;
+            panY = panStartY + dy;
+            draw();
+        }
+
+        function handleWheel(e) {
+            e.preventDefault();
+
+            const rect = canvas.getBoundingClientRect();
+            const mouseX = e.clientX - rect.left;
+            const mouseY = e.clientY - rect.top;
+
+            // Get world position before zoom
+            const worldBefore = screenToWorld(mouseX, mouseY);
+
+            // Apply zoom
+            const delta = e.deltaY > 0 ? -ZOOM_STEP : ZOOM_STEP;
+            const newZoom = Math.max(MIN_ZOOM, Math.min(MAX_ZOOM, zoom + delta));
+
+            if (newZoom !== zoom) {
+                zoom = newZoom;
+
+                // Adjust pan to keep mouse position stable
+                const worldAfter = screenToWorld(mouseX, mouseY);
+                panX += (worldAfter.x - worldBefore.x) * zoom;
+                panY += (worldAfter.y - worldBefore.y) * zoom;
+
+                draw();
+            }
+        }
+
+        function zoomIn() {
+            zoom = Math.min(MAX_ZOOM, zoom + ZOOM_STEP);
+            draw();
+        }
+
+        function zoomOut() {
+            zoom = Math.max(MIN_ZOOM, zoom - ZOOM_STEP);
+            draw();
+        }
+
+        function resetView() {
+            zoom = 1;
+            panX = 0;
+            panY = 0;
+            draw();
+        }
+
+        function expandCluster(pillarId) {
+            expandedPillar = pillarId;
+            animating = true;
+            animationProgress = 0;
+
+            function animate() {
+                animationProgress += 0.08;
+
+                nodes.filter(n => n.parentId === pillarId).forEach(node => {
+                    node.visible = true;
+                });
+
+                if (animationProgress < 1) {
+                    draw();
+                    requestAnimationFrame(animate);
+                } else {
+                    animationProgress = 1;
+                    animating = false;
+                    draw();
+                }
+            }
+
+            animate();
+        }
+
+        function collapseCluster(callback) {
+            animating = true;
+            animationProgress = 1;
+
+            function animate() {
+                animationProgress -= 0.08;
+
+                if (animationProgress > 0) {
+                    draw();
+                    requestAnimationFrame(animate);
+                } else {
+                    nodes.filter(n => n.parentId === expandedPillar).forEach(node => {
+                        node.visible = false;
+                    });
+                    expandedPillar = null;
+                    animating = false;
+                    animationProgress = 0;
+                    draw();
+                    if (callback) callback();
+                }
+            }
+
+            animate();
+        }
+
+        function updateTooltip(node, screenX, screenY) {
+            // Count connected spokes for supports
+            let connectionInfo = '';
+            if (node.type === 'support') {
+                const spokeCount = nodes.filter(n => n.supportId === node.id).length;
+                connectionInfo = `<p style="color: #F0FF1E; margin-top: 6px; font-size: 0.75rem;">→ ${spokeCount} spoke articles connected</p>`;
+            }
+
+            // Build tooltip content
+            tooltip.innerHTML = `
+                <span class="type">${node.type}</span>
+                <h3>${node.label.replace('\n', ' ')}</h3>
+                <p>${node.description || ''}</p>
+                ${connectionInfo}
+                ${lockedNode === node.id ? '<p style="color: #94A3B8; margin-top: 8px; font-size: 0.7rem;">Click to unlock</p>' : ''}
+            `;
+            tooltip.classList.add('visible');
+
+            // Convert node position to screen coordinates for positioning near the node
+            const nodeScreenX = (node.x - width / 2) * zoom + width / 2 + panX;
+            const nodeScreenY = (node.y - height / 2) * zoom + height / 2 + panY;
+
+            // Get container bounds (tooltip is positioned relative to canvas-container)
+            const containerRect = container.getBoundingClientRect();
+
+            // Position tooltip near the node, not the cursor
+            // Default: to the right and slightly below the node
+            const offset = node.radius * zoom + 15;
+            let tooltipX = nodeScreenX + offset;
+            let tooltipY = nodeScreenY - 20;
+
+            // Measure tooltip size (need to let it render first)
+            requestAnimationFrame(() => {
+                const tooltipRect = tooltip.getBoundingClientRect();
+                const tooltipWidth = tooltipRect.width;
+                const tooltipHeight = tooltipRect.height;
+
+                // Keep tooltip within container bounds
+                const maxX = containerRect.width - tooltipWidth - 10;
+                const maxY = containerRect.height - tooltipHeight - 10;
+                const minX = 10;
+                const minY = 10;
+
+                // If tooltip would go off right edge, put it on the left of the node
+                if (tooltipX > maxX) {
+                    tooltipX = nodeScreenX - offset - tooltipWidth;
+                }
+
+                // If still off screen (left edge), center it horizontally
+                if (tooltipX < minX) {
+                    tooltipX = Math.max(minX, Math.min(maxX, nodeScreenX - tooltipWidth / 2));
+                }
+
+                // If tooltip would go off bottom, put it above the node
+                if (tooltipY + tooltipHeight > maxY + 10) {
+                    tooltipY = nodeScreenY - offset - tooltipHeight;
+                }
+
+                // If still off screen (top edge), clamp it
+                if (tooltipY < minY) {
+                    tooltipY = minY;
+                }
+
+                tooltip.style.left = tooltipX + 'px';
+                tooltip.style.top = tooltipY + 'px';
+            });
+        }
+
+        function handleMouseMove(e) {
+            if (isDragging) return; // Don't update hover state while dragging
+
+            const rect = canvas.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+
+            const node = getNodeAt(x, y);
+
+            // If a node is locked, keep showing its tooltip regardless of hover
+            if (lockedNode) {
+                const locked = nodes.find(n => n.id === lockedNode);
+                if (locked) {
+                    // Update cursor based on what's under mouse
+                    if (node) {
+                        canvas.style.cursor = node.type === 'pillar' ? 'pointer' : 'pointer';
+                    } else {
+                        canvas.style.cursor = 'grab';
+                    }
+                    // Hover highlighting still works, but tooltip stays locked
+                    hoveredNode = node ? node.id : null;
+                    draw();
+                    return;
+                }
+            }
+
+            if (node) {
+                hoveredNode = node.id;
+                canvas.style.cursor = node.type === 'pillar' ? 'pointer' : 'pointer';
+                updateTooltip(node, x, y);
+            } else {
+                hoveredNode = null;
+                canvas.style.cursor = 'grab';
+                tooltip.classList.remove('visible');
+            }
+
+            draw();
+        }
+
+        // Event listeners
+        canvas.addEventListener('mousedown', handleMouseDown);
+        canvas.addEventListener('mouseup', handleMouseUp);
+        canvas.addEventListener('mousemove', (e) => {
+            handleMouseMoveDrag(e);
+            handleMouseMove(e);
+        });
+        canvas.addEventListener('mouseleave', () => {
+            hoveredNode = null;
+            isDragging = false;
+            canvas.classList.remove('dragging');
+            // Keep tooltip visible if locked
+            if (!lockedNode) {
+                tooltip.classList.remove('visible');
+            }
+            draw();
+        });
+        canvas.addEventListener('wheel', handleWheel, { passive: false });
+        window.addEventListener('resize', resize);
+
+        // Zoom button controls
+        document.getElementById('zoom-in').addEventListener('click', zoomIn);
+        document.getElementById('zoom-out').addEventListener('click', zoomOut);
+        document.getElementById('zoom-reset').addEventListener('click', resetView);
+
+        // Initialize
+        resize();
+    </script>
+
+    <footer>
+        <span>&copy; <a href="https://dancumberlandlabs.com" target="_blank" rel="noopener">Dan Cumberland Labs</a></span>
+        <a href="https://www.linkedin.com/in/dancumberland/" target="_blank" rel="noopener">
+            <svg class="linkedin-icon" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+            </svg>
+        </a>
+    </footer>
+</body>
+</html>

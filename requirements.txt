@@ -1,0 +1,33 @@
+# Core
+python-dotenv
+requests
+
+# Image Generation
+ideogram-python
+
+# Voice Synthesis  
+elevenlabs
+
+# YouTube API
+google-api-python-client
+google-auth-oauthlib
+google-auth-httplib2
+
+# Audio/Video Processing
+pydub
+moviepy
+ffmpeg-python
+
+# Data Analysis (for research)
+pandas
+numpy
+
+# Web scraping (for competitor research)
+beautifulsoup4
+yt-dlp
+
+# Transcription
+assemblyai
+
+# DataforSEO
+dataforseo-client

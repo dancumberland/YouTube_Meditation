@@ -1,0 +1,223 @@
+{
+  "article_slug": "social-marketing-strategy",
+  "research_date": "2026-01-20",
+  "citations": [
+    {
+      "id": "C001",
+      "claim": "5.42 billion total social media users worldwide in 2025",
+      "source_title": "80+ Must-Know Social Media Marketing Statistics for 2025",
+      "source_url": "https://sproutsocial.com/insights/social-media-statistics/",
+      "source_type": "Practitioner",
+      "published_date": "2025",
+      "quote": null,
+      "confidence": "High",
+      "verified_independent": true,
+      "notes": "Independently verified by Hootsuite statistics"
+    },
+    {
+      "id": "C002",
+      "claim": "Average person uses 6.83 different social networks monthly",
+      "source_title": "80+ Must-Know Social Media Marketing Statistics for 2025",
+      "source_url": "https://sproutsocial.com/insights/social-media-statistics/",
+      "source_type": "Practitioner",
+      "published_date": "2025",
+      "quote": null,
+      "confidence": "High",
+      "verified_independent": true,
+      "notes": null
+    },
+    {
+      "id": "C003",
+      "claim": "90% of consumers use social media to keep up with trends",
+      "source_title": "Social media marketing: What it is and how to build your strategy",
+      "source_url": "https://sproutsocial.com/insights/social-media-marketing-strategy/",
+      "source_type": "Practitioner",
+      "published_date": "2025",
+      "quote": null,
+      "confidence": "High",
+      "verified_independent": true,
+      "notes": null
+    },
+    {
+      "id": "C004",
+      "claim": "81% of consumers use social media to shop for purchases",
+      "source_title": "Social media marketing: What it is and how to build your strategy",
+      "source_url": "https://sproutsocial.com/insights/social-media-marketing-strategy/",
+      "source_type": "Practitioner",
+      "published_date": "2025",
+      "quote": null,
+      "confidence": "High",
+      "verified_independent": true,
+      "notes": null
+    },
+    {
+      "id": "C005",
+      "claim": "Employee-shared content achieves 8x higher engagement than brand content",
+      "source_title": "Social media marketing: What it is and how to build your strategy",
+      "source_url": "https://sproutsocial.com/insights/social-media-marketing-strategy/",
+      "source_type": "Practitioner",
+      "published_date": "2025",
+      "quote": null,
+      "confidence": "Medium",
+      "verified_independent": false,
+      "notes": "Single source, but from reputable industry publication"
+    },
+    {
+      "id": "C006",
+      "claim": "78% of people prefer learning about new products through short video content",
+      "source_title": "80+ Must-Know Social Media Marketing Statistics for 2025",
+      "source_url": "https://sproutsocial.com/insights/social-media-statistics/",
+      "source_type": "Practitioner",
+      "published_date": "2025",
+      "quote": null,
+      "confidence": "High",
+      "verified_independent": true,
+      "notes": null
+    },
+    {
+      "id": "C007",
+      "claim": "81% make impulse purchases from social media multiple times yearly",
+      "source_title": "80+ Must-Know Social Media Marketing Statistics for 2025",
+      "source_url": "https://sproutsocial.com/insights/social-media-statistics/",
+      "source_type": "Practitioner",
+      "published_date": "2025",
+      "quote": null,
+      "confidence": "High",
+      "verified_independent": true,
+      "notes": null
+    },
+    {
+      "id": "C008",
+      "claim": "73% will switch brands if companies don't respond on social",
+      "source_title": "80+ Must-Know Social Media Marketing Statistics for 2025",
+      "source_url": "https://sproutsocial.com/insights/social-media-statistics/",
+      "source_type": "Practitioner",
+      "published_date": "2025",
+      "quote": null,
+      "confidence": "High",
+      "verified_independent": true,
+      "notes": null
+    },
+    {
+      "id": "C009",
+      "claim": "55% of small businesses struggle with developing a social media strategy",
+      "source_title": "[Updated] Top 15 Crucial Social Media Marketing Mistakes to Avoid",
+      "source_url": "https://www.moengage.com/blog/7-social-media-marketing-mistakes-to-avoid/",
+      "source_type": "Practitioner",
+      "published_date": "2025",
+      "quote": null,
+      "confidence": "Medium",
+      "verified_independent": false,
+      "notes": "Single source but widely referenced in practitioner content"
+    },
+    {
+      "id": "C010",
+      "claim": "50% of employers research job candidates using personal social media profiles",
+      "source_title": "10 Steps to Building Your Personal Brand on Social Media",
+      "source_url": "https://digitalmarketinginstitute.com/blog/10-steps-to-building-your-personal-brand-on-social-media",
+      "source_type": "Practitioner",
+      "published_date": "2025",
+      "quote": null,
+      "confidence": "Medium",
+      "verified_independent": false,
+      "notes": "Single source, use with attribution"
+    },
+    {
+      "id": "C011",
+      "claim": "Deinfluencing mentions increased 79% in 2025",
+      "source_title": "5 Insights to boost your social media marketing in 2026",
+      "source_url": "https://www.brandwatch.com/blog/top-social-media-marketing-trends/",
+      "source_type": "Practitioner",
+      "published_date": "2026",
+      "quote": null,
+      "confidence": "Medium",
+      "verified_independent": false,
+      "notes": "Based on Brandwatch social listening data"
+    },
+    {
+      "id": "C012",
+      "claim": "Hidden fee conversations jumped 40% in 2025",
+      "source_title": "5 Insights to boost your social media marketing in 2026",
+      "source_url": "https://www.brandwatch.com/blog/top-social-media-marketing-trends/",
+      "source_type": "Practitioner",
+      "published_date": "2026",
+      "quote": null,
+      "confidence": "Medium",
+      "verified_independent": false,
+      "notes": "Based on Brandwatch social listening data"
+    },
+    {
+      "id": "C013",
+      "claim": "Traditional social marketing defined as design and control of programs to influence social ideas",
+      "source_title": "Social Marketing - an overview",
+      "source_url": "https://www.sciencedirect.com/topics/social-sciences/social-marketing",
+      "source_type": "Academic",
+      "published_date": "undated",
+      "quote": "the design, implementation, and control of programs calculated to influence the acceptability of social ideas",
+      "confidence": "High",
+      "verified_independent": true,
+      "notes": "Original definition from Kotler and Zaltman"
+    },
+    {
+      "id": "C014",
+      "claim": "Social Media Marketing Strategy taxonomy includes four types: social commerce, social content, social monitoring, and social CRM",
+      "source_title": "Social media marketing strategy: definition, conceptualization, taxonomy, validation, and future agenda",
+      "source_url": "https://link.springer.com/article/10.1007/s11747-020-00733-3",
+      "source_type": "Academic",
+      "published_date": "2020",
+      "quote": null,
+      "confidence": "High",
+      "verified_independent": true,
+      "notes": "Peer-reviewed academic source"
+    },
+    {
+      "id": "C015",
+      "claim": "Content pillars should be 3-5 core themes forming content foundation",
+      "source_title": "How To Create Content Pillars For Social Media",
+      "source_url": "https://buffer.com/resources/content-pillars-for-social-media/",
+      "source_type": "Practitioner",
+      "published_date": "2025",
+      "quote": null,
+      "confidence": "High",
+      "verified_independent": true,
+      "notes": "Verified by Sprout Social content pillars article"
+    },
+    {
+      "id": "C016",
+      "claim": "86% of advertisers using or planning to use generative AI for video ad creation",
+      "source_title": "Key Social Media Marketing Statistics for 2025",
+      "source_url": "https://www.sprinklr.com/blog/social-media-marketing-statistics/",
+      "source_type": "Practitioner",
+      "published_date": "2025",
+      "quote": null,
+      "confidence": "High",
+      "verified_independent": true,
+      "notes": null
+    },
+    {
+      "id": "C017",
+      "claim": "People spend 2 hours and 21 minutes per day on social media in 2025",
+      "source_title": "60+ social media statistics marketers need to know in 2026",
+      "source_url": "https://blog.hootsuite.com/social-media-statistics/",
+      "source_type": "Practitioner",
+      "published_date": "2026",
+      "quote": null,
+      "confidence": "High",
+      "verified_independent": true,
+      "notes": null
+    }
+  ],
+  "unverified_claims": [
+    {
+      "claim": "Specific ROI percentages for social media marketing",
+      "reason": "Varies widely by business type, industry, and execution",
+      "recommendation": "Omit specific ROI claims; present range or general guidance instead"
+    },
+    {
+      "claim": "Best platform for any specific audience",
+      "reason": "Depends on specific circumstances, industry, and audience demographics",
+      "recommendation": "Omit absolute statements; provide guidance for assessment"
+    }
+  ],
+  "echo_chambers_detected": []
+}

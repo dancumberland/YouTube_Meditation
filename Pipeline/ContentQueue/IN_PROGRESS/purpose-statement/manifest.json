@@ -1,0 +1,20 @@
+{
+  "article": {
+    "title": "Purpose Statement",
+    "slug": "purpose-statement",
+    "type": "blog",
+    "target_keyword": "purpose statement",
+    "search_volume": 7090,
+    "topic_hub": "defining your purpose"
+  },
+  "status": {
+    "current_stage": 0,
+    "pipeline_status": "initialized",
+    "hitl_approved": false
+  },
+  "tracking": {
+    "created_at": "2026-01-21T14:14:33.936220",
+    "updated_at": "2026-01-21T14:14:33.936226"
+  },
+  "pipeline_history": {}
+}

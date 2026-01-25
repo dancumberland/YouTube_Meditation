@@ -1,0 +1,265 @@
+{
+  "article_slug": "how-to-create-a-social-media-strategy",
+  "research_date": "2026-01-20",
+  "citations": [
+    {
+      "id": "C001",
+      "claim": "80% of very successful content marketers have a documented content strategy",
+      "source_title": "Content Pillars for Social Media: Ultimate Guide [2025]",
+      "source_url": "https://storychief.io/blog/social-media-content-pillars",
+      "source_type": "Practitioner",
+      "published_date": "2025",
+      "quote": "80% of very successful content marketers have a documented content strategy",
+      "confidence": "High",
+      "verified_independent": true,
+      "notes": "Also supported by CoSchedule research on content marketing effectiveness"
+    },
+    {
+      "id": "C002",
+      "claim": "78% of consumers say a brand's social media presence impacts whether they trust that brand",
+      "source_title": "Social media marketing: What it is and how to build your strategy",
+      "source_url": "https://sproutsocial.com/insights/social-media-marketing-strategy/",
+      "source_type": "Practitioner",
+      "published_date": "2025",
+      "quote": "78% of consumers surveyed agree that a brand's social media presence has a larger impact on whether or not they trust that brand",
+      "confidence": "High",
+      "verified_independent": true,
+      "notes": "From Q2 2024 Sprout Pulse Survey"
+    },
+    {
+      "id": "C003",
+      "claim": "88% of Gen Z consumers say social media presence impacts brand trust",
+      "source_title": "Social media marketing: What it is and how to build your strategy",
+      "source_url": "https://sproutsocial.com/insights/social-media-marketing-strategy/",
+      "source_type": "Practitioner",
+      "published_date": "2025",
+      "quote": "That number goes up to 88% for Gen Z",
+      "confidence": "High",
+      "verified_independent": true,
+      "notes": "From Q2 2024 Sprout Pulse Survey"
+    },
+    {
+      "id": "C004",
+      "claim": "63% of social media managers experience job-related burnout",
+      "source_title": "Social Media Burnout: 8 Tips to Minimize It",
+      "source_url": "https://sproutsocial.com/insights/battling-social-media-burnout/",
+      "source_type": "Practitioner",
+      "published_date": "2023",
+      "quote": "63% of social media managers say they experience job-related burnout",
+      "confidence": "High",
+      "verified_independent": true,
+      "notes": "Primary source - 2023 Sprout Social survey; widely cited in industry"
+    },
+    {
+      "id": "C005",
+      "claim": "Authenticity and relatability are top content traits valued by consumers",
+      "source_title": "Social media marketing: What it is and how to build your strategy",
+      "source_url": "https://sproutsocial.com/insights/social-media-marketing-strategy/",
+      "source_type": "Practitioner",
+      "published_date": "2025",
+      "quote": "The 2025 Sprout Social Index showed consumers rank authenticity and relatability as two out of the three most important brand content traits",
+      "confidence": "High",
+      "verified_independent": true,
+      "notes": "2025 Sprout Social Index research"
+    },
+    {
+      "id": "C006",
+      "claim": "68% of organizations say brand consistency contributed at least 10% to revenue growth",
+      "source_title": "Content Pillars for Social Media: Ultimate Guide [2025]",
+      "source_url": "https://storychief.io/blog/social-media-content-pillars",
+      "source_type": "Practitioner",
+      "published_date": "2025",
+      "quote": "68% of organizations say that brand consistency has contributed at least 10% to their revenue growth",
+      "confidence": "Medium",
+      "verified_independent": false,
+      "notes": "Secondary citation; original source not directly verified"
+    },
+    {
+      "id": "C007",
+      "claim": "63.9% of the world's population uses social media",
+      "source_title": "Global social media statistics research summary 2025",
+      "source_url": "https://www.smartinsights.com/social-media-marketing/social-media-strategy/new-global-social-media-research/",
+      "source_type": "Practitioner",
+      "published_date": "2025-02",
+      "quote": "63.9% of the world's population uses social media",
+      "confidence": "High",
+      "verified_independent": true,
+      "notes": "February 2025 data; Smart Insights compiles Global WebIndex research"
+    },
+    {
+      "id": "C008",
+      "claim": "Average daily social media usage is 2 hours 21 minutes",
+      "source_title": "Global social media statistics research summary 2025",
+      "source_url": "https://www.smartinsights.com/social-media-marketing/social-media-strategy/new-global-social-media-research/",
+      "source_type": "Practitioner",
+      "published_date": "2025-02",
+      "quote": "The average daily usage is 2 hours and 21 minutes",
+      "confidence": "High",
+      "verified_independent": true,
+      "notes": "February 2025 data"
+    },
+    {
+      "id": "C009",
+      "claim": "58% of marketers cite Instagram as their top-performing platform",
+      "source_title": "How to Create a Great Social Media Strategy in 2025 [+ New Data]",
+      "source_url": "https://blog.hubspot.com/marketing/social-media-strategy-for-your-business",
+      "source_type": "Practitioner",
+      "published_date": "2025",
+      "quote": "58% of marketers cite Instagram as their top-performing platform for driving results",
+      "confidence": "High",
+      "verified_independent": true,
+      "notes": "HubSpot 2025 survey data"
+    },
+    {
+      "id": "C010",
+      "claim": "81% of consumers use social media to shop around for purchases",
+      "source_title": "Social media marketing: What it is and how to build your strategy",
+      "source_url": "https://sproutsocial.com/insights/social-media-marketing-strategy/",
+      "source_type": "Practitioner",
+      "published_date": "2025",
+      "quote": "81% of consumers using the channel to shop around for their next purchase",
+      "confidence": "High",
+      "verified_independent": true,
+      "notes": "Sprout Social Index data"
+    },
+    {
+      "id": "C011",
+      "claim": "35% of marketers say product demonstrations drive most engagement",
+      "source_title": "How to Create a Great Social Media Strategy in 2025 [+ New Data]",
+      "source_url": "https://blog.hubspot.com/marketing/social-media-strategy-for-your-business",
+      "source_type": "Practitioner",
+      "published_date": "2025",
+      "quote": "35% said product demonstrations or tutorials drive the most engagement",
+      "confidence": "High",
+      "verified_independent": true,
+      "notes": "HubSpot 2025 survey of global social media marketers"
+    },
+    {
+      "id": "C012",
+      "claim": "25% say behind-the-scenes content builds stronger audience connections",
+      "source_title": "How to Create a Great Social Media Strategy in 2025 [+ New Data]",
+      "source_url": "https://blog.hubspot.com/marketing/social-media-strategy-for-your-business",
+      "source_type": "Practitioner",
+      "published_date": "2025",
+      "quote": "25% reported that behind-the-scenes content helps build stronger connections with their audience",
+      "confidence": "High",
+      "verified_independent": true,
+      "notes": "HubSpot 2025 survey data"
+    },
+    {
+      "id": "C013",
+      "claim": "Social media marketing strategy has four strategic dimensions: culture, scope, structure, governance",
+      "source_title": "Elements of strategic social media marketing: A holistic framework",
+      "source_url": "https://www.sciencedirect.com/science/article/abs/pii/S0148296316302843",
+      "source_type": "Academic",
+      "published_date": "2017",
+      "quote": null,
+      "confidence": "High",
+      "verified_independent": true,
+      "notes": "Peer-reviewed research in Journal of Business Research"
+    },
+    {
+      "id": "C014",
+      "claim": "SMMS taxonomy includes four types: social commerce, content, monitoring, and CRM strategies",
+      "source_title": "Social media marketing strategy: definition, conceptualization, taxonomy, validation, and future agenda",
+      "source_url": "https://link.springer.com/article/10.1007/s11747-020-00733-3",
+      "source_type": "Academic",
+      "published_date": "2020",
+      "quote": null,
+      "confidence": "High",
+      "verified_independent": true,
+      "notes": "Peer-reviewed research in Journal of the Academy of Marketing Science"
+    },
+    {
+      "id": "C015",
+      "claim": "LinkedIn is ideal for professional networking and thought leadership",
+      "source_title": "A Beginner's Guide to Social Media for Solopreneurs",
+      "source_url": "https://buffer.com/resources/solopreneur-social-media/",
+      "source_type": "Practitioner",
+      "published_date": "2024",
+      "quote": null,
+      "confidence": "High",
+      "verified_independent": true,
+      "notes": "Also supported by HBS Online and multiple industry sources"
+    },
+    {
+      "id": "C016",
+      "claim": "Being authentic creates trust which enables community support",
+      "source_title": "How to Harness Social Media for Personal Branding",
+      "source_url": "https://online.hbs.edu/blog/post/social-media-for-personal-branding",
+      "source_type": "Thought Leader",
+      "published_date": "undated",
+      "quote": "Being authentic is extremely important to do when you're building your personal brand",
+      "confidence": "High",
+      "verified_independent": true,
+      "notes": "Harvard Business School Online expert commentary"
+    },
+    {
+      "id": "C017",
+      "claim": "Average 7 brand interactions needed before purchase consideration",
+      "source_title": "A Beginner's Guide to Social Media for Solopreneurs",
+      "source_url": "https://buffer.com/resources/solopreneur-social-media/",
+      "source_type": "Practitioner",
+      "published_date": "2024",
+      "quote": "averaging seven brand interactions needed before purchase consideration",
+      "confidence": "Medium",
+      "verified_independent": false,
+      "notes": "Marketing rule of thumb; original research source not directly cited"
+    },
+    {
+      "id": "C018",
+      "claim": "Solopreneurs can succeed without social media through referrals and relationships",
+      "source_title": "Social Media Is NOT a Must for Solopreneurs",
+      "source_url": "https://valnelson.com/heart-centered-marketing/social-media-is-not-a-must-for-solopreneurs/",
+      "source_type": "Practitioner",
+      "published_date": "undated",
+      "quote": "If you're a solopreneur service provider, like a coach or consultant, you don't need to be active on social media",
+      "confidence": "Medium",
+      "verified_independent": true,
+      "notes": "Alternative perspective from experienced practitioner; acknowledged as minority view"
+    },
+    {
+      "id": "C019",
+      "claim": "Content pillars should number 3-5 for most brands",
+      "source_title": "Content Pillars for Social Media: Ultimate Guide [2025]",
+      "source_url": "https://storychief.io/blog/social-media-content-pillars",
+      "source_type": "Practitioner",
+      "published_date": "2025",
+      "quote": "As a general rule, you should have at least around 3-5 pillars at any one time",
+      "confidence": "High",
+      "verified_independent": true,
+      "notes": "Consistent across Buffer, Sprout Social, and multiple industry sources"
+    },
+    {
+      "id": "C020",
+      "claim": "90% of marketers report sponsored influencer content outperforms organic brand content",
+      "source_title": "Social media marketing: What it is and how to build your strategy",
+      "source_url": "https://sproutsocial.com/insights/social-media-marketing-strategy/",
+      "source_type": "Practitioner",
+      "published_date": "2025",
+      "quote": "90% of marketers reported that sponsored influencer content performed better in terms of engagement compared to organic content posted on their brand accounts",
+      "confidence": "High",
+      "verified_independent": true,
+      "notes": "Q1 2025 Sprout Pulse Survey"
+    }
+  ],
+  "unverified_claims": [
+    {
+      "claim": "71% of consumers expect personalized experience from companies",
+      "reason": "McKinsey statistic cited in Sprinklr article without direct source link",
+      "recommendation": "Omit or find primary McKinsey source"
+    },
+    {
+      "claim": "70% of AI citations come from third-party sources",
+      "reason": "No primary source found for this statistic",
+      "recommendation": "Omit"
+    }
+  ],
+  "echo_chambers_detected": [
+    {
+      "fact": "63% of social media managers experience job-related burnout",
+      "apparent_sources": ["Sprout Social", "Sked Social", "Hootsuite", "multiple industry articles"],
+      "true_origin": "Sprout Social 2023 Survey"
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "article": {
+    "title": "Social Marketing Strategy",
+    "slug": "social-marketing-strategy",
+    "type": "blog",
+    "target_keyword": "social marketing strategy",
+    "search_volume": 25000,
+    "topic_hub": "building a personal brand online"
+  },
+  "status": {
+    "current_stage": 9,
+    "pipeline_status": "initialized",
+    "hitl_approved": true,
+    "last_agent_result": "pass"
+  },
+  "tracking": {
+    "created_at": "2026-01-20T18:06:15.259782",
+    "updated_at": "2026-01-21T14:14:25.670352"
+  },
+  "pipeline_history": {
+    "agent_1_research": {
+      "status": "pass",
+      "date": "2026-01-20"
+    },
+    "agent_2_brief": {
+      "status": "pass",
+      "date": "2026-01-20"
+    },
+    "agent_3_draft": {
+      "status": "pass",
+      "date": "2026-01-20"
+    },
+    "agent_4_factcheck": {
+      "status": "pass",
+      "date": "2026-01-20"
+    },
+    "agent_5_technical": {
+      "status": "pass",
+      "date": "2026-01-20"
+    },
+    "agent_6_voice": {
+      "status": "pass",
+      "date": "2026-01-20"
+    },
+    "agent_7_engagement": {
+      "status": "pass",
+      "date": "2026-01-21"
+    },
+    "agent_8_finalization": {
+      "status": "pass",
+      "date": "2026-01-21"
+    },
+    "agent_9_image": {
+      "status": "pass",
+      "date": "2026-01-21"
+    }
+  }
+}

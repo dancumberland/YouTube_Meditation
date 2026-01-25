@@ -1,0 +1,585 @@
+Dan
+Ben, thank you so much for joining me on the podcast, welcome to the Meaningmovement.
+
+Benjamin
+Thank you so much for having me, Dan. Happy to be here.
+
+Dan
+The question I always like to begin with is how do you begin to talk about the work that you do?
+
+Benjamin
+Yeah, I have a pretty straightforward main career, which is that I'm an engineer. So, you know, I just say I'm an engineer. And usually I like to explain that I am a manufacturing research engineer or a process scaleup engineer. So, you know, things get made and manufacturing machines tend not to make ever make the same thing twice the same exact thing.
+
+
+So my work is split between really understanding the industry of available manufacturing processes and helping product developers being part of that product development process so that you can arrive at something that is sellable.
+
+
+And then, you know, when it's in the execution phase and you've got a product design and you've made the machine, then it's really about quality assurance and getting your variation within your quality limits. There's this whole field like Six Sigma around this concept.
+
+
+And, you know, if you've ever heard people refer to themselves as like green belts or black belts, people get really into people get really into how exciting and, you know, aggressive and karate choppy. The thing is that they's no karate chops involved in, like being a Six Sigma black belt.
+
+
+You're just like, you know, with this awareness that nothing occurs exactly the same way twice. Yeah. Let's make sure that everything that does happen is what we want to put on a shelf. 
+
+Dan
+I've heard of Six Sigma in the business in the business world. Is that specifically about manufacturing and engineering or is that just about processes in general?
+
+Benjamin
+I think it's just about processes in general. Although, you know, I actually have not done a lot of the official curriculum. I work for a fairly large company and we have our own, you know, quality tracking standards. And that's just like the common industry language. So, you know, I don't even know, but probably more general concept. Yeah, I love it. And it's actually, you know, I'm just unapologetically going to, like, throw a bunch of math and science into this interview because I'm a huge nerd.
+
+
+You know, the concept of Six Sigma is that one standard deviation away from your average accounts for I think. Sixty six percent of it's on both sides, plus or minus one standard deviation is sixty six percent of everything that's made. If you increase it to plus or minus two standard deviations, it's 85 and then I think you get above 95. I think it's like ninety seven percent of what you make is plus or minus three standard deviation. So that's where Six Sigma ends up, meaning like, hey, you almost get 100 hundred percent of what you make.
+
+
+You have very little waste.
+
+Dan
+Interesting. Wow, OK, this is like a whole this is a whole world that I know very, very little about and well, I think it's fascinating.
+
+Benjamin
+I'm glad you do, because, you know, that is really why I got into engineering is there is a whole world like everything that you touch is made somehow.
+
+
+And obviously some things are still made by hand, but so much is made by machines.
+
+
+And yeah, I just had more and more of the sense of like I want to understand where things are coming from and what's involved in that.
+
+Dan
+I love it. So your average day.
+
+
+Are you actually like working with machinery or are you at your computer and then doing, you know, the schematics or, you know, creating the instructions for the machines are going to sound so like not intelligent in this question, but because I know so little about it.
+
+
+But I guess I'm just wondering, like, what is your daily, like, life like?
+
+
+Are you in a place where there's lots of machines and it's loud and things are being built, or are you running it through, you know, computer analysis that basically tells you, you know, mathematically how accurate your designs are or those kinds of things? Or is it a little bit of both?
+
+Benjamin
+Yeah, I would say projects tend to have three phases. So the first phase is a lot of meetings and computer exercises where you're really just trying to get to a product design, you know, develop the product and order the machinery. So then from that point, I also work in a scale facility where we do testing and that's at scale. So our test equipment is still rather large and representative of the manufacturing equipment. And so, you know, the second phase of the project is doing all of your demonstration tests.
+
+
+You know, maybe things didn't work out the way that you thought. So you might have to revise at that point. Yeah.
+
+
+So that's a lot of working hands on with the machines, but still more of a research setting where the machines aren't always on all the time and really loud.
+
+
+And then the third phase is starting up and going into production where, you know, it's at a larger manufacturing plant. You know, the stakes are really high. Everyone wants you to go as fast as you can. You know, you're you'll be doing your quality evaluations at two a.m. sort of a thing. So, yeah.
+
+Dan
+Totally. Wow. Wow. Well. You mentioned that you got into this because you just have curiosity around where, you know, where do things come from, how are things made? I'd love to just kind of rewind a little bit. I know a little bit of what else you have done, but have you always wanted to be an engineer and be involved in manufacturing? Not not at all.
+
+
+And so this is where we get into a really interesting story, because I started out my first career was being a ballet dancer and. Yeah, a dancer, a stage performer. So, you know, I bet all of your listeners expected me to say that next.
+
+Dan
+Yes, of course.
+
+
+Of course. You. That's what you did before you became an engineer. So much so.
+
+
+So dance and ballet was like my main hobby in high school. And I really loved, like, the sensation of it. I loved the expressiveness of it. You know, the focus and discipline really worked well for me. At the same time, I did complete like a traditional high school diploma.
+
+
+A lot of ballet dancers, if they're really serious, will actually start training full time when they're 15 or 16 and, you know, get a GED or do some special arrangement.
+
+
+But I really liked school as well. So I had you know, I was strong in math and science. But what happened at the end of high school is I was at the right place at the right time to get a job offer.
+
+
+And I had been all set to go to a liberal arts college, you know, thinking, hey, I like math and science and just learning in general, liberal arts could be a great fit for me to have flexibility there and still allow time for me to train.
+
+
+There was like a good training program nearby, so I was all set to do that. And then the summer after high school, I got this job offer and I said, hey, you know, this is the kind of job I would jump at after graduating college. I should do this now. And, you know, it is common for dancers still to not get degrees. It's sort of a mix these days, whereas it used to be very much that dancers did not go to college.
+
+
+Yeah. So that was how I got started. And I had a great five year career in that time.
+
+
+I did a lot of touring. I sort of moved up the ranks from, like the new guy, you know, actually at an intern level to a full paid ensemble member and starting to do soloist roles.
+
+
+And then at that five year mark, a bunch of things all coincided that let me know it was time to do a career transition.
+
+
+So one of them was I was tired of doing classical ballet. I don't know how familiar you are with classical ballet like The Nutcracker or stuff like that.
+
+
+But I've seen I've seen The Nutcracker and I've been to maybe two other ballet productions. So I have a very little familiarity, but maybe more than a lot of people like us.
+
+
+Yeah, well, my main point is that, you know, ballet companies do a great mix of, you know, the classic works that are like over 100 years old and modern, exciting contemporary stuff. But it's still all very stylized. And I had actually started doing musical theater and acting just to fill out my annual work like gigs and have more income consistently throughout the year.
+
+
+And I just realized that I really wanted to not do that classical stuff anymore.
+
+
+And then at the same time, I was hitting this plateau professionally where I had really good technique, control of my body. But I was just being more and more limited by things outside of my control, specifically my height.
+
+
+You know, if anyone is listening and feeling limited by your career, count your blessings that your height is not limiting you. I'm five, seven and three quarters and those three quarters count so much.
+
+
+Yeah, I'm just a little bit slight. And, you know, as far as dancers go, there are so many different body attributes other than just height that make you that ideal, ideal person to put on stage in any scenario. And I've got like seventy five percent of them, but I just have tighter hips than some of the most, the people with the most affinity.
+
+
+And I have less flexible ankles than the people with the most affinity. And so and thinking about acting, I don't fit really well into a type.
+
+
+You know, there's this thing called typecasting, which just is helpful to keep in mind if you're going to take that risk and go into the industry, you know, things are getting better, I think. But there's still these auditions, you know, with 500 people that show up where.
+
+
+Just to make that first cut, the directors will type people and only accept, you know, petite blonds or something like that, or, you know, I have told the story a few times where I did this one audition in New York for an Alabama Shakespeare production of Peter Pan. And I made it through the first cut. But then in the next round, I, like looked to one side and everyone looked like a perfect lost boy with, like, short limbs and dimples and, like, little gymnastics bodies.
+
+
+And then I looked to the other side and everyone else looked exactly like a pirate. You know, they were all seven feet tall with, like, scruffy faces and tattoos.
+
+
+And then I just, you know, sort of look generic and and I'm short.
+
+
+So, yeah. So, you know, that was frustrating, connecting back to my high school experience of, like, loving, learning and knowing that I would be less limited there.
+
+
+So I think the combination of like wanting to move on from specifically the job that I had in a ballet company and just not wanting to limit myself, I said, you know what, I think I want to go back to college and have this performing thing be what I get to do for fun and get to, like, be creative on my own terms rather than trying to get a paycheck from it.
+
+Dan
+I love it. Yeah. And I think I caught at the beginning of this that you said your main career is that you're you do have this engineering piece and wanted to circle back around to that. But I think I understanding now what you mean by that. Like, that's your main thing. I guess the thing that pays the bills and then a lot of these more creative pursuits, I guess what you do outside of your career is, at my understanding, you correctly.
+
+Benjamin
+Yeah.
+
+
+Yeah. And, you know, we can get in the end, you know, where I've become an author and that's becoming more and more of a serious side hustle. I call it a career growth venture. You know, I really see it as an opportunity that can be mutually beneficial with my engineering career.
+
+
+Yeah, but, you know, working my way there. Yeah, I was very lucky as an actor, you know, doing summer stock to be exposed to people who were part time performers.
+
+
+And I was able to see, like, you know, a lot of the time is it isn't about talent. It isn't just a bunch of, like, washed up, bitter people who didn't make it further.
+
+
+It was it's a lot of people who wanted to perform on their own terms. And there's this whole great world of local theater and community theater. I would encourage everyone, you know, when covid permits to go see some local theater in your area, not just the touring Broadway productions with, you know, the super high production value and super high ticket prices because there's amazing talent at that local level.
+
+Dan
+And so being exposed to people who are doing acting in a different way, it sounds like maybe expanded you're thinking of how you could approach your own relationship to acting and being on stage.
+
+Benjamin
+Yeah.
+
+
+And being creative. There is so much that was appealing to that about me, especially knowing that I had other interests and will really that's where engineering comes into it.
+
+
+And what I said about, you know, wanting to know where things are made, you know, I was just getting more and more concerned about climate change and the climate crisis. You know, we did a lot of touring through the West Coast like the Rocky Mountain area. And when I was performing, like there is this growing pine beetle infestation that was just like turning these beautiful mountainsides into like these really bleak landscapes where all of the pine trees were like had been killed by this pine beetle infestation.
+
+
+And we know, you know, and in twenty twenty, you know, that's really been setting the stage for terrible fire seasons.
+
+
+And there's so much missing complexity around climate change, like what are you supposed to do? You know, what really matters? And so that's where. Yeah, really wanting to understand how things are made. What are all these people talking about who are telling us, you know, use less plastic or drive a hybrid or don't eat meat? Like what goes into all of that? You know, that's where chemical engineering was really appealing for me.
+
+Dan
+Yeah. And so started down the path of just sounds like following your curiosity of, you know, what what what all is going on. How do we, you know, sort through all the data around climate change and ultimately that led you into a career path, which I think is a really cool. Yeah. A cool process. Like I'd love to maybe just hear more about how does it go from like this is something that's interesting. I'll read a book on it or something like that to like this is what I want to actually like make a living at.
+
+Benjamin
+Yeah.
+
+
+Well first of all. It wasn't only curiosity, a lot of it was wanting a stable career as well and wanting a fast track into that. I wouldn't have to go. I wouldn't be signing up to go to several years of graduate school.
+
+
+So, yeah, I think it was the combination of those things. I fully acknowledge that there is this sell out part of it where I just wanted a job stability.
+
+
+So, yeah, that's where my thought process going back to school. You know, I was fortunate that I hadn't done undergrad at that point so I could just start this college application process.
+
+
+My thought was, hey, I like math and science. I want to know where things are made. And I think I'll be able to get a job at the end. And then I got into college and started it. And I it turns out that I really love problem solving and technical problem solving.
+
+
+So it ended up being a really good match. But I guess I hedged that bet by just choosing a university where if if it hadn't worked out, I could have switched majors. You know, it was a well, I went to Northwestern so I could have gone to different majors, chosen different paths for sure.
+
+Dan
+Yeah. Yeah. That's cool.
+
+
+Yeah. Did you do you know, I feel like a lot of times when people are making this kind of career changes at an age past 18 or 19, like when choosing a major, did you do much like exploration of what was the day in the life of an engineer? Did you do any shadowing and that kind of, I guess, hands on experience? Or was it more like I know that this type of work is interesting to me. I like using my brain in these ways.
+
+
+Let's just keep going and see where it takes me.
+
+Benjamin
+ No, I did not. And I mean, that's just one of the several milestones of my story where I just got incredibly lucky that it was such a good fit.
+
+
+I think that engineering like doing a really practical degree where like the courses and like the work experience that you're doing in school map so directly onto what I do in my job. Yeah. Maybe was also a reason why I like when I was at the beginning, I didn't feel the need to go out and do some of that shadowing. Also, you know, engineering is a field where companies are looking to hire interns. You know, they're competing for you instead of the other way around for internships.
+
+
+Yeah, which is nice part of why I wanted to go into engineering. And yeah, that allowed me to get some great experience and really try it before I reached the finish line.
+
+Dan
+Yeah, I love it. Yeah.
+
+
+That's super, super smart. It feels like. Well, just looking at your transition from a high level, there's a lot of I guess I would expect there to be a lot of loss or even grief in letting go of the ideal. And maybe this is just me making up, you know, filling it's filling in some of the gaps so you can correct me in the ways I might be might be correct.
+
+
+No, but yeah. Yeah, there absolutely was.
+
+
+And as an engineer, I solve that problem.
+
+Dan
+Tell me about it. Yeah.
+
+Benjamin
+So about two years after I graduated, I sort of, you know, felt established as an engineer, you know, that was when I felt like I had made it and I could just stop having that stress every day at work of like, am I doing this right? It's you know, I sort of just got some good recognition where I just had that certainty and I knew that I liked it. And so at that point, you know, there was space for some of the grief to come in.
+
+
+And, you know, the meaning movement, the name of your show, like the hardest thing wasn't for me, was not that I wasn't performing anymore because I think I just, you know, had enough experience performing were like when I think about myself on stage or in rehearsal, like by the end of my performance career, I wasn't getting anything out of like that next show, which is totally like a sign that I should have left.
+
+
+You know, the people who are lifelong performers, you know, it's like every show is such a gift to them and I'm so glad there are people out there like that. But for me, it was like, well, I don't know that this show added any more meaning to my life than the last one. Yeah. And I still dance. You know, it's harder with covid, but I still do it as sort of the center of my fitness routine.
+
+
+So then the part that was tough was actually that my dance career was becoming more and more meaningless in my life. Like definitely when I was interviewing for jobs, they would come up a lot.
+
+
+And throughout college, you know, you could spot me that I was older than especially the 18 year olds freshman year.
+
+
+So, you know, I was talking about. A lot still felt like a very large part of my life, but again, being established as an engineer, like it felt more and more like I was just having to insert this random fact into conversations like, hey, I was a dancer, too.
+
+
+Yeah, honestly, like the hardest thing was that it felt more and more like I was making it up. And, you know, of course, that's like get this psychological, I don't know, inner demon that's telling you that because why would you know, the other participant in the conversation isn't going to jump to that conclusion.
+
+Dan
+But yeah, you to prove it. Me how to believe you. Dance. Dance.
+
+Benjamin
+Right.
+
+
+But but it just was like becoming more and more auxillary to my life. And yeah, that was hard. And so I started writing about it when I retired. Retired, you know, that's still.
+
+Dan
+Do you use that word? Yeah. Yeah.
+
+Benjamin
+I do. Well, because all you know, that is the industry term dance, like the athletic professions, like you sign up for it knowing that your career will end before you know you're financially stable enough to retire forever.
+
+
+And so, yeah, that's just t he industry term. I you know, I like making jokes. So, you know, I like to say, oh yeah, I retired at twenty three.
+
+Dan
+There you go.
+
+
+So when I retired I wrote a bunch of like journal entries just like the craziest things that happened on tour, you know, little snippets. I'm not a big journal or at all by any means. But then at that two year mark I started looking back through these and thinking like, you know, these are fun stories. You know, fiction could be what if I like fictionalized this? I think where I came from with fiction is realizing, like, you know, I don't know that there's a whole lot that, you know, a general audience can learn about me transitioning.
+
+
+Well, let me put it this way. You know, I think that I had a very calculated, calculated career transition and I got lucky several times along the way where it just went really smoothly and feeling grateful about that and trying to understand just how lucky I was. I simultaneously wanted to revisit these stories and also flip my story on its head and say, like, what if this was a story about someone who left the dance industry, not even sure why with no plans.
+
+
+And yeah, then a novel was born from that.
+
+Dan
+I love it.
+
+Benjamin
+Yeah.
+
+
+You know, I said I solved the problem, like writing and especially writing about dance has provided this great way to stay connected. And then also, you know, as I have this novel about career transitions for dancers, I also started a podcast about six months ago interviewing other dancers who've gone through career transition, which, you know, by my engineering estimates, millions of people have millions of dancers have gone through some kind of career transition.
+
+
+A lot of them are still within the dance and entertainment industry. And there are a lot of people who do something completely different. And there wasn't a podcast that really provided this body of evidence about what this transition could look like. And conversely, there's so much misinformation and just terrible stereotypes about this career transition.
+
+
+And so, you know, the combination of wanting to be an author and wanting people to recognize, hey, Benjamin Goodley knows about career transitions for dancers. You know, starting a podcast also made a lot of sense. Yeah. Yeah. And so now I have a lot to go. My podcast is called The Count nine podcast for anyone who's dance a five, six, seven, eight, then moved on to count nine.
+
+
+And, you know, the idea is really that here's an example of how much of an uphill the current status before I started this podcast, a lot of what people a lot of what dancers think of when they think of career transition is this quote from Martha Graham, who was a very pioneering foundational dance maker throughout the 20s, I think, into the 70s. She had a very long career. But she said at some point and is often quoted as saying every dancer dies twice and the first death is more painful.
+
+Dan
+Wow.
+
+Benjamin
+And yeah, and it is a loss. And career transition is often very painful, but life is precious. And, you know, you have so much more to give.
+
+
+And a theme on the show is that skills from the dance and performing environment like incredible attention to detail. Incredible. Self-sufficiency, where, like you are expected to deliver every single time the you know, the show must go on, everything needs to be perfect. You have so much more to give, not only like in terms of impact, but also using the skill set that you have. And so, you know, the concept for the podcast is there is so much that happens after five, six, seven, eight.
+
+
+Let's start with count nine and then go from there.
+
+Dan
+I love it. I love it so much. I think before this the last few minutes of connection here, I listen to a little bit of your podcast and was familiar with your work a little bit. And I was thinking like, this is just like such a nesh podcast.
+
+
+And now I see, like, how brilliant, how brilliant it is because it's a every dancer has everyone who has like you said, you go into dance. It's inevitable that you're going to experience that transition more so than many, other many other career career paths.
+
+
+I've worked personally with at least two former professional or semiprofessional people who are at least were on that trajectory, helping them with their transition out of that space. And so, yeah, I just think it's it's just good work that you're doing. And I just applaud your efforts in choosing that niche feels like it also maybe in some ways to chose you, but you've maybe accepted that as that call, if you will, to do that work and to help people through that space.
+
+
+It's admirable. It's cool. I love it.
+
+
+I love it.
+
+Benjamin
+Things. Yeah. And that's where, you know, I am taking, you know, this author podcast your career seriously. I, I, yeah, I'm a numbers guy. I see the opportunity and yeah I yeah it's it's really tough taking aside career seriously and especially splitting time between a podcast and turning, you know, making that the most that it can be and also the writing.
+
+
+Yeah, it's a challenge, but I am up to it and and you know, I said that I see that it's linked back to my engineering career. I think that, you know, in the modern economy, it just takes a lot to really break through and stand out. And I am also enthusiastic because I think that.
+
+
+You know, being an author is going to help me stand out as an engineer, as a creative, you know, and really help me be more selective about the kind of work that I want to do. Yeah, if that makes sense.
+
+Dan
+Well, yeah, I'd love to take another layer deeper. Like, how do you feel like those two intersect and how is your selection of the work that you decide to take on? How does that cross over into how you think about writing in the podcast and this work?
+
+
+Yeah, I mean, my goal and, you know, my business model that I talk about, you know, in my first episode of the podcast is that I talked about the different kinds of work that I do. You know, it's the product development phase with planning. And then there's two execution phases, one where you're iterating and testing and then the other where you're really just trying to go into production as fast as possible.
+
+
+And I personally would prefer to not do is view two AM shifts as possible. Yeah.
+
+
+And I think that my creative experience I know has made me an excellent product developer.
+
+
+And so, yeah, I think just having more creative credentials, my business model is to just be able to make one plus one equals three or four and say, hey, I have, you know, this chemical engineering degree. I have a lot of technical rigor and I can also produce, you know, creative novels.
+
+
+You know, I can make some creative and marketed like understand the market value. And, you know, I just think that, you know, engineering is quite a large industry there. Tens of millions of chemical engineers all over the globe. And so, you know, being that one that has a novel, it's I'm just hoping will pay off where they'll add up.
+
+Dan
+Yeah, I see it. I see it. I think especially you don't just in the product development, like you're always asking that question of who is this for, what are their needs, how do we meet those needs? How does that translate to what you're making and how can you make the right thing to solve those, you know, solve all those problems? And I can see how there's a bit of a vent diagram, I guess, if you will, of these projects that would really give you or maybe show that you have these skills and they really do cross pollinate each other quite masterfully.
+
+
+So I'm rooting for you. I love it. I love it. Thanks. Yeah. It sounds like the book is still in process that you're still writing.
+
+Benjamin
+I have made a pivot, actually. So I finished the book in the fall in September and I pitched it to publishers for a few months.
+
+
+But for anyone who's listening, who I bet a lot of your listeners think about writing books and publishing as a great career, broadening, you know, next steps, you know, you can get into passive income, which is great.
+
+
+So my experience after pitching for a few months was the I just got impatient with it. And then, you know, the big five publishers, I don't know if you're familiar with that, but, you know, the publishing industry has just gotten more and more consolidated as it's gotten squeezed by, you know, the digital transformation and then also the digital transformation allowing authors to self publish. And so in December, the two biggest of the Big Five Penguin, Random House and Simon and Schuster announced a merger.
+
+
+And that was just the breaking point for me, where I'm like, I'm out. You know, there's new authors are not going to get their just desserts. I think that already there are some pretty predatory licensing agreements that publishers demand. And I had been listening to self publishing podcasts for several years throughout my writing process. So I just immediately got much more enthusiastic about self publishing and, you know, being that full entrepreneur. Yeah, yeah.
+
+
+And so with that, my first novel is a bit more literary and like would benefit from that credential of a publisher who could, you know, put it into, you know, pitch it to book clubs. It's that level of read. And so my next step, I actually started writing a different novel to be my self published debut. Yeah, that is a supernatural thriller. It's going to be called Véra of a gun of a demon slayer. And it's like, yeah, it's going to be great.
+
+
+It's like Phantom of the Opera. Plus Russian assassins in like St. Petersburg Opera House turn of the 20th century.
+
+
+So I'm having a ton of fun. Yeah. And you have to know the industry.
+
+
+You know, I'm making marketing plans, but just that supernatural thriller, you know, will be a lot easier for me to get started. And and it has serious potential as well.
+
+Dan
+Yeah. And it sounds they're also like a but you're choosing. Are choosing a niche where, you know that people will respond, that your readers will be hungry for good content. You know, I think, again, similar to your podcasts, like choosing in the issue of choosing, you're making intentional choice.
+
+
+I guess that's all I'm trying to point out there.
+
+Benjamin
+Yeah. Yeah. And still, you know, it's still a story firmly rooted, firmly set in a ballet environment. Yes. St. Petersburg Opera House. You know, it'll feature Levi Ivanov and Marius Pede and a bunch of other names that you probably don't know.
+
+
+But are, yeah.
+
+
+Are the people who choreographed, you know, the world's most famous ballets. They all came together within a very short span of time. So fun revisionist history there needs to fight to protect the company and make sure these ballets can happen so well. And, you know, being a business minded person, I think that engineering is really great for that, too.
+
+
+And another way where I just feel really lucky to have chosen this career and said to myself, hey, I'll try it and then tried it because it is a way into just the broader corporate business world.
+
+
+You know, a lot of people might get, you know, Business Administration degrees, but as an engineer, you just get so much visibility to like, hey, there's a company with an unmet need trying to make something, you know, let's go try to do it. Yeah.
+
+
+And definitely during that product development phase, you're collaborating with marketing, you're collaborating with the consumer research team. So.
+
+Dan
+Yeah, I love it.
+
+
+It's awesome. As an engineer, I'm curious, how are you approaching your fiction writing from? My assumption would be that you're very much like structuring a story structure and you have have it all engineered out.
+
+
+Is that how you go about your writing process or is it more free flowing?
+
+Benjamin
+It is my writing process now. I wrote my first novel incorrectly, like four times, and I like a lot of work.
+
+
+Yeah, well, you know, that's it's it feels great to be on the podcast and be like, you know, I know my target audience. I know how to outline. I've done you know, I've read Save the Cat writes a novel. I think that's one of the best fiction instruction books for how to go about outlining and structuring. And now I definitely do several layers. You know, I'm building the story in layers in a very methodical, systematic way.
+
+
+Surprise, surprise.
+
+Dan
+Yeah, yeah
+
+Benjamin
+Yeah. Just a quick aside. A lot of people when I do talk about having transitioned from dance to engineering, they say, wow, you're like you're so right brained and left brained. And I don't particularly believe in that divide anyway. But I do tend to tell people like, no, I'm just very left brained. And, you know, the similar to having a math music connection. Ballet is very technical. Yeah. So, yeah, I just always see what the left brained dancer.
+
+Dan
+Yeah. I love it. I love it.
+
+Benjamin
+Yeah my my journey getting to this point and being able to say like yeah I know my market, I know how to write was not the same as engineering where it was very, you know, a smooth upward progression.
+
+
+I started just with a bunch of random stories and an idea for a novel.
+
+
+And then, you know, I sort of wrote I think maybe 50,000 words and had a few people read it. And they were like, yeah, it's pretty boring.
+
+
+And, you know, then I joined a great online community called Scriberfile.Com. If any of your listeners are aspiring authors in fiction, I think it's only fiction. It's like a social network where you have a profile and you're exchanging critiques so you can learn from other authors and formulate meaningful connections. You know, some of my most frequent critique exchanges were with this woman in the United Kingdom and someone else, I think, in Australia. So that was a great learning process, you know, at the sentence and paragraph level.
+
+
+And then I found a writing partner here in Cincinnati who turned me on to the next level of story structure that helped me finish that first draft and know that it was good enough to pitch. Yeah. And know that those few months of pitching that I did like, that was a good enough attempt for me to say, like, hey, traditional publishing is not for me.
+
+Dan
+Yeah, that's very cool. I love it. I love it.
+
+Benjamin
+And that and that just, you know, I, I think that it's such a blessing having that space to do things wrong. That really goes back to what my original. Always with being creative as not my source of income. Yeah, I often encourage people like think about ways that you could fund and buy time to, like, learn in a messy way.
+
+Dan
+Yeah. Yeah, I love I love that, and I think that is so important to hear, and I think when this episode comes out, we'll have just the prior episode will be with another artist who has a very similar approach to his work, which is that he has his main job and it's evolved over the years. But the real meaning and purpose he finds in his his work, we want to have a job that's that's good enough and then have space for creating and creativity.
+
+
+And it sounds like what you're saying is very advocating a similar approach where you have you have your your income, you have your your bases covered. The foundation of your main your main gig then gives you space to play, experiment and be messy in the rest. Am I hearing you correctly in that.
+
+
+Yeah, and honestly, I would recommend that people like choose a main gig that is more straightforward than engineering.
+
+
+You know, sometimes I think to myself I might have overshot the mark with the whole dayjob thing because as an engineer I have to stay flexible for travel.
+
+
+You know, we give order machines from different vendors all over the globe and then we're doing start ups at different plants all over the globe. And as far as my original intent to still be a performer, that was just getting harder and harder, you know, doing like a 20 hour a week rehearsal schedule, even though its evenings and weekends just fitting that into my engineering career was getting more and more challenging. And so, you know, I solved that problem, that I solved that problem to writing.
+
+
+I fell in love with it and can fit that more flexibly into where and when I am. But it's it's still a constant struggle to find the time. And, you know, one of the great friends that I made doing local theater when I was still a dancer was an optician. And I, I just still sometimes look back and I'm like, maybe I should have just been position.
+
+Dan
+Yeah, yeah. You just have your office and you have your clients and you know, you don't have to travel if you're moving parts I could see.
+
+
+Yeah. And it just depends on how I think it just depends on how passionate and certain you are about that side venture. I think that for me, knowing that I didn't really want to keep doing ballet and set up a structural way to keep doing ballet, I just needed to devote all of my passion and energy into something else at the time.
+
+
+You know, I think if I had just a clear like I definitely want to be doing this thing as my side endeavor, you know, that is what just makes it easier to set yourself on the right course from the beginning.
+
+Dan
+Yeah, it gives you gives you a reason, a reason to to pursue it all.
+
+
+It sounds like. I'm curious how you think about words like calling and purpose and meaning in your life and in your work. What do those words mean to you?
+
+
+Yeah, I think that I'm the kind of person that just likes opening doors and opening more opportunities. So for me, like the word calling really just means like, hey, there's a knock on a door somewhere.
+
+
+Yeah. Which definitely it becomes hard to chase all those different doors and open them all up and carry on. What is it, three different career ventures that I'm juggling right now. Yeah. Yeah, but that's gotten me really far. You know, that attitude of like, hey, I'll just try it and it probably the thing that's gotten me the furthest.
+
+
+So yeah, I never spent a lot. And that goes back to ballet actually too. You know, that first job, that first job offer that I got at two hundred dollars a week at the intern level, you know, I didn't spend a lot of time thinking like, hey, is this my calling?
+
+
+Do I want to do it forever? I just said, hey, I think I want to do that for next year.
+
+Dan
+Yeah. Yeah, I love it. Yeah, yeah.
+
+Benjamin
+And and then meaning was another one, you know, the meaning movement. 
+
+
+I do really like creativity, I think that's where I associate, you know, having a meaningful work as being creative somehow, which includes problem solving for me, you know, where you are really writing your own ticket.
+
+
+I think that's the core of what makes work meaningful for me.
+
+Dan
+Yeah, yeah, that's great. A lot of people who tune in to this show are in a space, you know, maybe where you were when you were realizing that it's time to leave dance. And they're thinking about, you know, either they're in a transition or they have an upcoming transition that's on the horizon or just you're stuck in some way and they're looking for a way out of that stuckness
+
+Benjamin
+They're awfuly short, like hasting Short. Yeah got it.
+
+
+Yeah, exactly.
+
+
+I'm curious if you have any words of wisdom or encouragement, anything that you'd like to say to people who are in those kinds of in between and stuck spaces.
+
+Benjamin
+Yeah, I think that my encouragement is to try to find low risk ways to get started.
+
+
+That's how I got started as an author, was, you know, I wasn't trying to make money. It wasn't like, hey, I need to I wasn't setting any timeline on it.
+
+
+I just started listening to podcasts and doing a little bit, doing a little bit at a time.
+
+
+And yeah, I think that goes back to one of the myths that I'm trying to fight about career transitions for dancers, which is that a lot of people think that it needs to be all at once and that it can only happen if your body is like physically unable to dance anymore because of age or like a severe injury when really, you know, priorities shift, especially dance schedules not being the same schedule a week to week.
+
+
+They provide some time to explore other things. And even as a, you know, full time senior engineer, I can make time to do other things and still have a family and a house and all these things. So I think that my encouragement is is to start to. Help people get motivated to make the time and just get started in a low risk way, because then, you know, as once your passion really grows, either something will spark or it won't.
+
+
+And if it doesn't, you can try other things.
+
+
+But if that passion really sparks, that'll keep you going. And it's so easy, you know, these days with the Internet and just free learning, you can learn so much through podcasts and YouTube and Open courseware. So there are so many ways to get started with something in a low risk way.
+
+Dan
+Yeah, yeah. I love that. I love that invitation.
+
+
+And I think, you know, one thing that just resonates with me about your approach to all the things that you do, that you have irons in the fire and it sounds like there's an invitation there to put a put a little iron in the fire and see what happens.
+
+
+But I took a similar portfolio, I guess, approach to my work, which I just love hearing all the things that you're doing for people who are just resonating with you and want to follow along with your writing or your work in general.
+
+
+There any action steps that you'd like to invite people to?
+
+Benjamin
+Yeah, absolutely. I would encourage everyone to subscribe to the Count nine podcast. It's available, Apple, Spotify, everywhere. And then you can also learn more about me and sign up for my email list at Benjamin Goodley dot com. I'm not going to email you right away.
+
+
+I'm still at least a year out from finishing their vicuña. But, you know, if anything really resonated with you about that book project, I've got the email list. And then, you know, these are amazing stories about people who've signed up in advance for career change and do it so successfully. Count nine podcast were episode 21. I think as we're recording and we're going to keep going.
+
+Dan
+I love it.
+
+
+And I've listened to a bit of the podcast. And it's not just for dancers, though. It is, you know, maybe the start of the starting angle. I do think just make sure that all our listeners here know that there's lots of value and lots of takeaways for anyone when it comes to career transitions and figuring out what's next.
+
+
+So since you're listening to this podcast, I assume you like podcasts. So hop over and listen this over there as well. I'll make sure to link up to it in our show notes, along with the links to the rest of Ben's work as well. Thank you so much for the time. This has just been so fun to just dig in together. Really appreciate you coming on the show with me today.
+
+Benjamin
+Thanks so much for having me. Yeah, this has been really fun.
+
