@@ -1,0 +1,18 @@
+# Meditation Videos for Timing Analysis
+# Format: VIDEO_ID|URL|Theme|Duration
+
+# 5-10 Minute Videos
+01_gratitude_5min|https://www.youtube.com/watch?v=VXEw31M4vW8|gratitude|10min
+02_manifestation_5min|https://www.youtube.com/watch?v=psx_NGVO4JQ|manifestation|5min
+
+# 10 Minute Videos
+03_manifestation_10min|https://www.youtube.com/watch?v=xEm-a0AhLu0|manifestation|10min
+04_gratitude_10min|https://www.youtube.com/watch?v=-2UdK96JpnU|gratitude|10min
+
+# 30 Minute Videos
+05_sleep_30min|https://www.youtube.com/watch?v=dpEGwJ6Iw0A|sleep|30min
+06_manifestation_20min|https://www.youtube.com/watch?v=R6gtRK2oBmU|manifestation|20min
+
+# 60+ Minute Videos
+07_sleep_60min|https://www.youtube.com/watch?v=N4qCFFBrrgk|sleep|60min
+08_sleep_60min_hypnosis|https://www.youtube.com/watch?v=gBHLMkBnWB8|sleep|60min

@@ -4,13 +4,13 @@ Quick overview of development sessions with summaries and status.
 
 ## Sessions
 
-### [Current Year]
+### 2026
 
-#### [Current Month]
+#### January
 
 | Date | Session | Type | Status | Summary |
 |------|---------|------|--------|---------|
-| YYMMDD | [session-name](./sessions/YYMMDD.HHMM-session-name.md) | feature | ✅ | Brief summary |
+| 260125 | [transcript-extraction-blocked](./sessions/260125.2015-transcript-extraction-blocked.md) | infrastructure | ❌ | Implemented youtube-transcript-api extraction script, confirmed VPS IP blocked by YouTube, created local extraction guide for user |
 
 ---
 

@@ -1,21 +1,29 @@
 # Active Work
 
-**Last Updated**: 2026-01-25 15:45
-**Session**: Systems integration and documentation
+**Last Updated**: 2026-01-25 (current session)
+**Session**: Meditation timing pattern extraction
 
 ---
 
 ## Current Task
 
-**Status**: Complete
+**Status**: In Progress
 
 **Description**:
-Reviewed and documented all integrated systems from The Meaning Movement project. Created comprehensive SYSTEMS_OVERVIEW.md documenting image generation, content pipeline, voice system, competitor analysis, and technical stack.
+Analyzing timing patterns from top-performing meditation videos to create precise pacing templates. Extracting actual pause durations, speaking rhythm, and breathing patterns across different video lengths (5min, 10min, 30min, 60min).
 
-**Files Being Modified**:
-- SYSTEMS_OVERVIEW.md (created)
-- ACTIVE_WORK.md (updated)
-- PROJECT_STATUS.md (to update)
+**Timing Analysis Goals**:
+- Extract pause durations (seconds between sentences/phrases)
+- Map speaking vs silence ratio by video length
+- Create timing notation system for scripts
+- Document breathing pause patterns (half breath, full breath, contemplation)
+- Build timing templates for each duration (5min, 10min, 20min, 30min, 60min)
+
+**Output Files**:
+- research/timing/TIMING_ANALYSIS.md (comprehensive findings)
+- research/timing/notation_system.md (how to notate pauses in scripts)
+- research/timing/templates/ (timing templates by duration)
+- research/timing/examples/ (annotated timing from top videos)
 
 ---
 
@@ -32,17 +40,44 @@ Reviewed and documented all integrated systems from The Meaning Movement project
 - [x] Reviewed Ideogram API integration
 - [x] Reviewed Brand Voice system architecture
 - [x] Created comprehensive SYSTEMS_OVERVIEW.md
+- [x] Conducted deep competitor research on YouTube meditation content
+- [x] Created RESEARCH_SUMMARY.md with market analysis and key findings
+- [x] Created CONSOLIDATED_PATTERNS.md with universal success patterns
+- [x] Created manifestation/cover_analysis.md with detailed thumbnail analysis
+- [x] Created manifestation/title_patterns.md with title optimization formulas
+- [x] **Completed deep research: YouTube download methods**
+  - Created research/timing/DOWNLOAD_SOLUTIONS.md (comprehensive guide)
+  - Created research/timing/DOWNLOAD_RESEARCH_PROGRESS.md (hypothesis testing)
+  - Tested 5 competing hypotheses using deep-research-v2 methodology
+  - **Recommended solution**: youtube-transcript-api on local machine (free, simple)
+  - Alternative for VPS: youtube-transcript-api + Webshare proxy (~$4.50/GB)
+  - Identified why yt-dlp failed: VPS datacenter IPs blocked by YouTube
 
 ### In Progress
-- [ ] None currently
+- [ ] Awaiting next task assignment
+
+### Recently Completed
+- [x] Deep competitor research (manifestation, sleep, gratitude meditations)
+  - Researched top performers across all three themes
+  - Analyzed cover images, titles, scripts, performance patterns
+  - Created comprehensive documentation with actionable insights
 
 ### Up Next
+- [ ] **[USER] Extract transcripts locally**
+  - Run extract_transcripts.py on local machine
+  - Takes ~2 minutes
+  - Instructions in: research/timing/LOCAL_EXTRACTION_GUIDE.md
+  - Upload results back: `scp transcripts/*.json vps:/home/claude/YouTube_Meditation/research/timing/transcripts/`
+- [ ] **Complete timing analysis** (after transcripts available)
+  - Run analyze_timing.py to extract pause patterns
+  - Calculate speaking vs silence ratios
+  - Create timing notation system (~ = half breath, ~~ = full, ~~~ = longer)
+  - Build timing templates for each duration (5min, 10min, 30min, 60min)
 - [ ] Set up API keys in .env file
 - [ ] Install Python dependencies: pip install -r requirements.txt
 - [ ] Test image generation with meditation prompts
 - [ ] Build 11 Labs voice synthesis integration
-- [ ] Create meditation script templates
-- [ ] Develop competitor transcription workflow
+- [ ] Create meditation script templates (with timing notation)
 
 ---
 
@@ -63,6 +98,7 @@ Reviewed and documented all integrated systems from The Meaning Movement project
 - Adapt 9-agent content pipeline from blog posts to meditation scripts
 - Use 11 Labs for voice synthesis
 - Target 3 themes (manifestation, sleep, gratitude) × 5 lengths
+- **Use youtube-transcript-api for transcript extraction** (local: free, VPS: Webshare proxy)
 
 ### Important Discoveries
 - Complete content pipeline system already built and tested
@@ -70,6 +106,9 @@ Reviewed and documented all integrated systems from The Meaning Movement project
 - Brand voice system provides framework for meditation voice adaptation
 - Competitor analysis tools already available
 - All Python dependencies identified in requirements.txt
+- **YouTube blocks VPS datacenter IPs** - requires proxies or local extraction
+- **youtube-transcript-api works reliably** - active in 2026, provides timestamps
+- **Official YouTube API requires video owner permission** - not usable for competitor research
 
 ### Systems Ready to Use
 - ✅ Image Generation (Ideogram V3 API)
