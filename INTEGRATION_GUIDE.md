@@ -189,17 +189,88 @@ These integrated systems address several items from the requirements:
 
 ---
 
-## DataforSEO MCP Setup (TODO)
-
-DataforSEO MCP is not yet configured on the VPS. To add it:
-
-1. Find or create DataforSEO MCP server
-2. Add to .mcp.json in project root
-3. Configure with DataforSEO credentials
-4. Use for keyword research and content gap analysis
-
----
 
 ## Questions / Support
 
 See PROJECT_REQUIREMENTS.md for open questions and information gaps.
+## DataforSEO MCP Setup
+
+DataforSEO MCP server is now configured on the VPS and ready to use once you add your API credentials.
+
+### Current Status
+
+✅ MCP server installed and configured globally for Claude Code
+⚠️ Requires API credentials to function
+
+### Add Your Credentials
+
+**Step 1: Get Your DataforSEO API Credentials**
+
+1. Visit https://app.dataforseo.com/api-access
+2. Copy your API login (username) and password
+
+**Step 2: Update the MCP Server Configuration**
+
+On the VPS, edit the Claude Code configuration:
+
+```bash
+# Connect to VPS
+ssh vps
+
+# Edit the Claude configuration
+nano /home/claude/.claude.json
+```
+
+Find the `dfs-mcp` section and replace the placeholder credentials:
+
+```json
+"dfs-mcp": {
+  "type": "stdio",
+  "command": "npx",
+  "args": [
+    "-y",
+    "dataforseo-mcp-server"
+  ],
+  "env": {
+    "DATAFORSEO_USERNAME": "your_actual_username",
+    "DATAFORSEO_PASSWORD": "your_actual_password"
+  }
+}
+```
+
+**Step 3: Test the Connection**
+
+```bash
+# Switch to claude user
+su - claude
+
+# Test the MCP connection
+claude mcp test dfs-mcp
+```
+
+You should see a success message indicating the DataforSEO API is accessible.
+
+### Usage in Claude Code
+
+Once configured, the DataforSEO MCP provides tools for:
+- SERP analysis (search engine results)
+- Keyword research and difficulty scores
+- Competitor analysis
+- Backlink data
+- On-page SEO metrics
+- Domain analytics
+
+Use these tools during Claude Code sessions for competitor research and content gap analysis.
+
+### Troubleshooting
+
+**Connection Failed:**
+- Verify credentials are correct (no extra spaces)
+- Ensure you have an active DataforSEO subscription
+- Check API access at https://app.dataforseo.com/api-access
+
+**"No such MCP server" error:**
+- Ensure you're running as the `claude` user when using Claude Code
+- Verify the MCP server is listed with `claude mcp list`
+
+---
