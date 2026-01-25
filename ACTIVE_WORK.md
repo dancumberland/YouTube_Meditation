@@ -71,7 +71,15 @@ Analyzing timing patterns from top-performing meditation videos to create precis
   - Pipeline now enforces: specific stories, contractions, em-dashes, Both/And, burstiness
 
 ### In Progress
-- [ ] Generate test audio with 11 Labs (next step)
+- [x] **Completed deep research: Audio production pipeline**
+  - Music Generation: research/audio/MUSIC_GENERATION_RESEARCH.md
+  - Voice Synthesis: research/audio/ELEVENLABS_VOICE_RESEARCH.md
+  - Video Assembly: research/audio/VIDEO_ASSEMBLY_ARCHITECTURE.md
+- [ ] Set up 11 Labs account and get API key
+- [ ] Record voice samples for Dan's meditation voice (2-3 hours)
+- [ ] Set up Suno AI account ($10/month Pro) for background music
+- [ ] Install dependencies (ffmpeg, pydub, elevenlabs SDK)
+- [ ] Generate test audio with 11 Labs
 - [ ] Test timing by reading script aloud
 
 ### Recently Completed
@@ -81,21 +89,25 @@ Analyzing timing patterns from top-performing meditation videos to create precis
   - Created comprehensive documentation with actionable insights
 
 ### Up Next
-- [ ] **[USER] Extract transcripts locally**
-  - Run extract_transcripts.py on local machine
-  - Takes ~2 minutes
-  - Instructions in: research/timing/LOCAL_EXTRACTION_GUIDE.md
-  - Upload results back: `scp transcripts/*.json vps:/home/claude/YouTube_Meditation/research/timing/transcripts/`
-- [ ] **Complete timing analysis** (after transcripts available)
-  - Run analyze_timing.py to extract pause patterns
-  - Calculate speaking vs silence ratios
-  - Create timing notation system (~ = half breath, ~~ = full, ~~~ = longer)
-  - Build timing templates for each duration (5min, 10min, 30min, 60min)
-- [ ] Set up API keys in .env file
-- [ ] Install Python dependencies: pip install -r requirements.txt
+- [ ] **Set up audio production tools**
+  - Create 11 Labs account (Creator plan $11/month recommended)
+  - Create Suno AI account (Pro plan $10/month)
+  - Get API keys and add to .env file
+- [ ] **Record voice samples for cloning**
+  - 2-3 hours of meditation-style audio
+  - Use AT2020/Rode NT1 + Focusrite interface
+  - WAV @ 44.1kHz/24-bit
+  - Calm, slow, consistent meditation tone
+  - Upload for Professional Voice Cloning (PVC)
+- [ ] **Generate first test meditation**
+  - Use scripts/drafts/260125_manifestation_10min_abundance.md
+  - Generate voice with 11 Labs
+  - Generate background music with Suno AI
+  - Mix audio (voice + music) with PyDub
+  - Create video with FFmpeg
+  - Upload test to YouTube (unlisted)
+- [ ] Install production dependencies: ffmpeg, pydub, elevenlabs, google-api-python-client
 - [ ] Test image generation with meditation prompts
-- [ ] Build 11 Labs voice synthesis integration
-- [ ] Create meditation script templates (with timing notation)
 
 ---
 
@@ -114,9 +126,13 @@ Analyzing timing patterns from top-performing meditation videos to create precis
 ### Key Decisions Made
 - Use Ideogram V3 API for image generation (paper cutout style)
 - Adapt 9-agent content pipeline from blog posts to meditation scripts
-- Use 11 Labs for voice synthesis
+- Use 11 Labs for voice synthesis (Professional Voice Cloning recommended)
 - Target 3 themes (manifestation, sleep, gratitude) × 5 lengths
 - **Use youtube-transcript-api for transcript extraction** (local: free, VPS: Webshare proxy)
+- **Music: Hybrid approach - Suno AI Pro ($10/mo) + Epidemic Sound ($12/mo) = $22/mo**
+- **Voice: 11 Labs Creator plan ($11/mo) with Professional Voice Cloning**
+- **Video Assembly: PyDub for mixing + FFmpeg for video creation**
+- **Timing Control: Post-processing with pydub (insert precise pauses after generation)**
 
 ### Important Discoveries
 - Complete content pipeline system already built and tested
