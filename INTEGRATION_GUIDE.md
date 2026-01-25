@@ -92,6 +92,46 @@ python tools/pipeline_cli.py --help
 
 ---
 
+
+### 6. YouTube Transcript Analysis System
+
+**Location**: Operations/TranscriptAnalysis/
+
+**Purpose**: Download and analyze YouTube meditation video transcripts to extract voice patterns and meditation-specific language.
+
+**What it does**:
+- Downloads transcripts from YouTube meditation videos (SRT format)
+- Analyzes calming phrases, meditation instructions, and pacing patterns
+- Extracts repetitive patterns (meditation anchors)
+- Generates voice pattern reports
+
+**Usage**:
+```bash
+# Download a meditation video transcript
+cd ~/YouTube_Meditation
+source venv/bin/activate
+python Operations/TranscriptAnalysis/Tools/download_youtube_transcript.py "https://www.youtube.com/watch?v=VIDEO_ID"
+
+# Analyze all downloaded transcripts
+python Operations/TranscriptAnalysis/Tools/analyze_meditation_voice.py
+```
+
+**What it extracts**:
+- Calming phrases (breathing, release, awareness, visualization)
+- Meditation instructions (focus, breath guidance, mind-wandering handling)
+- Repetitive patterns (phrases that repeat as anchors)
+- Pacing analysis (slow pacing words, breath references, present moment language)
+
+**Output**: Detailed markdown report in `Operations/TranscriptAnalysis/Data/analysis_output/meditation_voice_analysis.md`
+
+**Requirements**:
+- yt-dlp (already in requirements.txt)
+- Python pathlib, re, collections (standard library)
+
+**Use case**: Build meditation-specific voice patterns by analyzing successful meditation videos from competitors. Use extracted patterns to guide script writing and ensure consistent, calming voice across your meditation content.
+
+---
+
 ## Setup Instructions
 
 ### 1. Install Dependencies
@@ -171,6 +211,7 @@ These integrated systems address several items from the requirements:
 | Content Enhancement | Operations/VoiceEnrichment/ | Reference available |
 | Competitor Research | Operations/CompetitorAnalysis/ | Tool available |
 | Pipeline Workflow | Pipeline/ | Reference model |
+| Transcript Analysis | Operations/TranscriptAnalysis/ | Ready |
 | Voice Synthesis | - | Needs 11 Labs integration |
 | YouTube API | - | Needs implementation |
 | Music System | - | Needs Suno or alternative |
