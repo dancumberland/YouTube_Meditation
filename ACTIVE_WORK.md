@@ -102,10 +102,19 @@ Completed comprehensive automation architecture document for meditation YouTube 
     - Production-ready code with CLI interface
     - VPS deployment guide
     - Cost: $51-63/month base, $0.94/video
+- [x] **Researched 11 Labs voice options WITHOUT personal cloning**
+  - Location: research/audio/VOICE_OPTIONS_WITHOUT_CLONING.md
+  - Pre-made Voice Library: Thousands of PVCs from professional voice actors
+  - Voice Design: Create synthetic voices from text prompts
+  - Default Voices: Pre-built high-quality voices (Thomas, Rachel, Sarah)
+  - **Recommended:** Pre-made Library - use "Erin" (best for meditation)
+  - Commercial licensing: Full rights with $5+ plans (no attribution required)
+  - Cost analysis: Pro plan ($99/mo) supports 50 videos at 10 min each
+  - Quality comparison: PVC > Voice Design > Default for meditation
+  - Step-by-step Voice Design guide with meditation prompt examples
+  - Decision eliminated need for personal voice cloning
 
 ### In Progress
-- [ ] Set up 11 Labs account and get API key
-- [ ] Record voice samples for Dan's meditation voice (2-3 hours)
 - [ ] Set up Suno AI account ($10/month Pro) for background music
 - [ ] Install production dependencies (ffmpeg, pydub, elevenlabs SDK)
 - [ ] Generate test audio with 11 Labs
@@ -119,18 +128,14 @@ Completed comprehensive automation architecture document for meditation YouTube 
 
 ### Up Next
 - [ ] **Set up audio production tools**
-  - Create 11 Labs account (Creator plan $11/month recommended)
+  - Create 11 Labs account (Pro plan $99/month for 50+ videos)
+  - Browse Voice Library and test "Erin" voice (recommended for meditation)
+  - Alternative: Test Voice Design with custom meditation prompts
   - Create Suno AI account (Pro plan $10/month)
   - Get API keys and add to .env file
-- [ ] **Record voice samples for cloning**
-  - 2-3 hours of meditation-style audio
-  - Use AT2020/Rode NT1 + Focusrite interface
-  - WAV @ 44.1kHz/24-bit
-  - Calm, slow, consistent meditation tone
-  - Upload for Professional Voice Cloning (PVC)
 - [ ] **Generate first test meditation**
   - Use scripts/drafts/260125_manifestation_10min_abundance.md
-  - Generate voice with 11 Labs
+  - Generate voice with 11 Labs (using Erin from Voice Library)
   - Generate background music with Suno AI
   - Mix audio (voice + music) with PyDub
   - Create video with FFmpeg
@@ -155,11 +160,12 @@ Completed comprehensive automation architecture document for meditation YouTube 
 ### Key Decisions Made
 - Use Ideogram V3 API for image generation (paper cutout style)
 - Adapt 9-agent content pipeline from blog posts to meditation scripts
-- Use 11 Labs for voice synthesis (Professional Voice Cloning recommended)
+- Use 11 Labs for voice synthesis (**Pre-made Voice Library recommended** - no personal cloning needed)
 - Target 3 themes (manifestation, sleep, gratitude) × 5 lengths
 - **Use youtube-transcript-api for transcript extraction** (local: free, VPS: Webshare proxy)
 - **Music: Hybrid approach - Suno AI Pro ($10/mo) + Epidemic Sound ($12/mo) = $22/mo**
-- **Voice: 11 Labs Creator plan ($11/mo) with Professional Voice Cloning**
+- **Voice: 11 Labs Pro plan ($99/mo) using "Erin" from Voice Library** (highest quality for meditation)
+- **Alternative Voice: Voice Design for custom created voices** (no cloning required)
 - **Video Assembly: PyDub for mixing + FFmpeg for video creation**
 - **Timing Control: Post-processing with pydub (insert precise pauses after generation)**
 
