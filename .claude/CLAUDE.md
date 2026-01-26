@@ -269,6 +269,320 @@ YouTube_Meditation/
 
 ---
 
+## Meditation Script Pipeline
+
+### The Dan-As-Teacher System
+
+This project uses a **5-agent pipeline** to create meditation scripts that sound like Dan Cumberland teaching meditation (not generic AI meditation content).
+
+**Location:** `research/timing/pipeline/`
+
+**Key Innovation:** Dan-As-Student model - "What would Dan teach if he practiced meditation for 6 months as a fellow practitioner?"
+
+### Core Mental Model
+
+**Every agent asks:** "How would Dan teach this meditation?"
+
+- Not: "How do meditation teachers sound?"
+- But: "How does DAN sound when teaching?"
+
+This is Dan as **vulnerable teacher sharing what he's learning**, not Dan as meditation guru.
+
+### Dan's Voice Data Locations
+
+Agents need to read Dan's actual voice patterns from:
+
+```
+ClientData/BrandVoice/
+├── TMM_Podcast_Voice/
+│   └── L3_Synthesis/
+│       ├── 01_Core_Frameworks.md
+│       ├── 02_Core_Stories.md
+│       ├── 03_Core_Metaphors.md
+│       └── 04_Key_Concepts.md
+└── TMM_Voice/
+    ├── L1_Samples/blog_posts/ (150+ samples)
+    └── L3_Consolidated/
+        ├── quotes.json (1,801 verified quotes)
+        ├── stances.json (1,315 items)
+        ├── stories.json (675 items)
+        └── metaphors.json (684 items)
+```
+
+**Critical:** These are Dan's ACTUAL patterns, not meditation teacher patterns.
+
+### The 5 Agents
+
+**Research Phase:**
+1. **Agent 1A: Dan's Teaching Voice Researcher**
+   - Reads Dan's TMM content, blog posts, voice data
+   - Extracts Dan's specific patterns (openings, stories, transitions)
+   - Output: Teaching Voice Reference Document
+   - Time: 30-45 minutes
+
+2. **Agent 1B: Meditation Practice Researcher**
+   - Analyzes expert meditation content (Dispenza, Stephenson, etc.)
+   - Filters through Dan's values (5 filter questions)
+   - Reframes techniques in Dan-as-practitioner voice
+   - Output: Meditation Practice Playbook
+   - Time: 45-60 minutes
+
+**Writing Phase:**
+3. **Agent 2: Opening Teacher**
+   - Writes 2-minute opening (120s, ~300 words at 150 WPM)
+   - Structure: Welcome (30s) + Story (60s) + Transition (30s)
+   - Uses both Teaching Voice Reference and Practice Playbook
+   - Time: 20-30 minutes
+
+4. **Agent 3: Meditation Guide**
+   - Writes 6-minute body work (360s, ~420 words at 70 WPM)
+   - Structure: Visualization (3min) + Affirmations (2min) + Integration (1min)
+   - Maintains Dan's voice at slower pace
+   - Time: 30-45 minutes
+
+5. **Agent 4: Integration Teacher**
+   - Writes 2-minute closing (120s, ~300 words at 150 WPM)
+   - Structure: Return (60s) + Integration Question (30s) + Close (30s)
+   - Meaning-making focus (Dan's signature)
+   - Time: 15-20 minutes
+
+**Validation Phase:**
+6. **Agent 5: Quality Gate**
+   - 3-tier validation: Timing + Voice + Effectiveness
+   - Scores 8 voice markers objectively
+   - Output: PASS (approve) or FAIL (specific revision feedback)
+   - Time: 20-30 minutes
+
+### How to Run the Pipeline
+
+**See:** `research/timing/pipeline/workflow/ORCHESTRATION_GUIDE.md`
+
+**Quick start:**
+1. Choose parameters (Theme: Manifestation/Sleep/Gratitude, Duration: 5/10/20/30min, Goal: specific outcome)
+2. Run Agents 1A + 1B (research phase)
+3. Run Agents 2 + 3 + 4 (writing phase)
+4. Run Agent 5 (validation)
+5. If PASS → export to 11 Labs for voice generation
+6. If FAIL → revise specific sections and re-validate
+
+**Expected time:**
+- First script: 2-3 hours (agents learning Dan's patterns)
+- Tenth script: 30-45 minutes (muscle memory built)
+
+### Voice Markers (Quality Standards)
+
+Agent 5 scores these **8 objective markers** - script must hit 8/8 for PASS:
+
+1. **Opening Story (30-45s with specifics)**
+   - ✅ "I was checking email at 11pm last Tuesday—again—and I caught myself..."
+   - ❌ "Recently I was thinking about abundance and how important it is..."
+   - Must have: time, place, numbers, sensory details
+
+2. **Both/And Perspective**
+   - ✅ "You can want more AND appreciate what you have. Both things can be true."
+   - ❌ "Abundance is good. Gratitude is also good." (not integrated)
+
+3. **Contractions Throughout (35+ total)**
+   - ✅ "You're" "don't" "let's" "it's" "you've"
+   - ❌ "You are" "do not" "let us" "it is" "you have"
+   - Even in slow body work: "You don't have to force anything. ~~"
+
+4. **Invitational Language (not commanding)**
+   - ✅ "If you can... soften that tension. ~~"
+   - ✅ "See if you notice... ~~"
+   - ✅ "You might feel... or maybe you don't. ~~"
+   - ❌ "Soften that tension." "Notice the feeling." "You will feel..."
+
+5. **Sentence Variation (burstiness)**
+   - Mix: 1-3 word fragments + 20+ word complex sentences
+   - ✅ "And here's the thing. ~~~ When we're constantly focused on what's missing... when we're always looking at the gap... we actually block ourselves from seeing what's already trying to reach us."
+   - ❌ All sentences 10-15 words (too uniform)
+
+6. **Voice Markers Present**
+   - Em-dashes: "I was checking email—again—and I caught myself..."
+   - Sentence fragments: "Not as concepts. ~~ But as truth. ~~~"
+   - And/But starters: "And here's what I'm learning: ~~~"
+
+7. **Integration Question (meaning-making)**
+   - ✅ "What shifted for you in that practice?"
+   - ✅ "What are you noticing?"
+   - ❌ "How do you feel?" (too generic)
+   - ❌ "Did you visualize clearly?" (performance-based)
+
+8. **Fellow Practitioner Tone (not guru)**
+   - ✅ "I've been practicing this for a few months. Here's what I'm learning..."
+   - ✅ "I was skeptical at first—too woo-woo, too much sitting still."
+   - ❌ "I have mastered the ancient art of meditation"
+   - ❌ "Welcome, dear ones, to this sacred journey"
+
+### Filter Questions (Anti-Woo-Woo)
+
+**Agent 1B applies these 5 questions to EVERY expert meditation technique:**
+
+1. **Evidence-based or woo-woo?**
+   - ✅ Keep: Visualization (neuroscience-backed), gratitude practice (proven benefits)
+   - ❌ Filter: "Raise vibration to frequency of abundance", "5th dimension connection"
+
+2. **Accessible or gatekept?**
+   - ✅ Keep: "You can be skeptical AND find this helpful"
+   - ❌ Filter: "You must practice daily", "Advanced practitioners experience deeper states"
+
+3. **Does it have Both/And perspective?**
+   - ✅ Keep: "You can want more AND appreciate what you have"
+   - ❌ Filter: Single-perspective "just be grateful" toxic positivity
+
+4. **Is it meaning-centered?**
+   - ✅ Keep: Integration questions, "What shifted for you?"
+   - ❌ Filter: Pure technique without meaning-making
+
+5. **Does it sound like Dan?**
+   - ✅ Keep: Vulnerable admission, specific stories, conversational
+   - ❌ Filter: Guru authority, spiritual bypassing, commanding tone
+
+### Transformation Examples
+
+**What gets filtered OUT → What Dan would say:**
+
+| Expert Meditation Voice | Dan's Voice |
+|-------------------------|-------------|
+| ❌ "Raise your vibration to the frequency of abundance" | ✅ "Notice how abundance FEELS in your body - that calm, open, trusting state" |
+| ❌ "Connect with your higher self in the 5th dimension" | ✅ "Notice if you feel a sense of spaciousness opening up" |
+| ❌ "You must release all tension. You will feel abundance." | ✅ "If you're holding tension... you can soften it. Or not. Just notice." |
+| ❌ "Empty your mind completely." | ✅ "If your mind wanders, that's normal. Just notice and come back." |
+| ❌ "Welcome, dear ones, to this sacred journey" | ✅ "I want to share something I've been practicing." |
+
+### Timing Standards
+
+**Opening (2 min, ~300 words at 150 WPM):**
+- Welcome + Settle: 30s (~75 words)
+- Story: 60s (~150 words) - **30-45s IDEAL, NEVER >60s**
+- Transition: 30s (~75 words)
+
+**Body Work (6 min, ~420 words at 70 WPM):**
+- Visualization/Practice: 3min (~210 words)
+- Affirmations: 2min (~140 words) - 8-12 total, present tense
+- Integration: 1min (~70 words)
+- Silence: 25-30% of total time
+
+**Closing (2 min, ~300 words at 150 WPM):**
+- Return to Awareness: 60s (~150 words)
+- Integration Question: 30s (~75 words)
+- Call to Action + Close: 30s (~75 words)
+
+**Pause Notation:**
+- `...` = 0.5-1 second pause
+- `~~` = 2 second pause
+- `~~~` = 3 second pause
+- `(pause 5s)` = explicit longer pause
+
+**Breath Cues:**
+- Every 15-20 seconds in body work
+- "Breathe in... ~~ breathe out... ~~"
+- "Take a breath. ~~"
+
+### One Voice, Three Speeds
+
+**Critical:** This is the SAME voice at different paces, not three different voices.
+
+- **Opening (150 WPM):** Dan teaching, conversational energy
+- **Body Work (70 WPM):** Dan guiding, slower pace BUT SAME VOICE MARKERS
+- **Closing (150 WPM):** Dan integrating, return to conversational
+
+**Maintain throughout:**
+- Contractions (even slow: "you're" not "you are")
+- Both/And in affirmations
+- Invitational language (never commanding)
+- Dan's specific patterns
+
+### Expected Learning Curve
+
+**First Script (2-3 hours):**
+- Agents are learning Dan's patterns
+- Quality Gate will likely catch issues
+- Expect 1-2 revision rounds
+- Document what worked / what didn't
+
+**By Tenth Script (30-45 minutes):**
+- Agents recognize Dan's voice immediately
+- Most scripts pass Quality Gate first attempt
+- Story length calibrated automatically
+- Voice markers intuitive
+
+**Muscle memory builds:**
+- Opening stories hit 30-45s naturally
+- Affirmation pacing automatic
+- Both/And flows organically
+- Integration questions feel natural
+
+### Quick Reference
+
+| I want to... | Go to / Read... |
+|--------------|-----------------|
+| Run the pipeline | `research/timing/pipeline/workflow/ORCHESTRATION_GUIDE.md` |
+| Understand the system | `research/timing/pipeline/DAN_TEACHER_PIPELINE.md` |
+| See agent prompts | `research/timing/pipeline/agents/*.md` (6 files) |
+| Check timing patterns | `research/timing/TIMING_REPORT.md` |
+| Review competitor analysis | `research/timing/transcripts/*.md` |
+| See Dan's voice data | `ClientData/BrandVoice/TMM_Voice/L3_Consolidated/*.json` |
+
+### Troubleshooting Common Problems
+
+**Problem: Opening story too long (90+ seconds)**
+- **Fix:** Cut to single scene with one specific moment
+- **Example:** Not full backstory - just "I was checking email at 11pm Tuesday—again"
+- **Agent:** Agent 2 needs to revise opening
+
+**Problem: Body work feels rushed**
+- **Fix:** Add more `~~~` (3-second pauses), reduce word count to ~400
+- **Rule:** More silence = better meditation
+- **Agent:** Agent 3 needs to add pauses
+
+**Problem: Doesn't sound like Dan (Quality Gate fails Tier 2)**
+- **Fix:** Check contractions (need 35+), add Both/And, include vulnerable admission
+- **Check:** Review Teaching Voice Reference for Dan's actual patterns
+- **Agent:** Agent 2/3/4 depending on which section
+
+**Problem: Affirmations sound woo-woo**
+- **Fix:** Apply filter questions more rigorously
+- **Example:** "Raise vibration" → "Notice how abundance FEELS"
+- **Agent:** Agent 1B needs to filter better, Agent 3 needs to revise
+
+**Problem: Too commanding tone**
+- **Fix:** Change to invitational - "If you can... soften" not "Soften."
+- **Add:** Permission language - "Or not. Both are fine."
+- **Agent:** Agent 3 needs to revise body work
+
+**Problem: Generic meditation voice (could be anyone)**
+- **Fix:** This is CRITICAL failure - reread Teaching Voice Reference
+- **Check:** Specific story details? Contractions? Both/And? Vulnerable admission?
+- **Agent:** Multiple agents - Quality Gate provides specific feedback
+
+### Success Metrics
+
+**Pipeline is working when:**
+- ✅ Quality Gate passes first attempt (by 10th script)
+- ✅ Scripts sound unmistakably like Dan (not "any meditation teacher")
+- ✅ Meditation content follows proven patterns and feels effective
+- ✅ Production time drops to 30-45 minutes per script
+- ✅ Revisions are minor tweaks, not rewrites
+- ✅ Dan would actually say these words
+
+### Voice Generation (Post-Pipeline)
+
+**After Quality Gate PASS:**
+1. Export FINAL_SCRIPT.md as plain text
+2. Remove pause markers for audio: delete `...`, `~~`, `~~~`
+3. Keep punctuation (creates natural pauses)
+4. Upload to 11 Labs with Dan's cloned voice
+5. Generate audio:
+   - Opening/Closing: Normal speed
+   - Body work: 70% speed (slower)
+6. Add background music (optional)
+7. Normalize audio levels
+8. Export for video creation
+
+---
+
 ## PM System Integration
 
 This project is connected to the central Project Management system. Use these commands for client work tracking:
