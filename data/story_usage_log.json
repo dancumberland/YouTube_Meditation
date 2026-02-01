@@ -1,5 +1,5 @@
 {
-  "meditations_produced": 1,
+  "meditations_produced": 2,
   "log": [
     {
       "script_id": "260131_manifestation_5min_todays_win",
@@ -10,6 +10,17 @@
       "story_id": "2022-burnout-looking-up",
       "story_sentences": 3,
       "quality_gate": "PASS"
+    },
+    {
+      "script_id": "260201_manifestation_5min_todays_win_v2",
+      "date": "2026-02-01",
+      "theme": "manifestation",
+      "duration": "5min",
+      "goal": "Micro-manifestation for daily wins",
+      "story_id": "family-life",
+      "story_sentences": 4,
+      "quality_gate": "PASS",
+      "pipeline_version": "v2"
     }
   ]
 }

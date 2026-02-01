@@ -7,9 +7,9 @@
 
 ## In Progress
 
-Working on: Pipeline restructure complete, updating docs
-Key files: `.claude/CLAUDE.md`, `data/stories.json`, all agent prompts
-Current step: CLAUDE.md updates (almost done)
+Working on: 2nd script complete, ready for review
+Key files: `scripts/drafts/260201_manifestation_5min_todays_win_v2.md`
+Current step: Done -- Quality Gate PASS 8/8, awaiting user review
 
 ## Completed Today
 - Created story database (`data/stories.json`) with 13 cataloged stories + 7% dynamic cap
