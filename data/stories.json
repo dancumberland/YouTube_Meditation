@@ -1,0 +1,166 @@
+{
+  "config": {
+    "planned_total": 200,
+    "max_usage_pct": 7,
+    "cap_mode": "dynamic",
+    "note": "Cap recalculates as library grows. max_allowed = floor(max(planned_total, meditations_produced) * max_usage_pct / 100). Minimum 1."
+  },
+  "stories": [
+    {
+      "id": "youth-pastor-crisis",
+      "name": "The Youth Pastor Crisis",
+      "tier": 1,
+      "source": "02_Core_Stories.md - Story #1",
+      "themes": ["calling", "authenticity", "external-voices", "identity", "purpose"],
+      "key_beat": "Coach asked 'Who told you that you needed to be a youth pastor?' -- realized his youth pastor's voice wasn't God's voice",
+      "specific_details": ["early 20s", "5 years in role", "small retreat with 4 people", "coach's question"],
+      "best_for": ["finding calling", "external voices", "authenticity", "identity crisis"],
+      "avoid_for": ["sleep", "quick relaxation"],
+      "usage_count": 0
+    },
+    {
+      "id": "2022-burnout-looking-up",
+      "name": "The 2022 Burnout Wake-Up Call",
+      "tier": 1,
+      "source": "02_Core_Stories.md - Story #2",
+      "themes": ["manifestation", "gratitude", "burnout", "work-life-balance", "presence"],
+      "key_beat": "Looked up from desk, couldn't recognize the terrain -- had been so focused on destination he missed what was right in front of him",
+      "specific_details": ["beginning of 2022", "grandmother passed", "accountant battling cancer", "business partner moved on", "marketing effort collapsed"],
+      "best_for": ["manifestation", "gratitude", "presence", "work-life balance", "burnout"],
+      "avoid_for": [],
+      "usage_count": 1
+    },
+    {
+      "id": "family-background",
+      "name": "The Family Background Story",
+      "tier": 1,
+      "source": "02_Core_Stories.md - Story #3",
+      "themes": ["permission", "identity", "external-voices", "creativity"],
+      "key_beat": "Creative kid in left-brain family -- brother knew at 12, Dan had no model for creative entrepreneurship",
+      "specific_details": ["dad: aerospace engineer 20+ years", "mom: accountant", "brother: developer since age 12", "Dan: music, photography"],
+      "best_for": ["permission", "identity", "external voices", "creativity"],
+      "avoid_for": ["sleep", "quick relaxation"],
+      "usage_count": 0
+    },
+    {
+      "id": "calling-course-journey",
+      "name": "The Calling Course Journey",
+      "tier": 2,
+      "source": "02_Core_Stories.md - Story #4",
+      "themes": ["persistence", "failure", "letting-go", "entrepreneurship"],
+      "key_beat": "7-year product that never converted well -- launched between hospital stay and son being born, finally sunsetted it",
+      "specific_details": ["hospital for almost a month", "first child born", "7 years trying", "friend Raj said 'you might be burnt out'"],
+      "best_for": ["letting go", "persistence vs quitting", "failure", "entrepreneurship"],
+      "avoid_for": ["sleep", "quick relaxation"],
+      "usage_count": 0
+    },
+    {
+      "id": "conference-cry",
+      "name": "The Conference Cry Story",
+      "tier": 2,
+      "source": "02_Core_Stories.md - Story #5",
+      "themes": ["authenticity", "vulnerability", "masculinity", "courage"],
+      "key_beat": "Rewrote conference talk the night before to be authentic, got emotional on stage -- next speaker mocked crying",
+      "specific_details": ["affiliate marketing conference", "wife pregnant", "friend said 'needs more Dan'", "stayed up late rewriting"],
+      "best_for": ["authenticity", "vulnerability", "courage", "showing up"],
+      "avoid_for": ["sleep"],
+      "usage_count": 0
+    },
+    {
+      "id": "grad-school-mirror",
+      "name": "The Grad School Friend's Mirror",
+      "tier": 2,
+      "source": "02_Core_Stories.md - Story #6",
+      "themes": ["self-discovery", "external-perspective", "calling", "purpose"],
+      "key_beat": "Friend over coffee said 'you're doing this differently than I am' -- helped Dan see his calling to help others find their path",
+      "specific_details": ["interdisciplinary grad program", "psychology + theology + formation", "coffee conversation"],
+      "best_for": ["self-discovery", "purpose", "external perspective"],
+      "avoid_for": ["sleep", "quick relaxation"],
+      "usage_count": 0
+    },
+    {
+      "id": "partnership-journey",
+      "name": "The Partnership Journey",
+      "tier": 3,
+      "source": "02_Core_Stories.md - Story #7",
+      "themes": ["relationships", "trust", "generosity", "collaboration"],
+      "key_beat": "All good things in life come through relationships and partnerships -- give first, trust builds, opportunity follows",
+      "specific_details": ["SEO agency mentorship", "software company from friend", "Trust Scout from former client", "monthly calls with Andrew"],
+      "best_for": ["gratitude", "relationships", "trust", "generosity"],
+      "avoid_for": [],
+      "usage_count": 0
+    },
+    {
+      "id": "restaurant-years",
+      "name": "The Restaurant Years",
+      "tier": 3,
+      "source": "02_Core_Stories.md - Story #8",
+      "themes": ["resilience", "presence", "meaning-in-work", "flow"],
+      "key_beat": "3 years in high-end pizza joint during grad school -- peak dinner rush taught resilience and finding flow under pressure",
+      "specific_details": ["Ethan Stowell restaurant", "Seattle", "3 years", "Friday night dinner rush"],
+      "best_for": ["presence", "resilience", "meaning in work", "flow"],
+      "avoid_for": [],
+      "usage_count": 0
+    },
+    {
+      "id": "family-life",
+      "name": "Family Life References",
+      "tier": 3,
+      "source": "02_Core_Stories.md - Story #9",
+      "themes": ["presence", "priorities", "gratitude", "time"],
+      "key_beat": "Three kids, 800 sq ft home -- every minute working is time away from them, their childhood only happens once",
+      "specific_details": ["three kids ages 7/4/2", "800 sq ft home", "Seattle 12 years", "wife: photography partner"],
+      "best_for": ["gratitude", "presence", "priorities", "time"],
+      "avoid_for": [],
+      "usage_count": 0
+    },
+    {
+      "id": "client-manufacturing-manager",
+      "name": "The Manufacturing Manager",
+      "tier": "client",
+      "source": "02_Core_Stories.md - Client Stories",
+      "themes": ["calling", "meaning-in-work", "mentoring"],
+      "key_beat": "Discovered mentoring was his core calling -- spent 2 mornings/week with young warehouse workers, transformed how he felt about work",
+      "specific_details": ["custom packaging company", "higher up", "2 mornings per week", "young warehouse workers"],
+      "best_for": ["meaning in work", "calling", "purpose"],
+      "avoid_for": ["sleep"],
+      "usage_count": 0
+    },
+    {
+      "id": "client-delivery-nurse",
+      "name": "The Delivery Nurse",
+      "tier": "client",
+      "source": "02_Core_Stories.md - Client Stories",
+      "themes": ["loss", "identity", "resilience", "adaptation"],
+      "key_beat": "Hand surgery went wrong, couldn't deliver babies anymore -- had to zoom out to find new expressions of her calling",
+      "specific_details": ["hand injury", "surgery didn't go well", "devastating loss of identity"],
+      "best_for": ["resilience", "adaptation", "identity", "letting go"],
+      "avoid_for": [],
+      "usage_count": 0
+    },
+    {
+      "id": "client-dentists",
+      "name": "The Dentists",
+      "tier": "client",
+      "source": "02_Core_Stories.md - Client Stories",
+      "themes": ["trapped", "golden-handcuffs", "change"],
+      "key_beat": "Hundreds of thousands in education debt, handcuffed to a business they can't stand",
+      "specific_details": ["hundreds of thousands of dollars in education", "can't stand their business"],
+      "best_for": ["change", "trapped feeling", "letting go"],
+      "avoid_for": ["sleep", "gratitude"],
+      "usage_count": 0
+    },
+    {
+      "id": "client-janitor",
+      "name": "The Janitor Who Mopped Twice",
+      "tier": "client",
+      "source": "02_Core_Stories.md - Client Stories",
+      "themes": ["meaning-in-work", "service", "compassion", "purpose"],
+      "key_beat": "Mopped comatose patient's room again when family asked -- 'because she asked me to, and I wanted to give that to her'",
+      "specific_details": ["hospital", "comatose patient", "family member's request", "room already clean"],
+      "best_for": ["meaning in work", "service", "gratitude", "compassion"],
+      "avoid_for": [],
+      "usage_count": 0
+    }
+  ]
+}

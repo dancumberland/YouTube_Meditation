@@ -6,6 +6,12 @@ Quick overview of development sessions with summaries and status.
 
 ### 2026
 
+#### February
+
+| Date | Session | Type | Status | Summary |
+|------|---------|------|--------|---------|
+| 260201 | [pipeline-restructure-story-db](./sessions/260201.0002-pipeline-restructure-story-db.md) | feature\|infrastructure | ✅ | First script through pipeline (5-min manifestation, QG PASS 8/8), story database with 7% cap, pipeline restructure (eliminated 1A, cached 1B), shorter openings (3-9 sentences, frame not teach) |
+
 #### January
 
 | Date | Session | Type | Status | Summary |

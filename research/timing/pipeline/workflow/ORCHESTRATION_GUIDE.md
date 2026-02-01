@@ -1,100 +1,58 @@
 # Dan-As-Teacher Pipeline: Orchestration Guide
 
-**How to run the 5-agent pipeline to create meditation scripts that sound like Dan teaching.**
+**How to run the pipeline to create meditation scripts that sound like Dan teaching.**
 
 ---
 
 ## Quick Start
 
-```bash
-# 1. Choose your meditation parameters
-THEME="Manifestation"
-DURATION="10min"
-GOAL="Abundance"
-
-# 2. Run the 5-agent pipeline (in order)
-# Agent 1A: Dan's Teaching Voice Research
-# Agent 1B: Meditation Practice Research
-# Agent 2: Opening Teacher
-# Agent 3: Meditation Guide
-# Agent 4: Integration Teacher
-# Agent 5: Quality Gate
-
-# 3. Get approved script ready for voice generation
+```
+1. Choose parameters: THEME / DURATION / GOAL
+2. Select story from database (instant)
+3. Check playbook cache (instant or run Agent 1B)
+4. Run writing agents: 2 + 3 + 4 (parallel)
+5. Run validation: Agent 5 (Quality Gate)
+6. If PASS → log story usage → voice generation
+7. If FAIL → revise → re-validate
 ```
 
-**Total time:** 90-120 minutes for first script
+**Per-script time:** ~45-60 minutes (after first script per theme)
 
 ---
 
-## Prerequisites
-
-### Files You Need
-
-**Dan's voice data (already in place):**
-```
-ClientData/BrandVoice/
-├── TMM_Podcast_Voice/
-│   └── L3_Synthesis/
-│       ├── 01_Core_Frameworks.md
-│       ├── 02_Core_Stories.md
-│       ├── 03_Core_Metaphors.md
-│       └── 04_Key_Concepts.md
-└── TMM_Voice/
-    ├── L1_Samples/blog_posts/ (150+ posts)
-    └── L3_Consolidated/
-        ├── quotes.json
-        ├── stances.json
-        ├── stories.json
-        └── metaphors.json
-```
-
-**Meditation research data:**
-```
-research/timing/
-├── transcripts/ (4 extracted competitor meditations)
-└── analysis/TIMING_REPORT.md (timing patterns)
-```
-
-**Pipeline files (you're here):**
-```
-research/timing/pipeline/
-├── DAN_TEACHER_PIPELINE.md
-├── agents/ (6 prompt files)
-├── examples/ (reference outputs)
-└── workflow/ (this guide)
-```
-
----
-
-## The Pipeline Flow
+## Pipeline Flow
 
 ```
 Parameters (Theme/Duration/Goal)
          ↓
-   ┌─────────────────────┐
-   │  RESEARCH PHASE     │
-   └─────────────────────┘
+   ┌─────────────────────────┐
+   │  STORY SELECTION        │  (instant - database query)
+   └─────────────────────────┘
+   Query data/stories.json → pick story under 7% cap
          ↓
-   [Agent 1A: Dan Voice] ──→ Teaching Voice Reference
-   [Agent 1B: Practice]  ──→ Meditation Practice Playbook
+   ┌─────────────────────────┐
+   │  PLAYBOOK CHECK         │  (instant if cached)
+   └─────────────────────────┘
+   Check playbooks/{theme}.md → use cached OR run Agent 1B
          ↓
+   ┌─────────────────────────┐
+   │  WRITING PHASE          │  (parallel, ~30-45 min)
+   └─────────────────────────┘
+   [Agent 2: Opening]     ──→ ~45-90s opening (story frame)
+   [Agent 3: Body Work]   ──→ main meditation content
+   [Agent 4: Closing]     ──→ integration + close
          ↓
-   ┌─────────────────────┐
-   │  WRITING PHASE      │
-   └─────────────────────┘
-         ↓
-   [Agent 2: Opening]    ──→ 2min opening (uses both references)
-   [Agent 3: Body Work]  ──→ 6min meditation (uses both references)
-   [Agent 4: Closing]    ──→ 2min integration (uses both references)
-         ↓
-         ↓
-   ┌─────────────────────┐
-   │  VALIDATION PHASE   │
-   └─────────────────────┘
-         ↓
+   ┌─────────────────────────┐
+   │  VALIDATION             │  (~20-30 min)
+   └─────────────────────────┘
    [Agent 5: Quality Gate] ──→ PASS/FAIL + feedback
          ↓
+   ┌─────────────────────────┐
+   │  POST-PIPELINE          │  (instant)
+   └─────────────────────────┘
+   Log story to data/story_usage_log.json
+   Update usage_count in data/stories.json
+   Assemble FINAL_SCRIPT.md
          ↓
    [If PASS] → Voice Generation (11 Labs)
    [If FAIL] → Revision (back to Agent 2/3/4)
@@ -102,242 +60,180 @@ Parameters (Theme/Duration/Goal)
 
 ---
 
-## Phase 1: Research (Agents 1A + 1B)
+## Step 1: Story Selection
 
-### Agent 1A: Dan's Teaching Voice Researcher
+### How to Select
 
-**Input:**
-- Theme: Manifestation / Sleep / Gratitude
-- Duration: 5min / 10min / 20min / 30min
-- Goal: Specific outcome (e.g., "Abundance", "Deep Sleep")
+Query `data/stories.json`:
 
-**Prompt location:** `agents/01_researcher_prompt.md`
+1. Filter stories where theme matches (check `themes` and `best_for` arrays)
+2. Filter OUT stories at or above 7% cap:
+   - `max_allowed = floor(max(planned_total, meditations_produced) * 0.07)`
+   - If `usage_count >= max_allowed`, story is unavailable
+3. From available stories, prefer **lowest usage_count**
+4. Consider `tier` -- Tier 1 stories are strongest but will hit cap fastest
+5. Check `avoid_for` -- some stories don't fit certain themes
 
-**What it does:**
-1. Reads Dan's podcast transcripts (`TMM_Podcast_Voice/L3_Synthesis/`)
-2. Reads Dan's blog posts (samples from `TMM_Voice/L1_Samples/blog_posts/`)
-3. Extracts Dan's voice consolidation data (`L3_Consolidated/*.json`)
-4. Identifies:
-   - Opening patterns
-   - Story structure (30-45 second stories with specific details)
-   - Transition phrases
-   - Voice markers (contractions, em-dashes, Both/And, fragments)
-   - Integration question patterns
+### Output to Agents
 
-**Output:**
-- File: `teaching_voice_reference_[theme]_[duration].md`
-- Contains: Dan's actual patterns with real examples to guide other agents
+Pass to Agent 2:
+```
+Assigned Story:
+- id: "2022-burnout-looking-up"
+- name: "The 2022 Burnout Wake-Up Call"
+- key_beat: "Looked up from desk, couldn't recognize the terrain"
+- specific_details: ["beginning of 2022", "at my desk", "grandmother passed"]
+- usage_count: 1 (max_allowed: 14)
+```
 
-**Time estimate:** 30-45 minutes
-
-**How to run:**
-- Copy `agents/01_researcher_prompt.md`
-- Provide theme/duration/goal
-- Have agent read Dan's content files
-- Agent outputs Teaching Voice Reference document
-
----
-
-### Agent 1B: Meditation Practice Researcher
-
-**Input:**
-- Theme: Manifestation / Sleep / Gratitude
-- Duration: 5min / 10min / 20min / 30min
-- Goal: Specific outcome
-
-**Prompt location:** `agents/01B_meditation_practice_prompt.md`
-
-**What it does:**
-1. Analyzes meditation expert content (Dispenza, Stephenson, etc.)
-2. Extracts proven meditation techniques:
-   - Visualization structures
-   - Affirmation patterns
-   - Body scan progressions
-   - Breath work techniques
-   - Theme-specific imagery
-3. **Filters through Dan's values:**
-   - Evidence-based → keep
-   - Woo-woo without grounding → filter out
-   - Accessible → keep
-   - Gatekeeping → filter out
-   - Both/And perspective → integrate
-   - Meaning-centered → emphasize
-4. Reframes expert content in "Dan-as-practitioner" voice
-
-**Output:**
-- File: `meditation_practice_playbook_[theme]_[duration].md`
-- Contains: What Dan would teach if he practiced this meditation type
-
-**Time estimate:** 45-60 minutes
-
-**How to run:**
-- Copy `agents/01B_meditation_practice_prompt.md`
-- Provide theme/duration/goal
-- Agent analyzes our extracted transcripts OR researches expert content
-- Agent filters through "What would Dan actually teach?"
-- Agent outputs Meditation Practice Playbook
+Pass to Agent 5 (for validation):
+```
+Story assignment:
+- story_id: "2022-burnout-looking-up"
+- usage_count: 1
+- max_allowed: 14
+```
 
 ---
 
-## Phase 2: Writing (Agents 2, 3, 4)
+## Step 2: Playbook Check
 
-**All three agents receive:**
-1. Teaching Voice Reference (from Agent 1A)
-2. Meditation Practice Playbook (from Agent 1B)
-3. Theme/Duration/Goal parameters
+### Check Cache
+
+```
+research/timing/pipeline/playbooks/
+├── manifestation.md    ← exists? use it
+├── sleep.md            ← exists? use it
+└── gratitude.md        ← exists? use it
+```
+
+**If cached playbook exists:** Skip Agent 1B. Use the cached file.
+
+**If no cache:** Run Agent 1B (`agents/01B_meditation_practice_prompt.md`).
+- Agent 1B output saves to `playbooks/{theme}.md`
+- This runs once per theme, then reused for all scripts in that theme
+
+### When to Regenerate a Playbook
+
+- New meditation research sources added
+- Theme needs a fundamentally different approach
+- Playbook is more than 6 months old and research has evolved
+
+---
+
+## Step 3: Writing Phase (Agents 2, 3, 4)
+
+**Run all three in parallel.** They share inputs but work independently.
+
+### All Three Agents Receive
+
+1. **Theme + Duration + Goal**
+2. **Meditation Practice Playbook** (from cache)
+3. Agent 2 also receives: **Assigned Story** (from Step 1)
 
 ### Agent 2: Opening Teacher
 
-**Prompt location:** `agents/02_opening_teacher_prompt.md`
+**Prompt:** `agents/02_opening_teacher_prompt.md`
 
-**What it writes:** 2-minute opening (120 seconds, ~300 words at 150 WPM)
+**Writes:** Quick opening that frames the meditation
 
-**Structure:**
-1. Welcome + Settle (30s, ~75 words)
-2. Story or Observation (60s, ~150 words)
-3. Transition to Practice (30s, ~75 words)
+| Duration | Opening Length | Story Sentences |
+|----------|--------------|-----------------|
+| 5 min | ~45s, ~100-120 words | 3-5 |
+| 10 min | ~60s, ~130-160 words | 5-7 |
+| 20 min | ~75s, ~160-190 words | 5-9 |
+| 30+ min | ~90s, ~190-230 words | 5-9 |
 
-**Key requirements:**
-- Story is 30-45 seconds with specific details
-- Both/And perspective present
-- Vulnerable admission ("here's what I'm learning")
-- Contractions throughout
-- Invitational language ("let's practice together")
-
-**Output:**
-- Opening section of meditation script
-- Includes pause markers (`...`, `~~`, `~~~`)
-
-**Time estimate:** 20-30 minutes
-
----
+**Key change from v1:** Opening is SHORT. Story frames, doesn't teach. No lesson wrapper.
 
 ### Agent 3: Meditation Guide
 
-**Prompt location:** `agents/03_meditation_guide_prompt.md`
+**Prompt:** `agents/03_meditation_guide_prompt.md`
 
-**What it writes:** 6-minute body work (360 seconds, ~420 words at 70 WPM)
+**Writes:** Main meditation body work
 
-**Structure:**
-1. Visualization/Primary Practice (3 min, ~210 words)
-2. Affirmations/Deepening (2 min, ~140 words)
-3. Integration/Settling (1 min, ~70 words)
-
-**Key requirements:**
-- Uses proven meditation structure (from Playbook)
-- Maintains Dan's voice at slower pace (contractions, Both/And, invitational)
-- Breath cues every 15-20 seconds
-- 8-12 affirmations in present tense
-- 25-30% silence (pause markers)
-- No woo-woo language
-- No commanding tone
-
-**Output:**
-- Body work section of meditation script
-- Heavily marked with `~~` and `~~~` pauses
-
-**Time estimate:** 30-45 minutes
-
----
+| Duration | Body Length | Words (at 70 WPM) |
+|----------|-----------|-------------------|
+| 5 min | ~3:30 | ~170-220 |
+| 10 min | ~8:00 | ~390-450 |
+| 20 min | ~18:00 | ~800-900 |
+| 30 min | ~28:00 | ~1200-1400 |
 
 ### Agent 4: Integration Teacher
 
-**Prompt location:** `agents/04_integration_teacher_prompt.md`
+**Prompt:** `agents/04_integration_teacher_prompt.md`
 
-**What it writes:** 2-minute closing (120 seconds, ~300 words at 150 WPM)
+**Writes:** Closing with integration question and sign-off
 
-**Structure:**
-1. Return to Awareness (60s, ~150 words)
-2. Integration Question (30s, ~75 words)
-3. Call to Action + Close (30s, ~75 words)
-
-**Key requirements:**
-- Pacing returns to conversational (~150 WPM)
-- Meaning-making integration question
-- Both/And framing (can keep OR discard)
-- Permission-based
-- Gentle CTA (subscribe if helpful)
-- Dan's signature sign-off
-
-**Output:**
-- Closing section of meditation script
-- References what they experienced in body work
-
-**Time estimate:** 15-20 minutes
+| Duration | Closing Length | Words |
+|----------|--------------|-------|
+| 5 min | ~45s | ~100-140 |
+| 10 min | ~60s | ~130-160 |
+| 20 min | ~75s | ~160-190 |
+| 30+ min | ~90s | ~190-230 |
 
 ---
 
-## Phase 3: Validation (Agent 5)
+## Step 4: Validation (Agent 5)
 
-### Agent 5: Quality Gate
+**Prompt:** `agents/05_quality_gate_prompt.md`
 
-**Prompt location:** `agents/05_quality_gate_prompt.md`
+**Input:** Complete script + story assignment + playbook
 
-**Input:** Complete script (Opening + Body Work + Closing)
+**Validates 3 tiers:**
 
-**What it validates:**
+| Tier | What | Pass Criteria |
+|------|------|--------------|
+| Tier 1: Timing | Duration, WPM, silence %, story cap | All metrics in range, story under 7% cap |
+| Tier 2: Voice | 8 Dan voice markers | 8/8 PASS (or 6-7 CONDITIONAL) |
+| Tier 3: Effectiveness | Theme-specific meditation structure | All requirements met |
 
-**Tier 1: Timing (Objective)**
-- Total duration within ±60 seconds
-- Section WPM targets hit
-- Adequate silence percentage
-- Breath cues and affirmations counted
+**New in v2:** Tier 1 includes story cap validation and adjusted opening timing targets.
 
-**Tier 2: Dan's Voice (Pattern-Based)**
-- Opening story specific (30-45s with details)
-- Both/And perspective present
-- Contractions throughout (35+ total)
-- Invitational language (not commanding)
-- Sentence variation (burstiness)
-- Voice markers (em-dashes, fragments, And/But starters)
-- Integration question (meaning-making)
-- Fellow practitioner tone (not guru)
+### If FAIL
 
-**Tier 3: Meditation Effectiveness**
-- Theme-appropriate structure
-- Affirmations in present tense
-- Body awareness throughout
-- Grounded language (no woo-woo)
-- Accessible (no gatekeeping)
-- Integrates to meaning
+1. Read Agent 5's specific feedback
+2. Route to appropriate agent (2, 3, or 4)
+3. Provide the feedback as revision instructions
+4. Re-run Quality Gate after revisions
 
-**Output:**
+### If PASS
 
-**If PASS:**
-```
-APPROVED FOR VOICE GENERATION ✅
-Complete script ready for 11 Labs
-```
-
-**If FAIL:**
-```
-REQUIRES REVISION ❌
-Specific feedback:
-- Agent 2 revisions needed: [details]
-- Agent 3 revisions needed: [details]
-- Agent 4 revisions needed: [details]
-```
-
-**Time estimate:** 20-30 minutes
+Proceed to Step 5.
 
 ---
 
-## Iteration Loop
+## Step 5: Post-Pipeline
 
-### If Quality Gate Returns FAIL
+### Log Story Usage
 
-1. **Read feedback carefully** - Agent 5 provides specific problems and fixes
-2. **Route to appropriate agent:**
-   - Opening issues → Agent 2
-   - Body work issues → Agent 3
-   - Closing issues → Agent 4
-3. **Provide original references** - Agents still use same Voice Reference and Playbook
-4. **Add specific feedback** - "Fix these issues: [from Quality Gate]"
-5. **Re-run Quality Gate** - Validate again after revisions
+After Quality Gate PASS, update the story tracking:
 
-**Expect 1-2 revision rounds for first few scripts**
+**1. Add entry to `data/story_usage_log.json`:**
+```json
+{
+  "script_id": "YYMMDD_theme_duration_goal",
+  "date": "YYYY-MM-DD",
+  "theme": "manifestation",
+  "duration": "5min",
+  "goal": "today's win",
+  "story_id": "2022-burnout-looking-up",
+  "story_sentences": 4,
+  "quality_gate": "PASS"
+}
+```
 
-Once agents learn the patterns, most scripts should pass on first attempt.
+**2. Increment `usage_count` in `data/stories.json`** for the used story.
+
+**3. Increment `meditations_produced`** in `data/story_usage_log.json`.
+
+### Assemble Final Script
+
+Combine Agent 2 + 3 + 4 outputs into `FINAL_SCRIPT.md`.
+
+Save to:
+- `research/timing/pipeline/output/YYMMDD_theme_duration_goal/FINAL_SCRIPT.md`
+- `scripts/drafts/YYMMDD_theme_duration_goal.md`
 
 ---
 
@@ -347,243 +243,89 @@ Once agents learn the patterns, most scripts should pass on first attempt.
 
 ```
 research/timing/pipeline/output/YYMMDD_[theme]_[duration]_[goal]/
-├── 01A_teaching_voice_reference.md (from Agent 1A)
-├── 01B_meditation_practice_playbook.md (from Agent 1B)
-├── 02_opening_draft.md (from Agent 2)
-├── 03_body_work_draft.md (from Agent 3)
-├── 04_closing_draft.md (from Agent 4)
-├── 05_quality_gate_report.md (from Agent 5)
-└── FINAL_SCRIPT.md (complete approved script)
+├── 02_opening_draft.md          (from Agent 2)
+├── 03_body_work_draft.md        (from Agent 3)
+├── 04_closing_draft.md          (from Agent 4)
+├── 05_quality_gate_report.md    (from Agent 5)
+└── FINAL_SCRIPT.md              (assembled)
 ```
 
-### Final Script Format
-
-```markdown
-# [Theme] Meditation for [Goal] ([Duration])
-
-**Duration:** ~[X] minutes
-**Theme:** [Manifestation/Sleep/Gratitude]
-**Goal:** [Specific outcome]
-**Voice:** Dan Cumberland (fellow practitioner)
+Note: No 01A output (Agent 1A deprecated). 01B output lives in `playbooks/{theme}.md` (cached).
 
 ---
 
-## OPENING (2 min, ~300 words)
+## What Changed from v1
 
-[Content from Agent 2]
-
----
-
-## BODY WORK (6 min, ~420 words)
-
-[Content from Agent 3]
-
----
-
-## CLOSING (2 min, ~300 words)
-
-[Content from Agent 4]
-
----
-
-## Metrics (from Quality Gate)
-
-- Total duration: [X]m [X]s
-- Total words: [X]
-- Opening WPM: [X]
-- Body work WPM: [X]
-- Closing WPM: [X]
-- Silence: ~[X]%
-- Contractions: [X]
-- Both/And moments: [X]
-- Voice markers: [counts]
-- Quality tiers: PASS/PASS/PASS ✓
-
-**Status:** Approved for voice generation
-```
-
----
-
-## Voice Generation (Post-Pipeline)
-
-### After Quality Gate PASS
-
-**Platform:** 11 Labs
-**Voice:** [Dan's cloned voice - to be configured]
-
-**Process:**
-1. Export `FINAL_SCRIPT.md` as plain text
-2. Remove pause markers for audio:
-   - Delete all `...`, `~~`, `~~~`
-   - Keep punctuation (periods, commas create natural pauses)
-3. Upload to 11 Labs
-4. Generate audio at speaking rate:
-   - Opening/Closing: Normal speed
-   - Body work: 70% speed (slower)
-5. Post-production:
-   - Add background music (optional)
-   - Normalize audio levels
-   - Add intro/outro (channel branding)
-
-**Output:** 10-minute meditation audio file ready for YouTube
-
----
-
-## Tips for Running Pipeline
-
-### First Script (Expect 2-3 Hours)
-
-**Agents are learning:**
-- Agent 1A: Learning Dan's patterns
-- Agent 1B: Learning meditation filtering
-- Agent 2-4: Learning voice + content integration
-- Agent 5: Calibrating quality standards
-
-**Iteration is normal:**
-- First pass might fail Quality Gate
-- Revisions help agents learn
-- Document patterns for future scripts
-
-### Tenth Script (Expect 30-45 Minutes)
-
-**Agents have learned:**
-- Recognize Dan's voice immediately
-- Know meditation patterns
-- Understand quality standards
-- Most scripts pass first attempt
-
-**Muscle memory builds:**
-- Story length calibrated
-- Affirmation pacing automatic
-- Voice markers intuitive
-- Integration questions natural
+| Aspect | v1 (Old) | v2 (Current) |
+|--------|----------|-------------|
+| Agent 1A | 30-45 min voice research per script | Deprecated -- replaced by story database |
+| Agent 1B | 45-60 min research per script | Cached per theme -- run once, reuse |
+| Story selection | Agent 1A recommends, Agent 2 picks | Orchestrator queries database, assigns story |
+| Story tracking | None | `data/stories.json` + `data/story_usage_log.json` |
+| Story cap | None | 7% max (dynamic with library growth) |
+| Opening length | 2 minutes (~300 words) | 45-90s (~100-230 words, scales with duration) |
+| Opening tone | Lesson -- "here's what I'm learning" | Frame -- quick story, then into it |
+| Per-script time | 2-3 hours | ~45-60 minutes (repeat themes) |
+| Token usage | High (research every time) | Low (cached playbooks, no voice research) |
 
 ---
 
 ## Troubleshooting
 
-### Problem: Opening Story Too Long
+### Problem: No Stories Available for Theme
 
-**Symptom:** Story is 90+ seconds (should be 30-45s)
+All stories matching the theme are at 7% cap.
 
-**Fix:**
-- Agent 2: Cut to single scene
-- Focus on ONE specific moment
-- Example: "I was checking email at 11pm Tuesday—again" (not full backstory)
+**Fix:** Either:
+1. Increase `planned_total` in `data/stories.json` config (if you plan to make more)
+2. Add new stories to the database (from Dan's content or new podcast episodes)
+3. Create "observation" openings that don't use a cataloged story
 
----
+### Problem: Opening Still Feels Like a Lesson
 
-### Problem: Body Work Feels Rushed
+Agent 2 wraps the story in "here's what I'm learning."
 
-**Symptom:** 6 minutes feels too fast, not enough pauses
+**Fix:** Rerun Agent 2 with explicit instruction: "Story frames. No lesson wrapper. 3-9 sentences for the story, then 'let's try this.'"
 
-**Fix:**
-- Agent 3: Add more `~~~` (3-second pauses)
-- Reduce word count (aim for 400 words, not 450)
-- More silence = better meditation
+### Problem: Body Work Doesn't Match Theme
 
----
+Agent 3 wrote generic meditation instead of theme-specific.
 
-### Problem: Doesn't Sound Like Dan
+**Fix:** Check that the Playbook was provided. If using cached playbook, verify it covers the specific goal.
 
-**Symptom:** Quality Gate flags generic meditation voice
+### Problem: Quality Gate Too Strict/Lenient
 
-**Fix:**
-- Check contractions (should have 35+ total)
-- Add Both/And perspective
-- Include vulnerable admission ("I'm learning...")
-- Use specific details in story (numbers, places, times)
-- Review Teaching Voice Reference for Dan's actual patterns
+**Fix:** Adjust Tier 1 metrics in `agents/05_quality_gate_prompt.md`. The timing targets are guidelines, not laws -- ±15 seconds on opening is fine.
 
 ---
 
-### Problem: Affirmations Sound Woo-Woo
+## Voice Generation (Post-Pipeline)
 
-**Symptom:** "Raise your vibration to frequency of abundance"
+After Quality Gate PASS:
 
-**Fix:**
-- Agent 1B: Filter more rigorously
-- Reframe in grounded language: "Notice how abundance FEELS - that calm, open state"
-- Use Meditation Practice Playbook filter questions
-
----
-
-### Problem: Too Commanding
-
-**Symptom:** "You must release. You will feel."
-
-**Fix:**
-- Change to invitational: "If you can... soften. You might notice..."
-- Add permission: "Or not. Both are fine."
-- Use Dan's invitational patterns from Voice Reference
+1. Export `FINAL_SCRIPT.md` as plain text
+2. Remove pause markers: delete `...`, `~~`, `~~~`
+3. Keep punctuation (creates natural pauses)
+4. Upload to 11 Labs
+5. Generate audio:
+   - Opening/Closing: Normal speed
+   - Body work: ~70% speed (slower)
+6. Add background music (optional)
+7. Normalize audio levels
+8. Export for video creation
 
 ---
 
-## Success Metrics
+## Files Reference
 
-### You Know It's Working When:
-
-**Tier 1 (Timing):**
-- Scripts hit duration targets within 30 seconds
-- WPM targets hit without conscious effort
-- Silence percentage feels natural
-
-**Tier 2 (Voice):**
-- Reader thinks "This sounds like Dan"
-- Opening stories are specific and personal
-- Both/And perspective flows naturally
-- Integration questions invite meaning-making
-
-**Tier 3 (Content):**
-- Meditation feels effective (would work if guided)
-- Structure follows proven patterns
-- Grounded, accessible, permission-based
-- Theme-appropriate imagery and techniques
-
-**Overall:**
-- Quality Gate passes on first attempt
-- Revisions are minor tweaks, not rewrites
-- Scripts feel authentic, not formulaic
-- Dan would actually say these words
-
----
-
-## Next Steps
-
-1. **Choose first meditation parameters**
-   - Theme: Manifestation
-   - Duration: 10 minutes
-   - Goal: Abundance
-
-2. **Run Phase 1: Research**
-   - Agent 1A: Extract Dan's teaching voice
-   - Agent 1B: Create meditation playbook
-
-3. **Run Phase 2: Writing**
-   - Agent 2: Write opening
-   - Agent 3: Write body work
-   - Agent 4: Write closing
-
-4. **Run Phase 3: Validation**
-   - Agent 5: Quality Gate
-   - Iterate if needed
-
-5. **Generate voice**
-   - Export to 11 Labs
-   - Publish to YouTube
-
----
-
-## Questions?
-
-**See also:**
-- `DAN_TEACHER_PIPELINE.md` - Architecture overview
-- `agents/*.md` - Individual agent prompts
-- `examples/` - Reference outputs
-- `../SCRIPT_WRITING_GUIDE.md` - Manual writing process (for comparison)
-
-**The goal:** Create meditation scripts that sound like Dan teaching, not generic AI meditation content.
-
-**The method:** 5 specialized agents, each focused on one concern, unified by "How would Dan teach this meditation?"
-
-**The result:** Authentic, effective meditation content at scale.
+| File | Purpose |
+|------|---------|
+| `data/stories.json` | Story catalog + 7% cap config |
+| `data/story_usage_log.json` | Which stories used in which scripts |
+| `research/timing/pipeline/playbooks/*.md` | Cached practice playbooks per theme |
+| `agents/02_opening_teacher_prompt.md` | Opening writer (short frame) |
+| `agents/03_meditation_guide_prompt.md` | Body work writer |
+| `agents/04_integration_teacher_prompt.md` | Closing writer |
+| `agents/05_quality_gate_prompt.md` | 3-tier validation |
+| `agents/01_researcher_prompt.md` | DEPRECATED -- replaced by story database |
+| `agents/01B_meditation_practice_prompt.md` | Playbook generator (run once per theme) |

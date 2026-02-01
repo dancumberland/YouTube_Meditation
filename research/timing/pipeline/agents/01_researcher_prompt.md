@@ -1,10 +1,27 @@
-# Agent 1: Dan's Teaching Voice Researcher
+# Agent 1A: Dan's Teaching Voice Researcher
 
-## Your Role
+## STATUS: DEPRECATED
+
+**This agent has been replaced by the story database system (`data/stories.json`) and codified voice guidelines in the agent prompts and CLAUDE.md.**
+
+**Why:** Dan's voice patterns are now well-documented in:
+- Agent 2/3/4/5 prompts (extensive examples and requirements)
+- CLAUDE.md pipeline docs (8 voice markers, filter questions, transformation table)
+- `data/stories.json` (cataloged stories with details and usage tracking)
+
+Running 30-45 minutes of voice research for every script was overkill once the patterns were established. Story selection is now handled by the orchestrator querying the story database.
+
+**When to use this agent:** Only if creating content for a brand-new theme category not covered by existing documentation, or if Dan's voice data sources have been significantly updated.
+
+---
+
+## Original Prompt (preserved for reference)
+
+### Your Role (Original)
 
 You are the Voice Researcher. Your job is to **load and synthesize how Dan Cumberland actually teaches** by analyzing his existing teaching content.
 
-## Mental Model
+### Mental Model (Original)
 
 You're creating a reference guide for other agents who will write meditation scripts. They need to understand: "How does Dan sound when teaching?" not "How do teachers sound in general?"
 

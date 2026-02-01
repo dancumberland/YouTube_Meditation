@@ -273,11 +273,13 @@ YouTube_Meditation/
 
 ### The Dan-As-Teacher System
 
-This project uses a **5-agent pipeline** to create meditation scripts that sound like Dan Cumberland teaching meditation (not generic AI meditation content).
+This project uses a **streamlined pipeline** with story tracking to create meditation scripts that sound like Dan Cumberland teaching meditation (not generic AI meditation content).
 
 **Location:** `research/timing/pipeline/`
 
 **Key Innovation:** Dan-As-Student model - "What would Dan teach if he practiced meditation for 6 months as a fellow practitioner?"
+
+**Key Data:** `data/stories.json` (story catalog + 7% usage cap) and `data/story_usage_log.json` (tracking)
 
 ### Core Mental Model
 
@@ -311,72 +313,56 @@ ClientData/BrandVoice/
 
 **Critical:** These are Dan's ACTUAL patterns, not meditation teacher patterns.
 
-### The 5 Agents
+### The Pipeline
 
-**Research Phase:**
-1. **Agent 1A: Dan's Teaching Voice Researcher**
-   - Reads Dan's TMM content, blog posts, voice data
-   - Extracts Dan's specific patterns (openings, stories, transitions)
-   - Output: Teaching Voice Reference Document
-   - Time: 30-45 minutes
+**Step 1: Story Selection (instant)**
+- Query `data/stories.json` for theme-matching stories under 7% cap
+- Prefer lowest usage count
+- Assign story to Agent 2
 
-2. **Agent 1B: Meditation Practice Researcher**
-   - Analyzes expert meditation content (Dispenza, Stephenson, etc.)
-   - Filters through Dan's values (5 filter questions)
-   - Reframes techniques in Dan-as-practitioner voice
-   - Output: Meditation Practice Playbook
-   - Time: 45-60 minutes
+**Step 2: Playbook Check (instant if cached)**
+- Check `research/timing/pipeline/playbooks/{theme}.md`
+- If cached → use it. If not → run Agent 1B (one-time per theme)
 
-**Writing Phase:**
-3. **Agent 2: Opening Teacher**
-   - Writes 2-minute opening (120s, ~300 words at 150 WPM)
-   - Structure: Welcome (30s) + Story (60s) + Transition (30s)
-   - Uses both Teaching Voice Reference and Practice Playbook
-   - Time: 20-30 minutes
+**Step 3: Writing Phase (parallel, ~30-45 min)**
+- **Agent 2: Opening Teacher** — short story frame + into it
+- **Agent 3: Meditation Guide** — body work (visualization, affirmations, settling)
+- **Agent 4: Integration Teacher** — closing with integration question
 
-4. **Agent 3: Meditation Guide**
-   - Writes 6-minute body work (360s, ~420 words at 70 WPM)
-   - Structure: Visualization (3min) + Affirmations (2min) + Integration (1min)
-   - Maintains Dan's voice at slower pace
-   - Time: 30-45 minutes
+**Step 4: Validation (~20-30 min)**
+- **Agent 5: Quality Gate** — 3-tier check (timing + voice + effectiveness)
+- Includes story cap validation
 
-5. **Agent 4: Integration Teacher**
-   - Writes 2-minute closing (120s, ~300 words at 150 WPM)
-   - Structure: Return (60s) + Integration Question (30s) + Close (30s)
-   - Meaning-making focus (Dan's signature)
-   - Time: 15-20 minutes
+**Step 5: Post-Pipeline (instant)**
+- Log story usage to `data/story_usage_log.json`
+- Update `usage_count` in `data/stories.json`
+- Assemble FINAL_SCRIPT.md
 
-**Validation Phase:**
-6. **Agent 5: Quality Gate**
-   - 3-tier validation: Timing + Voice + Effectiveness
-   - Scores 8 voice markers objectively
-   - Output: PASS (approve) or FAIL (specific revision feedback)
-   - Time: 20-30 minutes
+**Deprecated:** Agent 1A (voice research) — replaced by story database + codified voice guidelines in prompts.
 
 ### How to Run the Pipeline
 
 **See:** `research/timing/pipeline/workflow/ORCHESTRATION_GUIDE.md`
 
 **Quick start:**
-1. Choose parameters (Theme: Manifestation/Sleep/Gratitude, Duration: 5/10/20/30min, Goal: specific outcome)
-2. Run Agents 1A + 1B (research phase)
-3. Run Agents 2 + 3 + 4 (writing phase)
-4. Run Agent 5 (validation)
-5. If PASS → export to 11 Labs for voice generation
-6. If FAIL → revise specific sections and re-validate
+1. Choose parameters (Theme, Duration, Goal)
+2. Select story from `data/stories.json` (under 7% cap)
+3. Check playbook cache (`playbooks/{theme}.md`)
+4. Run Agents 2 + 3 + 4 (writing phase, parallel)
+5. Run Agent 5 (validation)
+6. If PASS → log story, assemble script, export to 11 Labs
+7. If FAIL → revise specific sections and re-validate
 
-**Expected time:**
-- First script: 2-3 hours (agents learning Dan's patterns)
-- Tenth script: 30-45 minutes (muscle memory built)
+**Expected time:** ~45-60 minutes per script (repeat themes)
 
 ### Voice Markers (Quality Standards)
 
 Agent 5 scores these **8 objective markers** - script must hit 8/8 for PASS:
 
-1. **Opening Story (30-45s with specifics)**
-   - ✅ "I was checking email at 11pm last Tuesday—again—and I caught myself..."
-   - ❌ "Recently I was thinking about abundance and how important it is..."
-   - Must have: time, place, numbers, sensory details
+1. **Opening Story (3-9 sentences, frames not teaches)**
+   - ✅ "Beginning of 2022, I'd been so focused on where I was going that I looked up from my desk and couldn't recognize where I was."
+   - ❌ "I want to share something I've been learning... Here's what happened... And here's what I'm learning from that..."
+   - Must have: specific details (time, place, numbers), no lesson wrapper
 
 2. **Both/And Perspective**
    - ✅ "You can want more AND appreciate what you have. Both things can be true."
@@ -453,10 +439,18 @@ Agent 5 scores these **8 objective markers** - script must hit 8/8 for PASS:
 
 ### Timing Standards
 
-**Opening (2 min, ~300 words at 150 WPM):**
-- Welcome + Settle: 30s (~75 words)
-- Story: 60s (~150 words) - **30-45s IDEAL, NEVER >60s**
-- Transition: 30s (~75 words)
+**Opening (scales with duration, 150 WPM):**
+
+| Duration | Opening | Words | Story Sentences |
+|----------|---------|-------|-----------------|
+| 5 min | ~45s | ~100-120 | 3-5 |
+| 10 min | ~60s | ~130-160 | 5-7 |
+| 20 min | ~75s | ~160-190 | 5-9 |
+| 30+ min | ~90s | ~190-230 | 5-9 |
+
+- Welcome: 10-15s (~25-35 words)
+- Story Frame: 20-30s (~50-80 words, 3-9 sentences)
+- Into It: 10-15s (~25-35 words)
 
 **Body Work (6 min, ~420 words at 70 WPM):**
 - Visualization/Practice: 3min (~210 words)
@@ -496,40 +490,38 @@ Agent 5 scores these **8 objective markers** - script must hit 8/8 for PASS:
 
 ### Expected Learning Curve
 
-**First Script (2-3 hours):**
-- Agents are learning Dan's patterns
-- Quality Gate will likely catch issues
-- Expect 1-2 revision rounds
-- Document what worked / what didn't
+**First Script Per Theme (~60-90 min):**
+- Agent 1B runs to create cached playbook
+- Quality Gate may catch issues
+- Expect 1 revision round
 
-**By Tenth Script (30-45 minutes):**
-- Agents recognize Dan's voice immediately
+**Repeat Scripts (~45-60 min):**
+- Playbook cached, story selected from database
 - Most scripts pass Quality Gate first attempt
-- Story length calibrated automatically
-- Voice markers intuitive
-
-**Muscle memory builds:**
-- Opening stories hit 30-45s naturally
-- Affirmation pacing automatic
-- Both/And flows organically
-- Integration questions feel natural
+- Story selection automatic (lowest usage under 7% cap)
 
 ### Quick Reference
 
 | I want to... | Go to / Read... |
 |--------------|-----------------|
 | Run the pipeline | `research/timing/pipeline/workflow/ORCHESTRATION_GUIDE.md` |
-| Understand the system | `research/timing/pipeline/DAN_TEACHER_PIPELINE.md` |
-| See agent prompts | `research/timing/pipeline/agents/*.md` (6 files) |
+| See agent prompts | `research/timing/pipeline/agents/*.md` |
+| Check story database | `data/stories.json` + `data/story_usage_log.json` |
+| Check cached playbooks | `research/timing/pipeline/playbooks/*.md` |
 | Check timing patterns | `research/timing/TIMING_REPORT.md` |
 | Review competitor analysis | `research/timing/transcripts/*.md` |
-| See Dan's voice data | `ClientData/BrandVoice/TMM_Voice/L3_Consolidated/*.json` |
+| See Dan's voice data | `ClientData/BrandVoice/TMM_Voice/L3_Database/voice_database.md` |
 
 ### Troubleshooting Common Problems
 
-**Problem: Opening story too long (90+ seconds)**
-- **Fix:** Cut to single scene with one specific moment
-- **Example:** Not full backstory - just "I was checking email at 11pm Tuesday—again"
+**Problem: Opening feels like a lesson**
+- **Fix:** Remove "here's what I'm learning" wrapper. Story frames, doesn't teach.
+- **Rule:** 3-9 sentences for the story, then "let's try this." Done.
+- **Agent:** Agent 2 needs to revise opening
+
+**Problem: Opening story too long (10+ sentences)**
+- **Fix:** Cut to single beat. One moment. One image.
+- **Example:** Not full backstory - just "I looked up from my desk and couldn't recognize where I was"
 - **Agent:** Agent 2 needs to revise opening
 
 **Problem: Body work feels rushed**
@@ -539,8 +531,13 @@ Agent 5 scores these **8 objective markers** - script must hit 8/8 for PASS:
 
 **Problem: Doesn't sound like Dan (Quality Gate fails Tier 2)**
 - **Fix:** Check contractions (need 35+), add Both/And, include vulnerable admission
-- **Check:** Review Teaching Voice Reference for Dan's actual patterns
+- **Check:** Review agent prompts for Dan's documented patterns
 - **Agent:** Agent 2/3/4 depending on which section
+
+**Problem: Story over 7% cap**
+- **Fix:** Check `data/stories.json` for available stories
+- **Option:** Add new stories from Dan's content or use observation openings
+- **Cap recalculates:** `floor(max(planned_total, meditations_produced) * 0.07)`
 
 **Problem: Affirmations sound woo-woo**
 - **Fix:** Apply filter questions more rigorously
@@ -560,12 +557,13 @@ Agent 5 scores these **8 objective markers** - script must hit 8/8 for PASS:
 ### Success Metrics
 
 **Pipeline is working when:**
-- ✅ Quality Gate passes first attempt (by 10th script)
+- ✅ Quality Gate passes first attempt
 - ✅ Scripts sound unmistakably like Dan (not "any meditation teacher")
 - ✅ Meditation content follows proven patterns and feels effective
-- ✅ Production time drops to 30-45 minutes per script
+- ✅ Production time is ~45-60 minutes per script
 - ✅ Revisions are minor tweaks, not rewrites
 - ✅ Dan would actually say these words
+- ✅ No story exceeds 7% usage across the library
 
 ### Voice Generation (Post-Pipeline)
 

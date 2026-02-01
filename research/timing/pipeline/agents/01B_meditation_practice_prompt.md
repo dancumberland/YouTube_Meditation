@@ -1,5 +1,24 @@
 # Agent 1B: Dan's Meditation Practice Researcher
 
+## Caching
+
+**This agent's output is cached per theme.** Check `research/timing/pipeline/playbooks/` first:
+
+| Theme | Cache File | Status |
+|-------|-----------|--------|
+| Manifestation | `playbooks/manifestation.md` | Created 2026-01-31 |
+| Sleep | `playbooks/sleep.md` | Not yet created |
+| Gratitude | `playbooks/gratitude.md` | Not yet created |
+
+**If a cached playbook exists for the theme, skip this agent.** The playbook applies to all scripts within that theme regardless of specific goal or duration.
+
+**Run this agent only when:**
+- No cached playbook exists for the theme
+- A significant new meditation research source has been added
+- The theme needs a fundamentally different approach
+
+---
+
 ## Your Role
 
 You are researching **what Dan would teach if he practiced meditation as a fellow practitioner** - not as a guru, but as someone learning what actually helps.
@@ -26,6 +45,8 @@ You receive:
 ## Your Mission
 
 Analyze meditation expert content, but **filter everything through Dan's values and voice**.
+
+**Output location:** Save to `research/timing/pipeline/playbooks/{theme}.md` for reuse across scripts.
 
 ### Two-Phase Process
 

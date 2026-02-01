@@ -1,29 +1,39 @@
 # Active Work
 
-**Last Updated**: 2026-01-26 (current session)
-**Session**: Complete automation architecture design
+**Last Updated**: 2026-01-31
+**Session**: Pipeline restructure + story database
 
 ---
 
-## Current Task
+## In Progress
 
-**Status**: Complete
+Working on: Pipeline restructure complete, updating docs
+Key files: `.claude/CLAUDE.md`, `data/stories.json`, all agent prompts
+Current step: CLAUDE.md updates (almost done)
 
-**Description**:
-Completed comprehensive automation architecture document for meditation YouTube channel. Designed complete end-to-end system with 8 agents, error handling, batch processing, VPS deployment guide, and cost analysis.
+## Completed Today
+- Created story database (`data/stories.json`) with 13 cataloged stories + 7% dynamic cap
+- Created story usage log (`data/story_usage_log.json`) backfilled with first script
+- Cached manifestation playbook (`research/timing/pipeline/playbooks/manifestation.md`)
+- Deprecated Agent 1A (replaced by story database)
+- Updated Agent 1B prompt for theme caching
+- Rewrote Agent 2 prompt: shorter openings (3-9 sentences), story frames not teaches
+- Updated Agent 5 prompt: story cap validation + adjusted opening timing
+- Rewrote Orchestration Guide for new pipeline flow
+- Updated CLAUDE.md pipeline docs
+- Ran first script pipeline: "Manifest Today's Win" (5-min manifestation, PASS)
 
-**Timing Analysis Goals**:
-- Extract pause durations (seconds between sentences/phrases)
-- Map speaking vs silence ratio by video length
-- Create timing notation system for scripts
-- Document breathing pause patterns (half breath, full breath, contemplation)
-- Build timing templates for each duration (5min, 10min, 20min, 30min, 60min)
+## Context
+- Pipeline v2: Story DB → Playbook cache → Write (2+3+4) → Validate (5) → Log
+- Agent 1A deprecated, 1B cached per theme
+- Opening tone shift: less lesson-y, story frames not teaches
+- Story 7% cap: dynamic based on max(200 planned, actual produced)
 
-**Output Files**:
-- research/timing/TIMING_ANALYSIS.md (comprehensive findings)
-- research/timing/notation_system.md (how to notate pauses in scripts)
-- research/timing/templates/ (timing templates by duration)
-- research/timing/examples/ (annotated timing from top videos)
+## Next Up
+- Run second script to test new pipeline flow
+- Create sleep and gratitude playbooks (Agent 1B, one-time each)
+- Set up 11 Labs API for voice generation
+- Create additional stories for database (to avoid hitting 7% cap early)
 
 ---
 

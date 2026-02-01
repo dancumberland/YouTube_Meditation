@@ -17,9 +17,9 @@ You are the final checkpoint before voice generation. If it doesn't pass, you pr
 You receive:
 
 1. **Complete meditation script** (Opening + Body Work + Closing)
-2. **Teaching Voice Reference** (from Agent 1A - Dan's patterns)
-3. **Meditation Practice Playbook** (from Agent 1B - content standards)
-4. **Theme + Duration + Goal** (what this meditation should accomplish)
+2. **Meditation Practice Playbook** (cached per theme - content standards)
+3. **Theme + Duration + Goal** (what this meditation should accomplish)
+4. **Story assignment** (story_id, usage_count, max_allowed from story database)
 
 ---
 
@@ -42,17 +42,48 @@ Run **3-tier validation** on the complete script:
 
 These are mathematical, objective checks. No judgment calls.
 
+### Opening Timing (All Durations)
+
+**The opening is SHORT. It frames, it doesn't teach.**
+
+| Duration | Opening Words | Opening Time | Story Sentences |
+|----------|--------------|-------------|-----------------|
+| 5 min | 100-120 | ~45s | 3-5 |
+| 10 min | 130-160 | ~60s | 5-7 |
+| 20 min | 160-190 | ~75s | 5-9 |
+| 30+ min | 190-230 | ~90s | 5-9 |
+
+**FAIL if:** Opening exceeds target by more than 15 seconds or story exceeds sentence count.
+
+### Story Cap Check
+
+- [ ] Story ID matches assigned story from database
+- [ ] Story usage_count is below max_allowed (7% of max(planned_total, meditations_produced))
+- **FAIL if:** Story exceeds 7% cap
+
+### For 5-Minute Meditation
+
+**Total Duration:**
+- [ ] Total word count: 400-530 words
+- [ ] Estimated total time: 4.5-5.5 minutes
+- [ ] Silence percentage: 20-30%
+
+**Section Pacing:**
+- [ ] Opening: 100-120 words at ~150 WPM = ~45 seconds
+- [ ] Body work: 170-220 words at ~70 WPM = ~180 seconds
+- [ ] Closing: 100-140 words at ~150 WPM = ~50 seconds
+
 ### For 10-Minute Meditation
 
 **Total Duration:**
-- [ ] Total word count: 950-1050 words
+- [ ] Total word count: 850-1050 words
 - [ ] Estimated total time: 9.5-10.5 minutes
 - [ ] Silence percentage: 20-30% (estimated from pause markers)
 
 **Section Pacing:**
-- [ ] Opening: 280-320 words at ~150 WPM = 110-130 seconds
+- [ ] Opening: 130-160 words at ~150 WPM = ~60 seconds
 - [ ] Body work: 390-450 words at ~70 WPM = ~360 seconds
-- [ ] Closing: 280-320 words at ~150 WPM = 110-130 seconds
+- [ ] Closing: 130-160 words at ~150 WPM = ~60 seconds
 
 **Pause Distribution:**
 - [ ] Opening: Mostly `...` with some `~~` (conversational flow)
@@ -138,21 +169,28 @@ If PASS:
 
 Does this sound like **Dan specifically** or generic meditation teacher?
 
-Use **Teaching Voice Reference** to compare against Dan's actual patterns.
+Compare against Dan's documented patterns in the agent prompts, CLAUDE.md voice markers, and story database.
 
 ### Critical Voice Markers
 
 #### 1. Opening Story (Required)
 
 **Check:**
-- [ ] Story is 30-45 seconds (75-110 words) - NEVER longer than 60s
+- [ ] Story is 3-9 sentences (see duration table above)
 - [ ] Story has specific details (numbers, places, times, sensory)
-- [ ] Story includes vulnerable admission ("I've been learning...", "I struggle with...")
+- [ ] Story FRAMES the meditation -- does NOT teach a lesson
+- [ ] No "here's what I'm learning" wrapper around the story
+- [ ] Story uses the assigned story_id from the database
 
 **Example of PASS:**
-> "I was checking email at 11pm last Tuesday—again—and I caught myself thinking: 'When did I stop being able to just... be?'"
+> "Beginning of 2022, I'd been so focused on where I was going that I looked up from my desk one day and couldn't recognize where I was. ~~ Totally missed what was right in front of me."
 
 **Example of FAIL:**
+> "I want to share something I've been learning -- and I don't have it figured out. Here's what happened. [story]. And here's what I'm learning from that."
+
+**Why it fails:** Lesson wrapper -- "I want to share a learning" + "here's what happened" + "here's what I'm learning." Story should frame, not teach.
+
+**Also FAIL:**
 > "Recently I was thinking about abundance and how important it is in our lives."
 
 **Why it fails:** Generic, no specifics, too abstract
