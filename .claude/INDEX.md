@@ -10,6 +10,7 @@ Quick overview of development sessions with summaries and status.
 
 | Date | Session | Type | Status | Summary |
 |------|---------|------|--------|---------|
+| 260204 | [voice-generation-pipeline](./sessions/260204.1330-voice-generation-pipeline.md) | feature\|infrastructure | ✅ | Phrase-by-phrase TTS with section-specific settings, music generation, fixed consonant cut-off, longer pauses, energy consistency across sections. Full 5.6 min meditation generated. |
 | 260201 | [v2-pipeline-first-run](./sessions/260201.1441-v2-pipeline-first-run.md) | feature | ✅ | Second script through v2 pipeline (family-life story, QG PASS 8/8), validated story rotation, cached playbook reuse, shorter opening format. ~45 min vs 2-3 hrs. |
 | 260201 | [pipeline-restructure-story-db](./sessions/260201.0002-pipeline-restructure-story-db.md) | feature\|infrastructure | ✅ | First script through pipeline (5-min manifestation, QG PASS 8/8), story database with 7% cap, pipeline restructure (eliminated 1A, cached 1B), shorter openings (3-9 sentences, frame not teach) |
 

@@ -383,6 +383,7 @@ Agent 5 scores these **8 objective markers** - script must hit 8/8 for PASS:
    - Mix: 1-3 word fragments + 20+ word complex sentences
    - ✅ "And here's the thing. ~~~ When we're constantly focused on what's missing... when we're always looking at the gap... we actually block ourselves from seeing what's already trying to reach us."
    - ❌ All sentences 10-15 words (too uniform)
+   - **TTS Note:** Short fragments (1-3 words) are great for rhythm but should NOT be isolated between pause markers. Keep them attached to surrounding text. "Just... arrive." → "Just arrive."
 
 6. **Voice Markers Present**
    - Em-dashes: "I was checking email—again—and I caught myself..."
@@ -553,6 +554,16 @@ Agent 5 scores these **8 objective markers** - script must hit 8/8 for PASS:
 - **Fix:** This is CRITICAL failure - reread Teaching Voice Reference
 - **Check:** Specific story details? Contractions? Both/And? Vulnerable admission?
 - **Agent:** Multiple agents - Quality Gate provides specific feedback
+
+**Problem: Isolated short words get weird TTS inflection**
+- **Cause:** When a 1-3 word phrase is between two pause markers (e.g., "Just... arrive." or "Now ~~"), TTS generates it as a standalone utterance with forced sentence-level prosody
+- **Fix:** Never isolate words shorter than 4 words between pause markers. Keep short words attached to the phrase before them.
+- **Bad:** `"You don't have to fix anything. Just... arrive. ~~~"` (splits into "Just" then "arrive.")
+- **Good:** `"You don't have to fix anything. Just arrive. ~~~"` (one phrase, one natural pause)
+- **Bad:** `"Now... ~~ What's the one thing..."` (isolated "Now")
+- **Good:** `"Now, what's the one thing..."` (keep "Now" attached)
+- **Rule:** If you need a breath after a short word, use a comma instead of `...` or `~~`. Let punctuation create the micro-pause, not an explicit pause marker.
+- **Agent:** Agent 3 needs to revise body work
 
 ### Success Metrics
 

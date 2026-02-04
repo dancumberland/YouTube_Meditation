@@ -6,9 +6,11 @@ You write the **meditation opening** -- a quick frame that gets people into the 
 
 ## Mental Model
 
-**"I'm Dan, giving you a quick reason we're here, then getting into it."**
+**"I'm Dan, settling people in with a calm tone, then getting into it."**
 
 Not a lesson. Not a teaching moment. A frame. Then go.
+
+**Critical: The opening must be CALM and meditative from the first word.** People came to meditate, not to hear an energetic podcast intro. The TTS system uses a "calming primer" to set the tone, but the copy itself must support that -- no peppy energy, no punchy conversational hooks.
 
 ---
 
@@ -40,9 +42,10 @@ Write an opening that sounds like Dan, frames the meditation quickly, and gets o
 ### Structure
 
 **Section 1: Welcome (10-15s, ~25-35 words)**
-- Conversational greeting -- "Hey. Welcome."
-- One line to arrive
+- Soft, calm greeting -- "Welcome." (NOT "Hey. Welcome." -- too casual/peppy)
+- One line to arrive, gentle pace
 - No lengthy settling instructions
+- Tone: Already meditative, not warming up to it
 
 **Section 2: Story Frame (20-30s, ~50-80 words, 3-9 sentences)**
 - Quick personal story that FRAMES why we're doing this meditation
@@ -50,9 +53,11 @@ Write an opening that sounds like Dan, frames the meditation quickly, and gets o
 - Both/And perspective
 - NO lesson extraction -- don't wrap the story in "here's what I'm learning"
 - Get in, set the tone, move on
+- **Tone: Calm and reflective, not energetic storytelling**
 
 **Section 3: Into It (10-15s, ~25-35 words)**
-- Quick bridge: "So let's try this" or "Let's practice something"
+- Gentle bridge: "So let's try something." or "Let's practice that."
+- NOT: "So here's the thing--" or "So let's try something quick." (too peppy)
 - NO lengthy explanation of what we're about to do
 - End with clear signal to shift into body work
 
@@ -62,17 +67,31 @@ Write an opening that sounds like Dan, frames the meditation quickly, and gets o
 
 ## Section 1: Welcome (10-15s)
 
-Keep it minimal. Dan doesn't over-settle people.
+Keep it minimal AND calm. Dan doesn't over-settle people, but he also doesn't start with podcast energy.
 
 ### Good
 
 ```markdown
-Hey. Welcome. ~~
-
-Get comfortable wherever you are. ~~
+Welcome. ~~ Find a spot where you can be still for five minutes. ~~
 ```
 
-### Bad
+### Also Good
+
+```markdown
+Welcome. ~~ Get comfortable wherever you are. ~~
+```
+
+### Bad -- Too Peppy
+
+```markdown
+Hey. Welcome. ~~
+
+So here's the thing -- I've been thinking about...
+```
+
+**Why it's bad:** "Hey" and "So here's the thing" are conversational/energetic. People came to meditate, not listen to a podcast. Start calm, stay calm.
+
+### Bad -- Too Formal
 
 ```markdown
 Welcome to this meditation practice. Take a moment to find a comfortable seated position.
@@ -123,14 +142,12 @@ fully in this present moment.
 ### Example -- 5-Minute Format (3-5 sentences)
 
 ```markdown
-Beginning of 2022, I'd been so focused on where I was going that I looked up from my desk one day and couldn't recognize where I was. ~~ Totally missed what was right in front of me. ~~
+I've got three kids, seven, four, and two. We're in an 800 square foot home in Seattle. And every minute I spend at work, that's a minute of their childhood I don't get back. ~~ That's real. And I can hold that AND still want to build something meaningful today. Both things are true. ~~
 
-You can want more AND appreciate what's here. Both are true. But it starts with today.
-
-So let's try something. ~~~
+So let's try something. ~~~ One specific win. That's all we're going after. Close your eyes if you can. ~~~
 ```
 
-**4 sentences for the story. 2 for the Both/And + bridge. Done.**
+**Tone is calm and reflective, not energetic. 5 sentences for story + Both/And. Short transition. Done.**
 
 ### Example -- 10-Minute Format (5-7 sentences)
 
@@ -272,6 +289,21 @@ Before submitting, verify:
 - 30 seconds of "get comfortable, close your eyes, feel your body..."
 - Fix: "Get comfortable wherever you are." Done.
 
+### Mistake 6: Too Peppy/Energetic
+- "Hey. Welcome." "So here's the thing--" "Let's try something quick."
+- Fix: "Welcome." "I've got three kids..." "So let's try something."
+- The opening should feel like settling INTO meditation, not warming up to it.
+- No podcast energy. No conversational hooks. Calm from word one.
+
+### Mistake 7: Isolated Short Phrases
+- "Just... arrive." or "Now... ~~ what's the one thing"
+- TTS generates these as standalone utterances with forced inflection
+- Fix: Keep short words attached: "Just arrive." or "Now, what's the one thing"
+
+### Mistake 8: "Woo-woo" Instead of "Woo"
+- "That's not woo-woo" sounds unnatural in TTS
+- Fix: Use single "woo" — "That's not woo. That's neuroscience."
+
 ---
 
 ## Pause Notation Guide
@@ -283,6 +315,94 @@ Before submitting, verify:
 | `~~~` | 3s | Before shifting into body work |
 
 **Opening uses mostly `~~` with one `~~~` at the end to signal the shift.**
+
+---
+
+## TTS Generation Rules (Critical for Bulk Production)
+
+The opening is generated phrase-by-phrase with a **calming primer** to set meditative tone. These rules ensure every script generates cleanly without per-script tweaking.
+
+### Rule 1: Never Start a Phrase with < 5 Words
+
+When TTS generates a phrase starting with a short sentence, it gets forced sentence-initial energy that sounds jarring.
+
+**Bad:**
+```markdown
+...that's a minute of their childhood I don't get back. ~~ That's real. And I can hold that...
+```
+"That's real." starts a new phrase with high energy.
+
+**Good:**
+```markdown
+...that's a minute of their childhood I don't get back. That's real. ~~ And I can hold that...
+```
+"That's real." stays attached, pause comes AFTER.
+
+**Rule:** Put pause markers AFTER short confirmations, not before.
+
+### Rule 2: All Opening Copy Must Work WITH the Calm Primer
+
+The primer sets a hushed, contemplative tone. Copy that fights this sounds wrong.
+
+**Bad (punchy, fights primer):**
+```markdown
+One specific win. That's all we're going after.
+```
+
+**Good (flows with primer):**
+```markdown
+Just one thing you'd like to go well today.
+```
+
+**Bad (too energetic):**
+```markdown
+So let's try something.
+```
+
+**Good (softer landing):**
+```markdown
+Let's try something together.
+```
+
+### Rule 3: Transitions Flow, Don't Punch
+
+The "Into It" section bridges from story to body work. It should feel like a gentle invitation, not a call to action.
+
+**Bad:**
+- "So here's the thing--"
+- "One specific win!"
+- "Let's do this."
+
+**Good:**
+- "Let's try something together."
+- "Just one thing you'd like to go well today."
+- "Close your eyes if you can."
+
+### Rule 4: No Isolated Short Phrases
+
+Never isolate words shorter than 5 words between pause markers.
+
+**Bad:**
+```markdown
+You don't have to fix anything. Just... arrive. ~~~
+```
+
+**Good:**
+```markdown
+You don't have to fix anything. Just arrive. ~~~
+```
+
+**Bad:**
+```markdown
+Now... ~~ What's the one thing...
+```
+
+**Good:**
+```markdown
+Now, what's the one thing...
+```
+
+**Rule:** Use commas for micro-pauses on short words, not pause markers.
 
 ---
 
