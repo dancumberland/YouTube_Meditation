@@ -1,38 +1,44 @@
 # Active Work
 
-**Last Updated**: 2026-02-04
-**Session**: Voice generation pipeline complete
+**Last Updated**: 2026-12-04
+**Session**: Copy and writing audit complete, awaiting decisions
 
 ---
 
 ## In Progress
 
-Nothing currently in progress - awaiting user review of generated meditation.
+Nothing in progress. Copy audit is finished and waiting on three decisions from Dan (see Context).
 
 ## Completed Today
 
-- Built production phrase-by-phrase TTS generator with section-specific settings
-- Fixed energy consistency: opening (0.8/0.65) → body (0.7/0.75) → closing (0.8/0.70)
-- Fixed consonant cut-off with padding approach (100ms pad, then fade)
-- Updated script with longer pauses (breathing 4-5s, affirmations 3s, visualization 5s)
-- Fixed "Now..." isolated word issue
-- Created music generation module (`src/audio/generate_music.py`)
-- Generated approved ambient track (`audio/music/ambient_hopeful_pads_only.mp3`)
-- Generated full 5.6 min meditation with all fixes applied
+- Deep audit of script copy and the writing pipeline (no scripts or prompts changed)
+- Findings logged in `.claude/sessions/261204.0018-copy-writing-audit.md`
 
 ## Context
 
-- Section-specific voice settings now in `generate_phrase_by_phrase.py`
-- Body section uses slower speed (0.7) and higher stability (0.75) for calm consistency
-- Calming primer applied to first phrase of opening AND body sections
-- Closing uses natural return energy (no primer)
+Verdict: not ready to ship. The problem is mostly upstream of the prose.
+
+Waiting on Dan:
+1. Narrator: Dan's own voice (clone or recorded), or a persona voice with no Dan autobiography? Production voice today is a library blend, not Dan (`src/voice/voice_config.json`).
+2. Which stories in `data/stories.json` are still true? "Kids seven, four, and two" and the 800 sq ft home are frozen from old interviews.
+3. Is the morning meditation practice he described on Serve Conscious (Muse headband, reading, journaling) still true and usable?
+
+Key findings:
+- "Both things are true" and "here's what I'm learning" have 0 hits in ~113k words of Dan's speech; the 8 voice markers are a caricature
+- Invented anecdotes ("11pm last Tuesday") are taught as gold examples, against CORE.md's no-fabrication rule
+- "Your brain doesn't know the difference... That's neuroscience" is an overclaim; v1's honest line was cut
+- Marker quotas produce staccato AI cadence (v2 body averages 5.2 words a sentence)
+- Agent 3 and gate prompts contradict the playbook
+- No titles, descriptions or positioning copy exist
 
 ## Next Up
 
-- User review of 5.6 min meditation audio
-- If approved: Scale test with 5-10 additional scripts
-- Generate sleep and gratitude playbooks (Agent 1B)
-- Video assembly pipeline
+- Rebuild `data/stories.json` with verbatim, dated passages and a `still_true` flag
+- Replace Agents 2/3/4 with one single-pass writer; drop marker quotas
+- Replace the gate with computed timing, a fact check, a cold read, and Dan's read-aloud
+- Re-cut "Today's Win" as the reference script and regenerate audio
+- Write positioning line, titles and descriptions
+- Then: sleep and gratitude playbooks, video assembly
 
 ---
 
@@ -44,3 +50,4 @@ Nothing currently in progress - awaiting user review of generated meditation.
 | `src/audio/generate_music.py` | ElevenLabs Music API wrapper |
 | `audio/ab_test/a2_phrase/260201_manifestation_5min_todays_win_v2_final.mp3` | Latest meditation |
 | `audio/music/ambient_hopeful_pads_only.mp3` | Approved background music |
+| `.claude/sessions/261204.0018-copy-writing-audit.md` | Copy audit findings with file and line evidence |
