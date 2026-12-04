@@ -6,6 +6,12 @@ Quick overview of development sessions with summaries and status.
 
 ### 2026
 
+#### December
+
+| Date | Session | Type | Status | Summary |
+|------|---------|------|--------|---------|
+| 261204 | [copy-writing-audit](./sessions/261204.0018-copy-writing-audit.md) | documentation | 📝 | Deep audit of script copy and the writing pipeline on project restart. Verdict: not ready to ship. Narrator identity unresolved, stale and invented story facts, voice markers that do not match Dan's speech, quota-driven AI cadence, contradictory prompts, no packaging copy. Three decisions waiting on Dan. |
+
 #### February
 
 | Date | Session | Type | Status | Summary |
