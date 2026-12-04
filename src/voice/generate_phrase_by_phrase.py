@@ -6,7 +6,8 @@ Pipeline:
   2. Split each section into text/pause segments
   3. Generate TTS for each phrase with request stitching for continuity
   4. Assemble phrases with exact intended silence between them
-  5. Combine with background music
+  5. Save the voice-only track and a timing manifest
+  6. Combine with background music, if a music file is given
 
 Request Stitching Strategy:
   - First phrase of each section: use calming primer (previous_text)
@@ -14,7 +15,11 @@ Request Stitching Strategy:
   - This sets the calm tone on phrase 1, then carries it forward naturally
 
 Usage:
-  python src/voice/generate_phrase_by_phrase.py <script_path> [--voice-id ID] [--music PATH]
+  python src/voice/generate_phrase_by_phrase.py <script_path> [--voice-id ID]
+      [--music PATH] [--model MODEL_ID] [--out DIR] [--delivery-tag "[slowly]"]
+
+Without --music the run stops after the voice-only track, which is enough for
+a listen-through.
 """
 
 import io
@@ -40,6 +45,38 @@ from timing_adjuster import parse_segments
 
 # Minimum words for a standalone phrase — shorter ones get merged with neighbors
 MIN_PHRASE_WORDS = 4
+
+# Longest pause that may be turned into an inline <break> tag when a short
+# phrase is merged into the one before it. Multilingual v2 was measured on
+# 2026-12-04 to render a 2.0 s tag as 2.2 s and a 5.0 s tag as 3.2 s, so any
+# longer pause has to stay as real silence or it is cut short.
+MAX_INLINE_BREAK_S = 3.0
+
+DEFAULT_MODEL = "eleven_multilingual_v2"
+
+# What each model honors, measured against the API on 2026-12-04:
+#   speed    the voice_settings "speed" value changes the pace
+#   breaks   inline <break time="Ns"/> tags produce silence
+#   context  previous_text / next_text are accepted
+#   tags     delivery is steered with bracketed audio tags such as [slowly]
+# The v3 and v4 models accept a speed value and break tags without error and
+# ignore both, so sending them only looks like it works.
+MODEL_CAPS = {
+    "eleven_multilingual_v2": {"speed": True, "breaks": True, "context": True, "tags": False},
+    "eleven_v4": {"speed": False, "breaks": False, "context": True, "tags": True},
+    "eleven_v4_turbo": {"speed": False, "breaks": False, "context": True, "tags": True},
+    "eleven_v3": {"speed": False, "breaks": False, "context": False, "tags": True},
+}
+# A model not listed above is treated as honoring nothing special.
+UNKNOWN_MODEL_CAPS = {"speed": False, "breaks": False, "context": False, "tags": False}
+
+# Tag placed before every phrase on models that take audio tags. On v4 it
+# slowed a test sentence from about 194 to about 164 words a minute.
+DEFAULT_DELIVERY_TAG = "[slowly]"
+
+
+def model_caps(model_id: str) -> dict:
+    return MODEL_CAPS.get(model_id, UNKNOWN_MODEL_CAPS)
 
 # Calming primer — sets contemplative tone via previous_text on first phrase
 CALMING_PRIMER = (
@@ -68,12 +105,18 @@ SECTION_SETTINGS = {
 }
 
 
-def merge_short_phrases(segments: list[dict]) -> list[dict]:
+def merge_short_phrases(segments: list[dict], allow_breaks: bool = True) -> list[dict]:
     """Merge short text segments with neighbors to avoid unnatural TTS inflection.
 
     Short phrases (< MIN_PHRASE_WORDS) get weird prosody when generated as
     standalone TTS calls. This merges them with the previous text segment,
     converting the pause between them to an internal SSML break.
+
+    The merge is skipped, and the short phrase is voiced on its own, when the
+    pause before it is longer than MAX_INLINE_BREAK_S or the model ignores
+    break tags (allow_breaks=False). Either way the scripted silence is kept
+    exactly. tools/check_script.py reports such phrases so the script can be
+    fixed instead.
 
     Example:
         ["Just", pause 0.7s, "arrive.", pause 3.0s]
@@ -104,7 +147,12 @@ def merge_short_phrases(segments: list[dict]) -> list[dict]:
                         prev_text_idx = j
                         break
 
-                if prev_text_idx is not None:
+                pause_too_long = (
+                    prev_pause is not None
+                    and (not allow_breaks or prev_pause["duration_s"] > MAX_INLINE_BREAK_S)
+                )
+
+                if prev_text_idx is not None and not pause_too_long:
                     # Merge: append this text to previous, with SSML break if there was a pause
                     prev_text = merged[prev_text_idx]["content"]
 
@@ -215,6 +263,8 @@ def generate_phrase_simple(
     previous_text: str = None,
     previous_request_ids: list[str] = None,
     next_text: str = None,
+    model_id: str = DEFAULT_MODEL,
+    delivery_tag: str = None,
 ) -> tuple[AudioSegment, str]:
     """Generate TTS for a single phrase - simplified version using regular convert.
 
@@ -229,28 +279,32 @@ def generate_phrase_simple(
     if clean and clean[-1] not in ".!?,:;":
         clean += "."
 
+    caps = model_caps(model_id)
+
+    if caps["tags"] and delivery_tag:
+        clean = f"{delivery_tag} {clean}"
+
+    voice_settings = {"stability": stability, "similarity_boost": 0.75}
+    if caps["speed"]:
+        voice_settings.update({"style": 0.0, "speed": speed, "use_speaker_boost": True})
+
     kwargs = {
         "voice_id": voice_id,
         "text": clean,
-        "model_id": "eleven_multilingual_v2",
+        "model_id": model_id,
         "output_format": "mp3_44100_128",
-        "voice_settings": {
-            "stability": stability,
-            "similarity_boost": 0.75,
-            "style": 0.0,
-            "speed": speed,
-            "use_speaker_boost": True,
-        },
+        "voice_settings": voice_settings,
     }
 
-    # Request stitching: previous_request_ids takes priority over previous_text
-    if previous_request_ids:
-        kwargs["previous_request_ids"] = previous_request_ids[-3:]
-    elif previous_text:
-        kwargs["previous_text"] = previous_text[-500:]
+    if caps["context"]:
+        # Request stitching: previous_request_ids takes priority over previous_text
+        if previous_request_ids:
+            kwargs["previous_request_ids"] = previous_request_ids[-3:]
+        elif previous_text:
+            kwargs["previous_text"] = previous_text[-500:]
 
-    if next_text:
-        kwargs["next_text"] = next_text[:500]
+        if next_text:
+            kwargs["next_text"] = next_text[:500]
 
     # Make the API call and collect audio
     audio_generator = client.text_to_speech.convert(**kwargs)
@@ -276,8 +330,13 @@ def generate_section_phrases(
     speed: float = 0.8,
     stability: float = 0.65,
     use_primer: bool = False,
-) -> Path:
+    model_id: str = DEFAULT_MODEL,
+    delivery_tag: str = None,
+) -> tuple[Path, list[dict], int]:
     """Generate a full section phrase-by-phrase and save assembled audio.
+
+    Returns the section file, a timeline of what was voiced and when (times
+    are relative to the start of the section), and the section length in ms.
 
     Request Stitching Strategy:
         - First phrase: use CALMING_PRIMER as previous_text to set calm tone
@@ -288,7 +347,7 @@ def generate_section_phrases(
     segments = parse_segments(section_text)
 
     # Merge short phrases to avoid unnatural TTS inflection on isolated words
-    segments = merge_short_phrases(segments)
+    segments = merge_short_phrases(segments, allow_breaks=model_caps(model_id)["breaks"])
 
     text_segments = [s for s in segments if s["type"] == "text"]
     pause_segments = [s for s in segments if s["type"] == "pause"]
@@ -309,9 +368,16 @@ def generate_section_phrases(
     total_speech_ms = 0
     total_silence_ms = 0
     request_ids = []  # For request stitching
+    timeline = []
 
     for seg in segments:
         if seg["type"] == "pause":
+            timeline.append({
+                "type": "pause",
+                "section": section_name,
+                "start_s": round(len(result) / 1000, 2),
+                "duration_s": seg["duration_s"],
+            })
             silence = AudioSegment.silent(duration=int(seg["duration_s"] * 1000))
             result += silence
             total_silence_ms += int(seg["duration_s"] * 1000)
@@ -342,6 +408,8 @@ def generate_section_phrases(
                 previous_text=prev_text,
                 previous_request_ids=prev_ids,
                 next_text=next_texts,
+                model_id=model_id,
+                delivery_tag=delivery_tag,
             )
 
             if req_id:
@@ -352,6 +420,15 @@ def generate_section_phrases(
             pad = AudioSegment.silent(duration=100)
             phrase_audio = phrase_audio + pad
             phrase_audio = phrase_audio.fade_in(10).fade_out(80)
+
+            timeline.append({
+                "type": "text",
+                "section": section_name,
+                "start_s": round(len(result) / 1000, 2),
+                "duration_s": round(len(phrase_audio) / 1000, 2),
+                "words": len(re.sub(r"<break[^>]*>", " ", seg["content"]).split()),
+                "text": seg["content"],
+            })
 
             result += phrase_audio
             total_speech_ms += len(phrase_audio)
@@ -371,21 +448,38 @@ def generate_section_phrases(
           f"Total: {len(result) / 1000:.1f}s")
     print(f"    Saved: {output_path.name}")
 
-    return output_path
+    return output_path, timeline, len(result)
 
 
 def generate_meditation_phrases(
     script_path: str,
     voice_id_override: str = None,
     music_path: str = None,
+    model_id: str = DEFAULT_MODEL,
+    output_dir: str = None,
+    delivery_tag: str = DEFAULT_DELIVERY_TAG,
 ):
-    """Full phrase-by-phrase pipeline with section-specific settings."""
+    """Full phrase-by-phrase pipeline with section-specific settings.
+
+    Always writes <script>_voice.mp3 and <script>_timing.json. Also writes
+    <script>_final.mp3 when a music file is given.
+    """
     api_key = os.getenv("ELEVENLABS_API_KEY")
     if not api_key:
         raise ValueError("ELEVENLABS_API_KEY not found in environment")
 
     voice_id = load_voice_id(voice_id_override)
     client = ElevenLabs(api_key=api_key)
+    caps = model_caps(model_id)
+
+    # Fail early on a missing music file, before any audio is paid for
+    music_file = None
+    if music_path:
+        music_file = Path(music_path)
+        if not music_file.is_absolute():
+            music_file = PROJECT_ROOT / music_file
+        if not music_file.exists():
+            raise FileNotFoundError(f"Music file not found: {music_file}")
 
     # Parse script
     print(f"Parsing script: {script_path}")
@@ -393,15 +487,27 @@ def generate_meditation_phrases(
 
     # Output directory
     script_name = Path(script_path).stem
-    output_dir = PROJECT_ROOT / "audio" / "ab_test" / "a2_phrase"
-    output_dir.mkdir(parents=True, exist_ok=True)
+    if output_dir:
+        out = Path(output_dir)
+        if not out.is_absolute():
+            out = PROJECT_ROOT / out
+    else:
+        out = PROJECT_ROOT / "audio" / "ab_test" / "a2_phrase"
+    out.mkdir(parents=True, exist_ok=True)
 
     # Generate each section with section-specific settings
     print("\n=== Phrase-by-Phrase Generation with Section Settings ===")
+    print(f"  Model: {model_id}")
+    if model_id not in MODEL_CAPS:
+        print("  This model has not been measured. Sending plain text with no speed, tags or context.")
+    elif not caps["speed"]:
+        print(f"  This model ignores the speed setting. Pace is steered with the tag {delivery_tag!r}.")
 
     section_order = ["opening", "body", "closing"]
 
     voice_files = []
+    timeline = []
+    offset_ms = 0
     for name in section_order:
         text = sections.get(name)
         if not text:
@@ -410,31 +516,53 @@ def generate_meditation_phrases(
 
         settings = SECTION_SETTINGS[name]
 
-        path = generate_section_phrases(
+        path, section_timeline, section_ms = generate_section_phrases(
             client=client,
             voice_id=voice_id,
             section_text=text,
             section_name=name,
-            output_dir=output_dir,
+            output_dir=out,
             speed=settings["speed"],
             stability=settings["stability"],
             use_primer=settings["use_primer"],
+            model_id=model_id,
+            delivery_tag=delivery_tag,
         )
         voice_files.append(path)
+        for item in section_timeline:
+            item["start_s"] = round(item["start_s"] + offset_ms / 1000, 2)
+        timeline.extend(section_timeline)
+        offset_ms += section_ms
 
-    # Background music
-    if music_path:
-        music_file = Path(music_path)
-        if not music_file.is_absolute():
-            music_file = PROJECT_ROOT / music_file
-        if not music_file.exists():
-            raise FileNotFoundError(f"Music file not found: {music_file}")
-        print(f"\nUsing existing music: {music_file}")
-    else:
-        raise ValueError("--music required for A/B test (reuse existing track)")
+    # Voice-only track and timing manifest
+    voice_only = AudioSegment.empty()
+    for vf in voice_files:
+        voice_only += AudioSegment.from_mp3(str(vf))
+    voice_path = out / f"{script_name}_voice.mp3"
+    voice_only.export(str(voice_path), format="mp3", bitrate="192k")
 
-    # Combine
-    final_path = output_dir / f"{script_name}_final.mp3"
+    timing_path = out / f"{script_name}_timing.json"
+    with open(timing_path, "w") as f:
+        json.dump(
+            {
+                "script": str(script_path),
+                "model_id": model_id,
+                "voice_id": voice_id,
+                "duration_s": round(len(voice_only) / 1000, 2),
+                "timeline": timeline,
+            },
+            f,
+            indent=2,
+        )
+    print(f"\nVoice only: {voice_path} ({len(voice_only) / 1000:.1f}s)")
+    print(f"Timing:     {timing_path}")
+
+    if not music_file:
+        print("No --music given, so no mix was made.")
+        return voice_path
+
+    print(f"\nUsing existing music: {music_file}")
+    final_path = out / f"{script_name}_final.mp3"
     combine_audio(
         voice_files=voice_files,
         music_file=music_file,
@@ -450,7 +578,11 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Generate meditation audio phrase-by-phrase")
     parser.add_argument("script", help="Path to meditation script (.md)")
     parser.add_argument("--voice-id", help="Override voice ID from config")
-    parser.add_argument("--music", required=True, help="Path to background music file")
+    parser.add_argument("--music", help="Path to background music file. Omit for a voice-only track.")
+    parser.add_argument("--model", default=DEFAULT_MODEL, help=f"ElevenLabs model ID (default {DEFAULT_MODEL})")
+    parser.add_argument("--out", help="Output directory (default audio/ab_test/a2_phrase)")
+    parser.add_argument("--delivery-tag", default=DEFAULT_DELIVERY_TAG,
+                        help="Audio tag placed before each phrase on models that take tags")
 
     args = parser.parse_args()
 
@@ -458,7 +590,10 @@ if __name__ == "__main__":
         script_path=args.script,
         voice_id_override=args.voice_id,
         music_path=args.music,
+        model_id=args.model,
+        output_dir=args.out,
+        delivery_tag=args.delivery_tag,
     )
 
     print(f"\n=== Complete ===")
-    print(f"Final meditation: {final_path}")
+    print(f"Output: {final_path}")

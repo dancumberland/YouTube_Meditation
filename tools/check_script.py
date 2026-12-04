@@ -9,7 +9,7 @@ it measures is what will be spoken. It reports:
 
   1. Format      three sections present, nothing unspeakable inside them
   2. Timing      words, scripted silence, estimated running time
-  3. Pause rules short phrases that the generator would merge, long pauses lost
+  3. Pause rules short phrases that would be merged or voiced on their own
   4. Anonymity   identifiers of the real person behind the narrator
   5. Patterns    banned phrases, and counts of machine-sounding habits
   6. Canon       the story entry exists, is usable and is under its cap
@@ -30,15 +30,18 @@ sys.path.insert(0, str(ROOT / "src" / "voice"))
 from script_format import parse_script, parse_segments  # noqa: E402
 
 # Words per minute while speaking (pauses excluded), at the generator's
-# section speed settings. Calibrated on the only audio made so far: the v2
-# script (398 words, 126 s of scripted pauses) ran 5.6 minutes. Re-fit these
-# when more audio exists.
-SPEAKING_WPM = {"opening": 125, "body": 105, "closing": 125}
+# section speed settings on eleven_multilingual_v2. Measured on the v3
+# reference script rendered 2026-12-04: opening 125, body 116, closing 144,
+# for a real length of 5:02. Other models run faster (v4 with a [slowly] tag:
+# 135, 134, 155). Re-fit when a script of a new length or theme is rendered:
+# the generator writes a <script>_timing.json with the numbers needed.
+SPEAKING_WPM = {"opening": 125, "body": 115, "closing": 140}
 
 # The generator merges phrases shorter than this into the previous one
 # (MIN_PHRASE_WORDS in src/voice/generate_phrase_by_phrase.py).
 MIN_PHRASE_WORDS = 4
-# Longest inline break the voice service honours.
+# Longest pause the generator will turn into an inline break when it merges.
+# Past this the short phrase is voiced on its own instead.
 MAX_INLINE_BREAK_S = 3.0
 
 # Acceptable running time as a fraction of the target length.
@@ -182,7 +185,7 @@ def check_pauses(sections, r):
                 found = True
                 phrase = " ".join(s["content"].split())
                 if prev_pause > MAX_INLINE_BREAK_S:
-                    r.error(f"{name}: \"{phrase}\" is under {MIN_PHRASE_WORDS} words, so the {prev_pause:.0f}s pause before it becomes an inline break capped near {MAX_INLINE_BREAK_S:.0f}s. Lengthen the phrase or move the long pause.")
+                    r.error(f"{name}: \"{phrase}\" is under {MIN_PHRASE_WORDS} words and follows a {prev_pause:.0f}s pause, which is too long to merge across, so it is voiced on its own. Lengthen the phrase or join it to the next sentence.")
                 else:
                     r.warn(f"{name}: \"{phrase}\" is under {MIN_PHRASE_WORDS} words and will be merged into the phrase before it")
             seen_text = True

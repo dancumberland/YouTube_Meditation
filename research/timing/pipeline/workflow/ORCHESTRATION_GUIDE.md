@@ -60,10 +60,20 @@ When a note would apply to future scripts too, change `NARRATOR.md` or the patte
 ### 9. Voice
 
 ```bash
-python3 src/voice/generate_phrase_by_phrase.py scripts/final/<file>.md --music <path to music file>
+python3 src/voice/generate_phrase_by_phrase.py scripts/final/<file>.md --music <path to music file> --out audio/<script name>
 ```
 
-Needs `ELEVENLABS_API_KEY` in `.env`. The `audio/` folder is gitignored, so the music bed used for earlier versions (`audio/music/ambient_hopeful_pads_only.mp3`) exists only on the machine that made it. After the first few, compare the real running time with the checker's estimate and adjust `SPEAKING_WPM` in `tools/check_script.py`.
+Leave out `--music` for a voice-only track, which is all the listen-through in step 7 needs. Every run also writes `<script>_timing.json` with the real start time of each phrase.
+
+- The key: `ELEVENLABS_API_KEY` in `.env` on a local machine. In the `youtube-meditation` cloud environment the proxy supplies the key, so run the command with `ELEVENLABS_API_KEY=proxy-injected`.
+- The model: `eleven_multilingual_v2`, the default. It is the only one that honors the slow speed setting. See `research/audio/TTS_MODEL_TEST_261204.md` before changing it.
+- The music: audio files are gitignored, so the bed used for earlier versions (`audio/music/ambient_hopeful_pads_only.mp3`) exists only on the machine that made it.
+
+After rendering:
+
+1. Check the audio against the script. Transcribing it and comparing the words catches a dropped or garbled phrase without anyone listening for five minutes.
+2. Put the real chapter times from `_timing.json` into the packaging file.
+3. If the real length is more than a few seconds off the checker's estimate, refit `SPEAKING_WPM` in `tools/check_script.py` from the same file.
 
 ### 10. Package
 

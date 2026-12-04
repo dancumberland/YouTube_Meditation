@@ -1,0 +1,358 @@
+{
+  "script": "scripts/drafts/261204_manifestation_5min_todays_win_v3.md",
+  "model_id": "eleven_multilingual_v2",
+  "voice_id": "8GDklb73MPRkWSB9bYDB",
+  "duration_s": 301.59,
+  "timeline": [
+    {
+      "type": "text",
+      "section": "opening",
+      "start_s": 0.0,
+      "duration_s": 6.51,
+      "words": 10,
+      "text": "Welcome. Find somewhere you can be still for five minutes."
+    },
+    {
+      "type": "pause",
+      "section": "opening",
+      "start_s": 6.51,
+      "duration_s": 2.0
+    },
+    {
+      "type": "text",
+      "section": "opening",
+      "start_s": 8.51,
+      "duration_s": 10.73,
+      "words": 21,
+      "text": "I have kids, and something I think about a lot is that their childhood only happens once. It's happening right now."
+    },
+    {
+      "type": "pause",
+      "section": "opening",
+      "start_s": 19.24,
+      "duration_s": 2.0
+    },
+    {
+      "type": "text",
+      "section": "opening",
+      "start_s": 21.24,
+      "duration_s": 10.55,
+      "words": 24,
+      "text": "Every minute I give to work is time away from them. And if that's the trade, it had better be for something I love."
+    },
+    {
+      "type": "pause",
+      "section": "opening",
+      "start_s": 31.79,
+      "duration_s": 2.0
+    },
+    {
+      "type": "text",
+      "section": "opening",
+      "start_s": 33.79,
+      "duration_s": 6.88,
+      "words": 17,
+      "text": "So let's choose one thing today that's worth showing up for. Close your eyes, if you'd like."
+    },
+    {
+      "type": "pause",
+      "section": "opening",
+      "start_s": 40.67,
+      "duration_s": 3.0
+    },
+    {
+      "type": "text",
+      "section": "body",
+      "start_s": 43.67,
+      "duration_s": 4.09,
+      "words": 5,
+      "text": "Take a slow breath in."
+    },
+    {
+      "type": "pause",
+      "section": "body",
+      "start_s": 47.76,
+      "duration_s": 4.0
+    },
+    {
+      "type": "text",
+      "section": "body",
+      "start_s": 51.76,
+      "duration_s": 3.77,
+      "words": 8,
+      "text": "And let it go, all the way out."
+    },
+    {
+      "type": "pause",
+      "section": "body",
+      "start_s": 55.53,
+      "duration_s": 5.0
+    },
+    {
+      "type": "text",
+      "section": "body",
+      "start_s": 60.53,
+      "duration_s": 3.58,
+      "words": 4,
+      "text": "Once more, breathing in."
+    },
+    {
+      "type": "pause",
+      "section": "body",
+      "start_s": 64.12,
+      "duration_s": 4.0
+    },
+    {
+      "type": "text",
+      "section": "body",
+      "start_s": 68.12,
+      "duration_s": 3.21,
+      "words": 7,
+      "text": "And letting it all the way out."
+    },
+    {
+      "type": "pause",
+      "section": "body",
+      "start_s": 71.33,
+      "duration_s": 5.0
+    },
+    {
+      "type": "text",
+      "section": "body",
+      "start_s": 76.33,
+      "duration_s": 4.74,
+      "words": 10,
+      "text": "Feel your weight in the chair, or on the floor."
+    },
+    {
+      "type": "pause",
+      "section": "body",
+      "start_s": 81.07,
+      "duration_s": 3.0
+    },
+    {
+      "type": "text",
+      "section": "body",
+      "start_s": 84.07,
+      "duration_s": 5.35,
+      "words": 11,
+      "text": "There's nothing you need to fix for the next few minutes."
+    },
+    {
+      "type": "pause",
+      "section": "body",
+      "start_s": 89.42,
+      "duration_s": 3.0
+    },
+    {
+      "type": "text",
+      "section": "body",
+      "start_s": 92.42,
+      "duration_s": 17.93,
+      "words": 29,
+      "text": "Now, what's one thing you'd like to go well today? A conversation, an hour of real work, dinner with someone you love. Pick one, and keep it in mind."
+    },
+    {
+      "type": "pause",
+      "section": "body",
+      "start_s": 110.35,
+      "duration_s": 16.0
+    },
+    {
+      "type": "text",
+      "section": "body",
+      "start_s": 126.35,
+      "duration_s": 8.13,
+      "words": 15,
+      "text": "Picture the moment it starts. Where are you, and what's the first thing you do?"
+    },
+    {
+      "type": "pause",
+      "section": "body",
+      "start_s": 134.48,
+      "duration_s": 10.0
+    },
+    {
+      "type": "text",
+      "section": "body",
+      "start_s": 144.48,
+      "duration_s": 9.11,
+      "words": 19,
+      "text": "Something will probably try to pull you away from it. A distraction, or your own nerves. See that happen."
+    },
+    {
+      "type": "pause",
+      "section": "body",
+      "start_s": 153.59,
+      "duration_s": 6.0
+    },
+    {
+      "type": "text",
+      "section": "body",
+      "start_s": 159.59,
+      "duration_s": 4.46,
+      "words": 9,
+      "text": "And decide the one small thing you'll do next."
+    },
+    {
+      "type": "pause",
+      "section": "body",
+      "start_s": 164.06,
+      "duration_s": 10.0
+    },
+    {
+      "type": "text",
+      "section": "body",
+      "start_s": 174.06,
+      "duration_s": 4.46,
+      "words": 7,
+      "text": "Take another breath here, nice and slow."
+    },
+    {
+      "type": "pause",
+      "section": "body",
+      "start_s": 178.52,
+      "duration_s": 8.0
+    },
+    {
+      "type": "text",
+      "section": "body",
+      "start_s": 186.52,
+      "duration_s": 5.95,
+      "words": 14,
+      "text": "Notice what it's like in your body to be this clear about one thing."
+    },
+    {
+      "type": "pause",
+      "section": "body",
+      "start_s": 192.48,
+      "duration_s": 7.0
+    },
+    {
+      "type": "text",
+      "section": "body",
+      "start_s": 199.48,
+      "duration_s": 7.11,
+      "words": 12,
+      "text": "If you don't feel much of anything, that's fine. You still chose."
+    },
+    {
+      "type": "pause",
+      "section": "body",
+      "start_s": 206.59,
+      "duration_s": 4.0
+    },
+    {
+      "type": "text",
+      "section": "body",
+      "start_s": 210.59,
+      "duration_s": 6.42,
+      "words": 16,
+      "text": "Here are a few sentences to try on as your own. Keep the ones that fit."
+    },
+    {
+      "type": "pause",
+      "section": "body",
+      "start_s": 217.0,
+      "duration_s": 2.0
+    },
+    {
+      "type": "text",
+      "section": "body",
+      "start_s": 219.0,
+      "duration_s": 3.17,
+      "words": 8,
+      "text": "I know what I'm showing up for today."
+    },
+    {
+      "type": "pause",
+      "section": "body",
+      "start_s": 222.17,
+      "duration_s": 6.0
+    },
+    {
+      "type": "text",
+      "section": "body",
+      "start_s": 228.17,
+      "duration_s": 6.14,
+      "words": 14,
+      "text": "I can want this to go well, and still be okay if it doesn't."
+    },
+    {
+      "type": "pause",
+      "section": "body",
+      "start_s": 234.3,
+      "duration_s": 6.0
+    },
+    {
+      "type": "text",
+      "section": "body",
+      "start_s": 240.3,
+      "duration_s": 4.42,
+      "words": 10,
+      "text": "When it gets hard, I'll take the next small step."
+    },
+    {
+      "type": "pause",
+      "section": "body",
+      "start_s": 244.72,
+      "duration_s": 6.0
+    },
+    {
+      "type": "text",
+      "section": "closing",
+      "start_s": 250.73,
+      "duration_s": 4.19,
+      "words": 11,
+      "text": "Take one more breath, and open your eyes whenever you like."
+    },
+    {
+      "type": "pause",
+      "section": "closing",
+      "start_s": 254.92,
+      "duration_s": 6.0
+    },
+    {
+      "type": "text",
+      "section": "closing",
+      "start_s": 260.92,
+      "duration_s": 13.85,
+      "words": 35,
+      "text": "I don't know if this works the way people say manifestation works. I do know that when I'm clear about one thing I want from a day, I'm more likely to show up for it."
+    },
+    {
+      "type": "pause",
+      "section": "closing",
+      "start_s": 274.76,
+      "duration_s": 3.0
+    },
+    {
+      "type": "text",
+      "section": "closing",
+      "start_s": 277.76,
+      "duration_s": 4.46,
+      "words": 11,
+      "text": "What's a little clearer now than it was five minutes ago?"
+    },
+    {
+      "type": "pause",
+      "section": "closing",
+      "start_s": 282.23,
+      "duration_s": 8.0
+    },
+    {
+      "type": "text",
+      "section": "closing",
+      "start_s": 290.23,
+      "duration_s": 8.37,
+      "words": 17,
+      "text": "Whatever you chose, it's happening today. I hope you're really there for it. I'm rooting for you."
+    },
+    {
+      "type": "pause",
+      "section": "closing",
+      "start_s": 298.59,
+      "duration_s": 3.0
+    }
+  ]
+}

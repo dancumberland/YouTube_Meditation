@@ -34,11 +34,11 @@ This is manifestation for skeptics. No talk of vibrations or the universe, and n
 What happens
 0:00 Arriving
 0:43 Two slow breaths
-1:33 Choosing your one thing
-2:05 The moment it starts
+1:32 Choosing your one thing
+2:06 The moment it starts
 2:24 What might get in the way
-3:34 A few sentences to try on
-4:21 Coming back
+3:30 A few sentences to try on
+4:10 Coming back
 
 Best first thing in the morning, sitting up, before you look at your phone.
 
@@ -47,7 +47,7 @@ About the narrator: the voice on this channel is synthetic, and the narrator is 
 New short practices every week. If this one helped, the next one is on screen now.
 ```
 
-The chapter times are estimates from the script. Replace them with real times from the final audio before publishing. "Every week" is a placeholder for whatever schedule the channel keeps.
+The chapter times are from the voice-only render made on 2026-12-04 with `eleven_multilingual_v2` (5:02). Re-check them if the script or the model changes. "Every week" is a placeholder for whatever schedule the channel keeps.
 
 ## Tags
 

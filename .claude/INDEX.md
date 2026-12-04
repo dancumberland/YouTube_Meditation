@@ -10,7 +10,7 @@ Quick overview of development sessions with summaries and status.
 
 | Date | Session | Type | Status | Summary |
 |------|---------|------|--------|---------|
-| 261204 | [pipeline-v3-persona-rebuild](./sessions/261204.0300-pipeline-v3-persona-rebuild.md) | feature\|infrastructure | ✅ | Rebuilt the script pipeline around an anonymized persona narrator (Dan's decision). Canon of 16 sourced stories, single-pass writer, claims ledger, mechanical checker plus independent cold read, v3 reference script (5:17, checker clean, cold read applied), positioning and packaging copy. v2 archived. No audio yet. |
+| 261204 | [pipeline-v3-persona-rebuild](./sessions/261204.0300-pipeline-v3-persona-rebuild.md) | feature\|infrastructure | ✅ | Rebuilt the script pipeline around an anonymized persona narrator (Dan's decision). Canon of 16 sourced stories, single-pass writer, claims ledger, mechanical checker plus independent cold read, v3 reference script (cold read applied), positioning and packaging copy, voice-only renders on two models (5:02 on Multilingual v2), voice model test, generator pause fix. v2 archived. |
 | 261204 | [copy-writing-audit](./sessions/261204.0018-copy-writing-audit.md) | documentation | 📝 | Deep audit of script copy and the writing pipeline on project restart. Verdict: not ready to ship. Narrator identity unresolved, stale and invented story facts, voice markers that do not match Dan's speech, quota-driven AI cadence, contradictory prompts, no packaging copy. Three decisions waiting on Dan. |
 
 #### February

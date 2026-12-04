@@ -238,7 +238,7 @@ YouTube_Meditation/
 │   ├── voice/         # ElevenLabs generation and the script parser
 │   └── audio/         # Music generation
 ├── ClientData/BrandVoice/     # Dan's corpus: the source for the canon
-├── audio/, video/, cover_images/   # Generated media (gitignored, not in the repo)
+├── audio/, video/, cover_images/   # Generated media (audio files, video and images are gitignored)
 ├── .claude/           # CLAUDE.md, INDEX.md, sessions/
 ├── ACTIVE_WORK.md     # Current task tracking
 └── PROJECT_STATUS.md  # Project status and metrics
@@ -324,7 +324,7 @@ The voice generator parses the file mechanically (`src/voice/script_format.py`),
 | `~~~` | 3 s |
 | `(pause 8s)` | as stated |
 
-Each stretch of text between pause marks is voiced as a separate request. A stretch under four words is merged into the one before it, and the pause between them becomes an inline break capped near three seconds. So keep every stretch at four words or more, and never put a pause longer than three seconds directly before a short one. The checker reports both.
+Each stretch of text between pause marks is voiced as a separate request, and a stretch of one to three words voiced alone can get strange intonation. The generator merges a short stretch into the one before it when the pause between them is three seconds or less. After a longer pause it is voiced alone. So keep every stretch at four words or more, and never put a pause longer than three seconds directly before a short one. The checker reports both. Measurements behind this rule: `research/audio/TTS_MODEL_TEST_261204.md`.
 
 ### Length
 
@@ -333,12 +333,15 @@ Do not budget by words per minute from memory. Run the checker: it estimates run
 ### Voice generation
 
 ```bash
-python3 src/voice/generate_phrase_by_phrase.py scripts/final/<file>.md --music <path to music file>
+python3 src/voice/generate_phrase_by_phrase.py scripts/final/<file>.md [--music <music file>] [--out <dir>] [--model <model id>]
 ```
 
-- Needs `ELEVENLABS_API_KEY` in `.env`. Settings are in `src/voice/voice_config.json`.
-- The voice is the synthetic "Meditation Guide" voice in that config. It is not Dan's cloned voice, and it should not become one without his say-so, because the narrator is a persona.
-- `audio/` is gitignored, so generated audio and music files are not in the repo. Ask Dan where the music file lives if it is missing.
+- Without `--music` it writes a voice-only track, which is enough for a listen-through. It always writes a `_timing.json` with real phrase start times.
+- Needs `ELEVENLABS_API_KEY`. Locally that is in `.env`. In the `youtube-meditation` cloud environment the key is injected by the network proxy, so set the variable to the placeholder `proxy-injected` for the command.
+- The voice is the synthetic "Meditation Guide" voice in `src/voice/voice_config.json`. It is not Dan's cloned voice, and it should not become one without his say-so, because the narrator is a persona.
+- Stay on `eleven_multilingual_v2` unless Dan chooses otherwise. It is the only model that honors the slow speed setting. The v3 and v4 models accept a speed value and break tags and ignore both (`research/audio/TTS_MODEL_TEST_261204.md`).
+- Generated `.mp3` and `.wav` files under `audio/` are gitignored, so audio and music beds are not in the repo. Ask Dan where the music file lives if it is missing.
+- After rendering, confirm the audio says what the script says, and replace the estimated chapter times in the packaging file with the times from `_timing.json`.
 
 ### Quick reference
 

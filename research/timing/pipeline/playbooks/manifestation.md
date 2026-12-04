@@ -69,7 +69,7 @@ Silence is where the listener does the work, so it is spent where they have some
 
 ## Length budgets
 
-Speaking rates below come from the one audio file generated so far (the v2 script: 398 words and 126 seconds of scripted pauses ran 5.6 minutes). Treat them as a starting point and let `tools/check_script.py` do the arithmetic.
+Let `tools/check_script.py` do the arithmetic. Its speaking rates were fitted to the reference script as rendered on 2026-12-04, which ran 5:02.
 
 | Length | Words | Scripted silence | Opening | Closing |
 |--------|-------|------------------|---------|---------|
@@ -77,7 +77,7 @@ Speaking rates below come from the one audio file generated so far (the v2 scrip
 | 10 min | 520 to 640 | 270 to 330 s | 90 to 130 words | 80 to 120 words |
 | 20 min | 1,000 to 1,200 | 560 to 640 s | 120 to 170 words | 100 to 150 words |
 
-The 5 minute row matches the reference script (344 words, 134 seconds of silence, 5:17 estimated). The 10 and 20 minute rows are estimates until a script of that length has been written and voiced.
+The 5 minute row matches the reference script (344 words, 134 seconds of silence, 5:02 as rendered). The 10 and 20 minute rows are estimates until a script of that length has been written and voiced.
 
 ## Ways scripts should differ from each other
 

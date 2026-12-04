@@ -66,3 +66,4 @@ Whatever you chose, it's happening today. I hope you're really there for it. I'm
 - Canon: `family-time`. Kept from the source: "their childhood only happens once. It's happening right now," "every minute," and "it had better be."
 - The two sentences about manifestation in the closing are the ledger line from `research/timing/pipeline/CLAIMS.md`, word for word. Do not add to them.
 - Cold read on 2026-12-04, applied: cut the "already okay" beat, gave the obstacle two silences, lengthened the silences after the third breath and the body check, moved the ledger line ahead of the closing question so the question is left unanswered, and removed the stock return and sign-off lines.
+- Rendered voice-only on 2026-12-04 with `eleven_multilingual_v2`: 5:02. Transcribed back, 344 of 344 words match. Nobody has listened to it yet.

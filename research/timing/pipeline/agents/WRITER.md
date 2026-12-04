@@ -123,7 +123,7 @@ Pause marks:
 | `~~~` | 3 s |
 | `(pause 8s)` | as stated |
 
-Each stretch of text between two pause marks is sent to the voice model as a separate request. A stretch of fewer than four words is merged into the one before it, and the pause between them becomes an inline break that the voice service caps at about three seconds. So keep every stretch at four words or more, and never put a pause longer than three seconds directly before a short one. If a short line needs a beat before it, use a comma. A short stretch at the very start of a section has nothing to merge into and is voiced alone, which is how a one-word "Welcome." gets strange intonation, so join it to the sentence after it.
+Each stretch of text between two pause marks is sent to the voice model as a separate request, and a stretch of one to three words voiced alone can come out with strange intonation. The generator rescues some of these by merging the short stretch into the one before it, but only across a pause of three seconds or less. After a longer pause the short stretch is voiced alone. So keep every stretch at four words or more, and never put a pause longer than three seconds directly before a short one. If a short line needs a beat before it, use a comma. A short stretch at the very start of a section has nothing to merge into and is voiced alone, which is how a one-word "Welcome." gets strange intonation, so join it to the sentence after it.
 
 ## Before you hand it over
 
