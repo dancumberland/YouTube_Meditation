@@ -32,16 +32,17 @@ Calm from the first word. The listener came to settle, so there is no hook, no "
 
 The playbook says what the listener should have done by the end. Build toward that.
 
-- Ask for one thing at a time, then leave enough silence to do it. A silence is sized to the task: a breath needs four seconds, choosing something that matters needs fifteen.
+- Ask for one thing at a time, then leave enough silence to do it. A silence is sized to the task: half a breath needs four or five seconds, a whole breath eight, choosing something that matters fifteen. If an instruction has two steps ("see it happen, and decide what you'll do"), each step gets its own silence.
+- Keep the script's central phrase for its central ask. If the practice is about "one thing," do not ask the listener to find some other "one thing" on the way there.
 - Give an instruction once, kindly, and leave it. Attaching "if you can" and "or not" to every line makes the narrator sound unsure of the practice.
-- Say that it is fine to feel nothing or to drift, once, at the point where a listener is most likely to think they are doing it wrong.
+- Say that it is fine to feel nothing or to drift, once, at the point where a listener is most likely to think they are doing it wrong. Put the silence first and the reassurance after it. Said before the listener has had time to try, it sounds like a hedge.
 - Stay concrete. "Where are you when it starts?" gives the listener something to do. "Feel a sense of possibility" does not.
 
 ## The closing
 
 Bring them back briefly. Ask one question and then give it real silence. Do not offer possible answers and do not tell them what they just did; they were there.
 
-After the question, the narrator may say one true thing, and should touch the opening again so the script closes where it began. Then a plain sign-off. For five and ten minute scripts there is no call to subscribe in the audio; the end screen handles that.
+The narrator may say one true thing in the closing, and should touch the opening again so the script closes where it began. Nothing said after the question should sound like an answer to it, so a line that reflects on the practice goes before the question. Then a plain sign-off, one well-wish and not three. For five and ten minute scripts there is no call to subscribe in the audio; the end screen handles that.
 
 ## Writing for the ear
 
@@ -51,6 +52,7 @@ After the question, the narrator may say one true thing, and should touch the op
 - Put the important word at the end of the sentence, where the voice lands.
 - Spell out numbers. Do not use parentheses, capitals for emphasis, dashes, or bold: the voice cannot perform them. Commas and periods are the only punctuation it reads well.
 - Prefer the plain word. "Chair," "floor," "desk," "kids."
+- Listen for contractions that disappear when spoken. "You'd do" is heard as "you do."
 
 ## Patterns to leave out
 
@@ -70,7 +72,7 @@ When you remove one of these, check what you put in its place. The usual failure
 
 ## Claims
 
-By default the script says nothing about science. If a sentence about why this works would help, take it from the "can say" column of `CLAIMS.md` and use it once.
+By default the script says nothing about science. If a sentence about why this works would help, take it from the "can say" column of `CLAIMS.md` and use it once. Use the ledger's wording as it stands. An added "a lot" or "really" turns an honest line into a testimonial.
 
 ## Format
 
@@ -121,7 +123,7 @@ Pause marks:
 | `~~~` | 3 s |
 | `(pause 8s)` | as stated |
 
-Each stretch of text between two pause marks is sent to the voice model as a separate request. A stretch of fewer than four words is merged into the one before it, and the pause between them becomes an inline break that the voice service caps at about three seconds. So keep every stretch at four words or more, and never put a pause longer than three seconds directly before a short one. If a short line needs a beat before it, use a comma. The single word "Welcome." at the very top is the one accepted exception.
+Each stretch of text between two pause marks is sent to the voice model as a separate request. A stretch of fewer than four words is merged into the one before it, and the pause between them becomes an inline break that the voice service caps at about three seconds. So keep every stretch at four words or more, and never put a pause longer than three seconds directly before a short one. If a short line needs a beat before it, use a comma. A short stretch at the very start of a section has nothing to merge into and is voiced alone, which is how a one-word "Welcome." gets strange intonation, so join it to the sentence after it.
 
 ## Before you hand it over
 

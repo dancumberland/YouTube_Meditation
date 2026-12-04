@@ -174,6 +174,10 @@ def check_pauses(sections, r):
                 prev_pause = s["duration_s"]
                 continue
             n = len(s["content"].split())
+            if n < MIN_PHRASE_WORDS and not seen_text:
+                found = True
+                phrase = " ".join(s["content"].split())
+                r.warn(f"{name}: \"{phrase}\" opens the section and is under {MIN_PHRASE_WORDS} words, so it is voiced on its own. Join it to the next sentence.")
             if n < MIN_PHRASE_WORDS and seen_text:
                 found = True
                 phrase = " ".join(s["content"].split())

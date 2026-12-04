@@ -52,6 +52,8 @@ Keep:
 
 `tools/check_script.py` scans every script for the identifiers listed in `data/stories.json`.
 
+One trade-off to know about. Keeping a real turn of phrase means a sentence in a script can match a sentence Dan said in a published interview. Someone who searched for the exact words could, in principle, find him. That is accepted for now because the phrases are the reason the stories work, and because the persona is meant to keep Dan out of the foreground, not to hide him from a determined search. The first phrase used ("their childhood only happens once. It's happening right now.") was searched on 2026-12-04 and did not lead to its source. If Dan wants the link to be untraceable, the rule becomes: keep the image, reword the sentence.
+
 ## What the narrator believes
 
 These are Dan's positions, mostly in his words. They shape what a script is about. They are not lines to recite.

@@ -26,7 +26,7 @@ Use the ones a given script needs, in an order that makes sense for it. Short fo
 | Block | What happens | Notes |
 |-------|--------------|-------|
 | Arrive | Two or three breaths, contact with the chair or floor | Plain breath cues with long pauses. No counting ratios. |
-| What's already okay | One thing that is working today | One thing, briefly. It keeps the practice from starting in lack. |
+| What's already okay | Something that is working today | Optional, and usually left out of five-minute scripts, where it competes with the main ask. Phrase it as a question, give it ten seconds, and do not call it "one thing." |
 | Choose | The listener names the one thing | The most important ask in the script. It gets the longest silence. Offer two or three examples of scale ("a conversation, an hour of real work, dinner") so they don't reach for a life goal. |
 | The moment | They picture it starting: where they are, the first thing they do | Process, not afterglow. See `CLAIMS.md`. |
 | The obstacle | What is most likely to get in the way, and the one small thing they'd do next | This is what the genre leaves out and it is the block with the best evidence. Keep it light: a nerve, a distraction, someone else's bad morning. |
@@ -49,7 +49,7 @@ The genre's default, "imagine yourself six months from now living in abundance,"
 ## Words to try on
 
 - Introduce them as an offer: the listener keeps the ones that fit.
-- Two to four in a five-minute script, up to six in longer ones. Leave three seconds or more after each.
+- Two to four in a five-minute script, up to six in longer ones. Leave five or six seconds after each: long enough to say it once silently and see whether it fits.
 - Each one should be something a skeptical person could say without wincing.
 - At least one refers to the specific thing they chose ("the thing I picked," "this one thing").
 - One of them carries the tension: wanting it to go well, and being all right if it doesn't. Say it in ordinary words with a lowercase "and."
@@ -60,9 +60,11 @@ The genre's default, "imagine yourself six months from now living in abundance,"
 Silence is where the listener does the work, so it is spent where they have something to do.
 
 - After "choose": 12 to 20 seconds.
-- After "the moment" and "the obstacle": 8 to 12 seconds each.
-- After each breath cue: 4 to 5 seconds.
-- After each line to try on: 3 seconds or more.
+- After "the moment": 8 to 12 seconds.
+- "The obstacle" is two asks, so it gets two silences: about 6 seconds to see it happen, then about 10 to decide the response.
+- After each breath cue: 4 to 5 seconds for an in-breath or an out-breath on its own, 8 for a whole breath.
+- After "how it lands": 6 to 8 seconds, before any reassurance about feeling nothing.
+- After each line to try on: 5 to 6 seconds.
 - After the closing question: 6 to 10 seconds, with nothing said to fill it.
 
 ## Length budgets
@@ -71,11 +73,11 @@ Speaking rates below come from the one audio file generated so far (the v2 scrip
 
 | Length | Words | Scripted silence | Opening | Closing |
 |--------|-------|------------------|---------|---------|
-| 5 min | 320 to 390 | 110 to 150 s | 60 to 90 words | 70 to 100 words |
+| 5 min | 310 to 380 | 115 to 150 s | 60 to 90 words | 60 to 90 words |
 | 10 min | 520 to 640 | 270 to 330 s | 90 to 130 words | 80 to 120 words |
 | 20 min | 1,000 to 1,200 | 560 to 640 s | 120 to 170 words | 100 to 150 words |
 
-The 5 minute row matches the reference script (377 words, 123 seconds of silence, 5:24 estimated). The 10 and 20 minute rows are estimates until a script of that length has been written and voiced.
+The 5 minute row matches the reference script (344 words, 134 seconds of silence, 5:17 estimated). The 10 and 20 minute rows are estimates until a script of that length has been written and voiced.
 
 ## Ways scripts should differ from each other
 

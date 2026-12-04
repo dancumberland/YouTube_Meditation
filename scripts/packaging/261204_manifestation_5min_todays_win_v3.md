@@ -33,13 +33,12 @@ This is manifestation for skeptics. No talk of vibrations or the universe, and n
 
 What happens
 0:00 Arriving
-0:47 Two slow breaths
-1:25 One thing that's already okay
-1:40 Choosing your one thing
-2:15 The moment it starts
-2:35 What might get in the way
-3:20 A few words to try on
-4:25 Coming back
+0:43 Two slow breaths
+1:33 Choosing your one thing
+2:05 The moment it starts
+2:24 What might get in the way
+3:34 A few sentences to try on
+4:21 Coming back
 
 Best first thing in the morning, sitting up, before you look at your phone.
 
