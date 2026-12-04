@@ -7,9 +7,9 @@
 
 ## In Progress
 
-Working on: Finishing pipeline v3 (the "do it all" plan Dan approved 2026-12-04)
-Key files: `scripts/drafts/261204_manifestation_5min_todays_win_v3.md`, `research/timing/pipeline/agents/COLD_READ.md`, `src/voice/generate_phrase_by_phrase.py`
-Current step: Applying the independent cold read to the reference script, then generating its audio (needs an ElevenLabs key in the cloud environment)
+Working on: Generating audio for the v3 reference script
+Key files: `scripts/drafts/261204_manifestation_5min_todays_win_v3.md`, `src/voice/generate_phrase_by_phrase.py`
+Current step: Needs an ElevenLabs key in the cloud environment and a music bed (`audio/` is gitignored, so the approved one is not in the repo)
 
 ## Completed Today
 
@@ -18,7 +18,7 @@ Current step: Applying the independent cold read to the reference script, then g
 - Three writers replaced by one (`agents/WRITER.md`); marker quotas dropped; invented examples gone
 - Claims ledger written (`research/timing/pipeline/CLAIMS.md`); new manifestation playbook built on it
 - Gate replaced: `tools/check_script.py` (timing, pause rules, anonymity, patterns, canon cap, overlap) plus `agents/COLD_READ.md`
-- "Today's Win" re-cut as the v3 reference script: checker reports 0 errors, 0 warnings, 5:24 estimated
+- "Today's Win" re-cut as the v3 reference script, then revised after an independent cold read: checker reports 0 errors, 0 warnings, 5:17 estimated
 - Positioning and packaging copy written (`research/packaging/POSITIONING.md`, `scripts/packaging/`)
 - v2 prompts and scripts moved to `archive_v2/` and `scripts/archive/`; stale guides marked superseded
 - `.claude/CLAUDE.md` pipeline section rewritten for v3; new `ORCHESTRATION_GUIDE.md`
@@ -62,3 +62,4 @@ Known gaps:
 | `scripts/drafts/261204_manifestation_5min_todays_win_v3.md` | Reference script |
 | `src/voice/generate_phrase_by_phrase.py` | Voice generator |
 | `.claude/sessions/261204.0018-copy-writing-audit.md` | Why v2 was retired |
+| `.claude/sessions/261204.0300-pipeline-v3-persona-rebuild.md` | What this rebuild changed and why |
