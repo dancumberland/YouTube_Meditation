@@ -12,7 +12,7 @@ Usage:
   python src/voice/generate_meditation.py <script_path> [--voice-id ID] [--music PATH]
 
 Examples:
-  python src/voice/generate_meditation.py scripts/drafts/260201_manifestation_5min_todays_win_v2.md --music audio/music/ambient_meditation_12min.mp3
+  python src/voice/generate_meditation.py scripts/drafts/261204_manifestation_5min_todays_win_v3.md --music audio/music/ambient_meditation_12min.mp3
 """
 
 import os
@@ -47,36 +47,7 @@ def load_voice_id(override: str = None) -> str:
     )
 
 
-def parse_script(script_path: str) -> dict:
-    """Parse a meditation script into sections (opening, body, closing)."""
-    with open(script_path) as f:
-        content = f.read()
-
-    sections = {"opening": "", "body": "", "closing": ""}
-
-    # Find sections by headers
-    opening_match = re.search(
-        r"## OPENING.*?\n\n(.*?)(?=\n---|\n## BODY)", content, re.DOTALL
-    )
-    body_match = re.search(
-        r"## BODY WORK.*?\n\n(.*?)(?=\n---|\n## CLOSING)", content, re.DOTALL
-    )
-    closing_match = re.search(
-        r"## CLOSING.*?\n\n(.*?)(?=\n---|\n## PRODUCTION|\Z)", content, re.DOTALL
-    )
-
-    if opening_match:
-        sections["opening"] = opening_match.group(1).strip()
-    if body_match:
-        sections["body"] = body_match.group(1).strip()
-    if closing_match:
-        sections["closing"] = closing_match.group(1).strip()
-
-    for name, text in sections.items():
-        if not text:
-            print(f"WARNING: Could not parse '{name}' section from script")
-
-    return sections
+from script_format import parse_script  # noqa: E402,F401  (re-exported)
 
 
 def convert_pauses_to_ssml(text: str) -> str:
@@ -380,8 +351,8 @@ if __name__ == "__main__":
     if len(sys.argv) < 2:
         print("Usage: python src/voice/generate_meditation.py <script_path> [--voice-id ID] [--music PATH]")
         print("\nExamples:")
-        print("  python src/voice/generate_meditation.py scripts/drafts/260201_manifestation_5min_todays_win_v2.md")
-        print("  python src/voice/generate_meditation.py scripts/drafts/260201_manifestation_5min_todays_win_v2.md --music audio/music/ambient_meditation_12min.mp3")
+        print("  python src/voice/generate_meditation.py scripts/drafts/261204_manifestation_5min_todays_win_v3.md")
+        print("  python src/voice/generate_meditation.py scripts/drafts/261204_manifestation_5min_todays_win_v3.md --music audio/music/ambient_meditation_12min.mp3")
         sys.exit(1)
 
     script = sys.argv[1]

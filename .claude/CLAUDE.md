@@ -218,26 +218,28 @@ Launch multiple Task calls simultaneously for independent work
 
 ```
 YouTube_Meditation/
-├── scripts/           # Meditation scripts (source content)
-├── audio/             # Generated audio files
-│   ├── voice/         # Voice-synthesized meditation audio
-│   └── background/    # Background music files
-├── video/             # Generated video files
-├── cover_images/      # Generated cover/thumbnail images
-├── research/          # Market research and competitor analysis
-│   ├── gaps/          # Content gap analysis
-│   └── competitors/   # Competitor video analysis
-├── src/               # Source code
-│   ├── research/      # Research automation scripts
-│   ├── content/       # Content generation scripts
-│   ├── voice/         # Voice synthesis (11 Labs integration)
-│   ├── video/         # Video assembly scripts
-│   ├── youtube/       # YouTube API integration
-│   └── optimization/  # Performance optimization scripts
-├── .claude/           # Claude configuration
-│   ├── CLAUDE.md      # This file
-│   ├── INDEX.md       # Session index
-│   └── sessions/      # Session logs
+├── scripts/
+│   ├── drafts/        # Scripts being written and reviewed
+│   ├── final/         # Scripts that passed review and were logged
+│   ├── packaging/     # Title, description and thumbnail text per script
+│   └── archive/       # Retired v1 and v2 scripts
+├── data/
+│   ├── stories.json           # Narrator canon, with sources and usage counts
+│   └── story_usage_log.json   # Which script used which entry
+├── tools/
+│   └── check_script.py        # Timing, pause rules, anonymity, patterns, overlap
+├── research/
+│   ├── timing/pipeline/       # NARRATOR.md, CLAIMS.md, agents/, playbooks/, workflow/
+│   ├── packaging/             # POSITIONING.md
+│   ├── manifestation/         # Keyword and title research
+│   ├── timing/                # Competitor timing analysis and transcripts
+│   └── audio/, automation/, youtube/   # Earlier research
+├── src/
+│   ├── voice/         # ElevenLabs generation and the script parser
+│   └── audio/         # Music generation
+├── ClientData/BrandVoice/     # Dan's corpus: the source for the canon
+├── audio/, video/, cover_images/   # Generated media (gitignored, not in the repo)
+├── .claude/           # CLAUDE.md, INDEX.md, sessions/
 ├── ACTIVE_WORK.md     # Current task tracking
 └── PROJECT_STATUS.md  # Project status and metrics
 ```
@@ -259,10 +261,10 @@ YouTube_Meditation/
 → Analyze YouTube search trends, competitor performance, and meditation topic gaps
 
 **"Generate meditation script"**
-→ Create script based on target length, theme (manifestation/sleep/gratitude), and timing analysis
+→ Follow `research/timing/pipeline/workflow/ORCHESTRATION_GUIDE.md` from step 1. Do not write a script from memory of the genre.
 
 **"Create audio"**
-→ Synthesize voice with 11 Labs, combine with background music, match timing patterns
+→ `python3 src/voice/generate_phrase_by_phrase.py <script> --music <music file>` (see "Voice generation" below)
 
 **"Optimize video performance"**
 → Analyze click-through rates, update titles/thumbnails based on successful patterns
@@ -271,324 +273,95 @@ YouTube_Meditation/
 
 ## Meditation Script Pipeline
 
-### The Dan-As-Teacher System
+This is pipeline v3, built 2026-12-04. The earlier "Dan-As-Teacher" pipeline (three writers, eight voice markers, a scoring gate) is retired and lives in `research/timing/pipeline/archive_v2/`. Do not follow anything in that folder for new scripts.
 
-This project uses a **streamlined pipeline** with story tracking to create meditation scripts that sound like Dan Cumberland teaching meditation (not generic AI meditation content).
+Full instructions: `research/timing/pipeline/workflow/ORCHESTRATION_GUIDE.md`
 
-**Location:** `research/timing/pipeline/`
+### Who is speaking
 
-**Key Innovation:** Dan-As-Student model - "What would Dan teach if he practiced meditation for 6 months as a fellow practitioner?"
+The narrator is a **persona derived from Dan's content and anonymized**. Dan wanted his perspective on the channel without the scripts being autobiography (his decision, 2026-12-04). The voice is synthetic, not a clone of his.
 
-**Key Data:** `data/stories.json` (story catalog + 7% usage cap) and `data/story_usage_log.json` (tracking)
+- `research/timing/pipeline/NARRATOR.md` defines the persona: how they talk, what they believe, what they never say.
+- `data/stories.json` is the canon: every personal thing the narrator may say. Each entry holds what Dan actually said (`source.excerpt`), the anonymized version (`persona_passage`), and what was removed.
 
-### Core Mental Model
+Two rules follow from this, and they matter more than any style note:
 
-**Every agent asks:** "How would Dan teach this meditation?"
+1. **Nothing personal outside the canon.** No new anecdotes, jobs, family details, or "last week I..." If a script needs something the canon lacks, mine Dan's corpus in `ClientData/BrandVoice/` and add an entry with its source first.
+2. **Nothing that identifies Dan.** No names, places, ages, dates, counts, or specific jobs. The checker enforces the list in `data/stories.json` under `identifiers`.
 
-- Not: "How do meditation teachers sound?"
-- But: "How does DAN sound when teaching?"
+### The flow
 
-This is Dan as **vulnerable teacher sharing what he's learning**, not Dan as meditation guru.
+1. Set the assignment: theme, length, and a one-sentence angle.
+2. Choose the way in: a canon entry under the usage cap, or no personal material.
+3. Make sure the theme has a playbook in `research/timing/pipeline/playbooks/`. Only manifestation exists so far.
+4. One writer drafts the whole script from `research/timing/pipeline/agents/WRITER.md`.
+5. Run `python3 tools/check_script.py scripts/drafts/<file>.md --length <minutes>` and fix every ERROR.
+6. A fresh reader does a cold read from `research/timing/pipeline/agents/COLD_READ.md`. It must not see the writer prompt.
+7. Dan listens to the first ten scripts and to the first of any new theme or length.
+8. Log usage in `data/stories.json` and `data/story_usage_log.json`, move the script to `scripts/final/`.
+9. Generate the voice.
+10. Write title and description from `research/packaging/POSITIONING.md`.
 
-### Dan's Voice Data Locations
+### What goes wrong, and the rule that prevents it
 
-Agents need to read Dan's actual voice patterns from:
+| Failure seen in v2 | Rule now |
+|--------------------|----------|
+| Invented or stale facts about Dan's life | Canon only, with a source for every entry |
+| "Your brain doesn't know the difference between imagining and doing" | Science lines come only from the "can say" column of `research/timing/pipeline/CLAIMS.md`. Default is to make no claim. |
+| Scripts that met quotas and sounded like a checklist | No quotas. `WRITER.md` lists patterns to leave out and the checker counts them. |
+| A gate that passed everything 8/8 | The checker measures, the cold read reacts, and a person listens. Nobody scores. |
+| Three sections that did not know about each other | One writer, one pass |
+| Breath pauses lost in the audio | Pause rules below |
 
+### Script format and pause rules
+
+The voice generator parses the file mechanically (`src/voice/script_format.py`), so the format is fixed: `## OPENING`, `## BODY WORK`, `## CLOSING`, each followed by a blank line and separated by `---`. Everything under those headings is spoken.
+
+| Mark | Silence |
+|------|---------|
+| `...` | 0.7 s |
+| `~~` | 2 s |
+| `~~~` | 3 s |
+| `(pause 8s)` | as stated |
+
+Each stretch of text between pause marks is voiced as a separate request. A stretch under four words is merged into the one before it, and the pause between them becomes an inline break capped near three seconds. So keep every stretch at four words or more, and never put a pause longer than three seconds directly before a short one. The checker reports both.
+
+### Length
+
+Do not budget by words per minute from memory. Run the checker: it estimates running time from word count and scripted silence using rates fitted to generated audio (`SPEAKING_WPM` in `tools/check_script.py`). Refit those rates whenever new audio is generated.
+
+### Voice generation
+
+```bash
+python3 src/voice/generate_phrase_by_phrase.py scripts/final/<file>.md --music <path to music file>
 ```
-ClientData/BrandVoice/
-├── TMM_Podcast_Voice/
-│   └── L3_Synthesis/
-│       ├── 01_Core_Frameworks.md
-│       ├── 02_Core_Stories.md
-│       ├── 03_Core_Metaphors.md
-│       └── 04_Key_Concepts.md
-└── TMM_Voice/
-    ├── L1_Samples/blog_posts/ (150+ samples)
-    └── L3_Consolidated/
-        ├── quotes.json (1,801 verified quotes)
-        ├── stances.json (1,315 items)
-        ├── stories.json (675 items)
-        └── metaphors.json (684 items)
-```
 
-**Critical:** These are Dan's ACTUAL patterns, not meditation teacher patterns.
+- Needs `ELEVENLABS_API_KEY` in `.env`. Settings are in `src/voice/voice_config.json`.
+- The voice is the synthetic "Meditation Guide" voice in that config. It is not Dan's cloned voice, and it should not become one without his say-so, because the narrator is a persona.
+- `audio/` is gitignored, so generated audio and music files are not in the repo. Ask Dan where the music file lives if it is missing.
 
-### The Pipeline
+### Quick reference
 
-**Step 1: Story Selection (instant)**
-- Query `data/stories.json` for theme-matching stories under 7% cap
-- Prefer lowest usage count
-- Assign story to Agent 2
-
-**Step 2: Playbook Check (instant if cached)**
-- Check `research/timing/pipeline/playbooks/{theme}.md`
-- If cached → use it. If not → run Agent 1B (one-time per theme)
-
-**Step 3: Writing Phase (parallel, ~30-45 min)**
-- **Agent 2: Opening Teacher** — short story frame + into it
-- **Agent 3: Meditation Guide** — body work (visualization, affirmations, settling)
-- **Agent 4: Integration Teacher** — closing with integration question
-
-**Step 4: Validation (~20-30 min)**
-- **Agent 5: Quality Gate** — 3-tier check (timing + voice + effectiveness)
-- Includes story cap validation
-
-**Step 5: Post-Pipeline (instant)**
-- Log story usage to `data/story_usage_log.json`
-- Update `usage_count` in `data/stories.json`
-- Assemble FINAL_SCRIPT.md
-
-**Deprecated:** Agent 1A (voice research) — replaced by story database + codified voice guidelines in prompts.
-
-### How to Run the Pipeline
-
-**See:** `research/timing/pipeline/workflow/ORCHESTRATION_GUIDE.md`
-
-**Quick start:**
-1. Choose parameters (Theme, Duration, Goal)
-2. Select story from `data/stories.json` (under 7% cap)
-3. Check playbook cache (`playbooks/{theme}.md`)
-4. Run Agents 2 + 3 + 4 (writing phase, parallel)
-5. Run Agent 5 (validation)
-6. If PASS → log story, assemble script, export to 11 Labs
-7. If FAIL → revise specific sections and re-validate
-
-**Expected time:** ~45-60 minutes per script (repeat themes)
-
-### Voice Markers (Quality Standards)
-
-Agent 5 scores these **8 objective markers** - script must hit 8/8 for PASS:
-
-1. **Opening Story (3-9 sentences, frames not teaches)**
-   - ✅ "Beginning of 2022, I'd been so focused on where I was going that I looked up from my desk and couldn't recognize where I was."
-   - ❌ "I want to share something I've been learning... Here's what happened... And here's what I'm learning from that..."
-   - Must have: specific details (time, place, numbers), no lesson wrapper
-
-2. **Both/And Perspective**
-   - ✅ "You can want more AND appreciate what you have. Both things can be true."
-   - ❌ "Abundance is good. Gratitude is also good." (not integrated)
-
-3. **Contractions Throughout (35+ total)**
-   - ✅ "You're" "don't" "let's" "it's" "you've"
-   - ❌ "You are" "do not" "let us" "it is" "you have"
-   - Even in slow body work: "You don't have to force anything. ~~"
-
-4. **Invitational Language (not commanding)**
-   - ✅ "If you can... soften that tension. ~~"
-   - ✅ "See if you notice... ~~"
-   - ✅ "You might feel... or maybe you don't. ~~"
-   - ❌ "Soften that tension." "Notice the feeling." "You will feel..."
-
-5. **Sentence Variation (burstiness)**
-   - Mix: 1-3 word fragments + 20+ word complex sentences
-   - ✅ "And here's the thing. ~~~ When we're constantly focused on what's missing... when we're always looking at the gap... we actually block ourselves from seeing what's already trying to reach us."
-   - ❌ All sentences 10-15 words (too uniform)
-   - **TTS Note:** Short fragments (1-3 words) are great for rhythm but should NOT be isolated between pause markers. Keep them attached to surrounding text. "Just... arrive." → "Just arrive."
-
-6. **Voice Markers Present**
-   - Em-dashes: "I was checking email—again—and I caught myself..."
-   - Sentence fragments: "Not as concepts. ~~ But as truth. ~~~"
-   - And/But starters: "And here's what I'm learning: ~~~"
-
-7. **Integration Question (meaning-making)**
-   - ✅ "What shifted for you in that practice?"
-   - ✅ "What are you noticing?"
-   - ❌ "How do you feel?" (too generic)
-   - ❌ "Did you visualize clearly?" (performance-based)
-
-8. **Fellow Practitioner Tone (not guru)**
-   - ✅ "I've been practicing this for a few months. Here's what I'm learning..."
-   - ✅ "I was skeptical at first—too woo-woo, too much sitting still."
-   - ❌ "I have mastered the ancient art of meditation"
-   - ❌ "Welcome, dear ones, to this sacred journey"
-
-### Filter Questions (Anti-Woo-Woo)
-
-**Agent 1B applies these 5 questions to EVERY expert meditation technique:**
-
-1. **Evidence-based or woo-woo?**
-   - ✅ Keep: Visualization (neuroscience-backed), gratitude practice (proven benefits)
-   - ❌ Filter: "Raise vibration to frequency of abundance", "5th dimension connection"
-
-2. **Accessible or gatekept?**
-   - ✅ Keep: "You can be skeptical AND find this helpful"
-   - ❌ Filter: "You must practice daily", "Advanced practitioners experience deeper states"
-
-3. **Does it have Both/And perspective?**
-   - ✅ Keep: "You can want more AND appreciate what you have"
-   - ❌ Filter: Single-perspective "just be grateful" toxic positivity
-
-4. **Is it meaning-centered?**
-   - ✅ Keep: Integration questions, "What shifted for you?"
-   - ❌ Filter: Pure technique without meaning-making
-
-5. **Does it sound like Dan?**
-   - ✅ Keep: Vulnerable admission, specific stories, conversational
-   - ❌ Filter: Guru authority, spiritual bypassing, commanding tone
-
-### Transformation Examples
-
-**What gets filtered OUT → What Dan would say:**
-
-| Expert Meditation Voice | Dan's Voice |
-|-------------------------|-------------|
-| ❌ "Raise your vibration to the frequency of abundance" | ✅ "Notice how abundance FEELS in your body - that calm, open, trusting state" |
-| ❌ "Connect with your higher self in the 5th dimension" | ✅ "Notice if you feel a sense of spaciousness opening up" |
-| ❌ "You must release all tension. You will feel abundance." | ✅ "If you're holding tension... you can soften it. Or not. Just notice." |
-| ❌ "Empty your mind completely." | ✅ "If your mind wanders, that's normal. Just notice and come back." |
-| ❌ "Welcome, dear ones, to this sacred journey" | ✅ "I want to share something I've been practicing." |
-
-### Timing Standards
-
-**Opening (scales with duration, 150 WPM):**
-
-| Duration | Opening | Words | Story Sentences |
-|----------|---------|-------|-----------------|
-| 5 min | ~45s | ~100-120 | 3-5 |
-| 10 min | ~60s | ~130-160 | 5-7 |
-| 20 min | ~75s | ~160-190 | 5-9 |
-| 30+ min | ~90s | ~190-230 | 5-9 |
-
-- Welcome: 10-15s (~25-35 words)
-- Story Frame: 20-30s (~50-80 words, 3-9 sentences)
-- Into It: 10-15s (~25-35 words)
-
-**Body Work (6 min, ~420 words at 70 WPM):**
-- Visualization/Practice: 3min (~210 words)
-- Affirmations: 2min (~140 words) - 8-12 total, present tense
-- Integration: 1min (~70 words)
-- Silence: 25-30% of total time
-
-**Closing (2 min, ~300 words at 150 WPM):**
-- Return to Awareness: 60s (~150 words)
-- Integration Question: 30s (~75 words)
-- Call to Action + Close: 30s (~75 words)
-
-**Pause Notation:**
-- `...` = 0.5-1 second pause
-- `~~` = 2 second pause
-- `~~~` = 3 second pause
-- `(pause 5s)` = explicit longer pause
-
-**Breath Cues:**
-- Every 15-20 seconds in body work
-- "Breathe in... ~~ breathe out... ~~"
-- "Take a breath. ~~"
-
-### One Voice, Three Speeds
-
-**Critical:** This is the SAME voice at different paces, not three different voices.
-
-- **Opening (150 WPM):** Dan teaching, conversational energy
-- **Body Work (70 WPM):** Dan guiding, slower pace BUT SAME VOICE MARKERS
-- **Closing (150 WPM):** Dan integrating, return to conversational
-
-**Maintain throughout:**
-- Contractions (even slow: "you're" not "you are")
-- Both/And in affirmations
-- Invitational language (never commanding)
-- Dan's specific patterns
-
-### Expected Learning Curve
-
-**First Script Per Theme (~60-90 min):**
-- Agent 1B runs to create cached playbook
-- Quality Gate may catch issues
-- Expect 1 revision round
-
-**Repeat Scripts (~45-60 min):**
-- Playbook cached, story selected from database
-- Most scripts pass Quality Gate first attempt
-- Story selection automatic (lowest usage under 7% cap)
-
-### Quick Reference
-
-| I want to... | Go to / Read... |
-|--------------|-----------------|
+| I want to... | Read |
+|--------------|------|
 | Run the pipeline | `research/timing/pipeline/workflow/ORCHESTRATION_GUIDE.md` |
-| See agent prompts | `research/timing/pipeline/agents/*.md` |
-| Check story database | `data/stories.json` + `data/story_usage_log.json` |
-| Check cached playbooks | `research/timing/pipeline/playbooks/*.md` |
-| Check timing patterns | `research/timing/TIMING_REPORT.md` |
-| Review competitor analysis | `research/timing/transcripts/*.md` |
-| See Dan's voice data | `ClientData/BrandVoice/TMM_Voice/L3_Database/voice_database.md` |
+| Know who the narrator is | `research/timing/pipeline/NARRATOR.md` |
+| See what the narrator may say about their life | `data/stories.json` |
+| See what the narrator may claim about why it works | `research/timing/pipeline/CLAIMS.md` |
+| Write a script | `research/timing/pipeline/agents/WRITER.md` |
+| Review a script | `research/timing/pipeline/agents/COLD_READ.md` |
+| Check a script | `tools/check_script.py` |
+| See the reference script | `scripts/drafts/261204_manifestation_5min_todays_win_v3.md` |
+| Write a title or description | `research/packaging/POSITIONING.md` |
+| Find Dan's original words | `ClientData/BrandVoice/TMM_Podcast_Voice/L1_DanSpeech/` |
+| See why v2 was retired | `.claude/sessions/261204.0018-copy-writing-audit.md` |
 
-### Troubleshooting Common Problems
+### The pipeline is working when
 
-**Problem: Opening feels like a lesson**
-- **Fix:** Remove "here's what I'm learning" wrapper. Story frames, doesn't teach.
-- **Rule:** 3-9 sentences for the story, then "let's try this." Done.
-- **Agent:** Agent 2 needs to revise opening
-
-**Problem: Opening story too long (10+ sentences)**
-- **Fix:** Cut to single beat. One moment. One image.
-- **Example:** Not full backstory - just "I looked up from my desk and couldn't recognize where I was"
-- **Agent:** Agent 2 needs to revise opening
-
-**Problem: Body work feels rushed**
-- **Fix:** Add more `~~~` (3-second pauses), reduce word count to ~400
-- **Rule:** More silence = better meditation
-- **Agent:** Agent 3 needs to add pauses
-
-**Problem: Doesn't sound like Dan (Quality Gate fails Tier 2)**
-- **Fix:** Check contractions (need 35+), add Both/And, include vulnerable admission
-- **Check:** Review agent prompts for Dan's documented patterns
-- **Agent:** Agent 2/3/4 depending on which section
-
-**Problem: Story over 7% cap**
-- **Fix:** Check `data/stories.json` for available stories
-- **Option:** Add new stories from Dan's content or use observation openings
-- **Cap recalculates:** `floor(max(planned_total, meditations_produced) * 0.07)`
-
-**Problem: Affirmations sound woo-woo**
-- **Fix:** Apply filter questions more rigorously
-- **Example:** "Raise vibration" → "Notice how abundance FEELS"
-- **Agent:** Agent 1B needs to filter better, Agent 3 needs to revise
-
-**Problem: Too commanding tone**
-- **Fix:** Change to invitational - "If you can... soften" not "Soften."
-- **Add:** Permission language - "Or not. Both are fine."
-- **Agent:** Agent 3 needs to revise body work
-
-**Problem: Generic meditation voice (could be anyone)**
-- **Fix:** This is CRITICAL failure - reread Teaching Voice Reference
-- **Check:** Specific story details? Contractions? Both/And? Vulnerable admission?
-- **Agent:** Multiple agents - Quality Gate provides specific feedback
-
-**Problem: Isolated short words get weird TTS inflection**
-- **Cause:** When a 1-3 word phrase is between two pause markers (e.g., "Just... arrive." or "Now ~~"), TTS generates it as a standalone utterance with forced sentence-level prosody
-- **Fix:** Never isolate words shorter than 4 words between pause markers. Keep short words attached to the phrase before them.
-- **Bad:** `"You don't have to fix anything. Just... arrive. ~~~"` (splits into "Just" then "arrive.")
-- **Good:** `"You don't have to fix anything. Just arrive. ~~~"` (one phrase, one natural pause)
-- **Bad:** `"Now... ~~ What's the one thing..."` (isolated "Now")
-- **Good:** `"Now, what's the one thing..."` (keep "Now" attached)
-- **Rule:** If you need a breath after a short word, use a comma instead of `...` or `~~`. Let punctuation create the micro-pause, not an explicit pause marker.
-- **Agent:** Agent 3 needs to revise body work
-
-### Success Metrics
-
-**Pipeline is working when:**
-- ✅ Quality Gate passes first attempt
-- ✅ Scripts sound unmistakably like Dan (not "any meditation teacher")
-- ✅ Meditation content follows proven patterns and feels effective
-- ✅ Production time is ~45-60 minutes per script
-- ✅ Revisions are minor tweaks, not rewrites
-- ✅ Dan would actually say these words
-- ✅ No story exceeds 7% usage across the library
-
-### Voice Generation (Post-Pipeline)
-
-**After Quality Gate PASS:**
-1. Export FINAL_SCRIPT.md as plain text
-2. Remove pause markers for audio: delete `...`, `~~`, `~~~`
-3. Keep punctuation (creates natural pauses)
-4. Upload to 11 Labs with Dan's cloned voice
-5. Generate audio:
-   - Opening/Closing: Normal speed
-   - Body work: 70% speed (slower)
-6. Add background music (optional)
-7. Normalize audio levels
-8. Export for video creation
+- Dan listens to a script and would put it on his channel without changing a line.
+- A listener who plays three videos does not hear the same script three times.
+- Nothing in any script could be traced to a real person, and nothing in it is made up.
+- A note Dan gives once does not need giving again, because it went into `NARRATOR.md`, `WRITER.md` or the checker.
 
 ---
 

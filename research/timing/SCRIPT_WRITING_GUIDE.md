@@ -1,5 +1,7 @@
 # Meditation Script Writing Guide
 
+> **Superseded on 2026-12-04.** This guide belongs to the v2 pipeline, which wrote first-person "Dan" scripts against marker checklists. The narrator is now an anonymized persona and scripts are written from `research/timing/pipeline/workflow/ORCHESTRATION_GUIDE.md`. Kept for history; do not follow it for new scripts.
+
 **How to write meditation scripts that combine precise timing, authentic voice, and proven effectiveness.**
 
 ---

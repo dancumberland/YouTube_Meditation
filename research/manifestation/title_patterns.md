@@ -1,5 +1,7 @@
 # Manifestation Meditation Title Patterns Analysis
 
+> **Read with care (note added 2026-12-04).** These formulas were not checked against data, and several ("Works Instantly," "Attract Money Fast") contradict the channel's position. Use this file for search terms only. Title rules are in `research/packaging/POSITIONING.md`.
+
 **Research Date**: January 25, 2026
 **Sample analyzed**: Top 50+ manifestation meditation videos
 **Focus**: Title formulas, keywords, length optimization, CTR patterns
