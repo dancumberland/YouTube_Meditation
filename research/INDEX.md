@@ -324,41 +324,21 @@
 
 **Last Updated**: January 25, 2026
 
-## Pipeline: Dan-As-Teacher (Option 11)
+## Script pipeline (v3, 2026-12-04)
 
 **Location:** `research/timing/pipeline/`
 
-**Purpose:** 5-agent pipeline for creating meditation scripts that sound like Dan teaching (not generic AI meditation)
+**Purpose:** Scripts spoken by an anonymized persona derived from Dan's content: one writer, real source passages, a mechanical checker, an independent cold read, then Dan's ear.
 
-**Key Innovation:** Dan-As-Student model - "What would Dan teach if he practiced meditation for 6 months as a fellow practitioner?"
+- **How to run:** `research/timing/pipeline/workflow/ORCHESTRATION_GUIDE.md`
+- **Narrator:** `research/timing/pipeline/NARRATOR.md`
+- **Canon:** `data/stories.json`
+- **Claims ledger:** `research/timing/pipeline/CLAIMS.md`
+- **Prompts:** `research/timing/pipeline/agents/WRITER.md`, `COLD_READ.md`
+- **Checker:** `tools/check_script.py`
+- **Packaging:** `research/packaging/POSITIONING.md`
 
-### Quick Links
-
-- **Architecture:** `research/timing/pipeline/DAN_TEACHER_PIPELINE.md`
-- **Agent Prompts:** `research/timing/pipeline/agents/` (6 prompt files)
-- **How to Run:** `research/timing/pipeline/workflow/ORCHESTRATION_GUIDE.md`
-
-### The 5 Agents
-
-1. **Agent 1A:** Dan's Teaching Voice Researcher - Extracts Dan's actual teaching patterns
-2. **Agent 1B:** Meditation Practice Researcher - Filters expert content through Dan's values
-3. **Agent 2:** Opening Teacher - Writes 2-min opening in Dan's teaching voice
-4. **Agent 3:** Meditation Guide - Writes 6-min body work (expert techniques + Dan's voice)
-5. **Agent 4:** Integration Teacher - Writes 2-min closing with meaning-making
-6. **Agent 5:** Quality Gate - 3-tier validation (timing + voice + effectiveness)
-
-### Expected Timeline
-
-- **First script:** 2-3 hours (agents learning)
-- **Tenth script:** 30-45 minutes (muscle memory built)
-
-### Status
-
-- Pipeline documentation complete
-- Ready for first production test
-- Voice generation setup pending (11 Labs)
-
-**Session log:** `.claude/sessions/20260125_option11_pipeline.md`
+The January 2026 "Dan-As-Teacher" pipeline (five agents, eight voice markers) is retired. Its files are in `research/timing/pipeline/archive_v2/`, and the reasons are in `.claude/sessions/261204.0018-copy-writing-audit.md`.
 
 ---
 

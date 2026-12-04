@@ -8,6 +8,8 @@ __pycache__/
 # Generated content
 audio/voice/
 audio/background/
+audio/**/*.mp3
+audio/**/*.wav
 video/
 cover_images/
 

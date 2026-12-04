@@ -1,0 +1,122 @@
+[
+ {
+  "model": "eleven_multilingual_v2",
+  "phrase": "Welcome.",
+  "alone_s": 1.49,
+  "alone_heard": "Welcome.",
+  "alone_pitch": {
+   "median_hz": 166,
+   "range_semitones": 20.3
+  },
+  "sentence_pitch": {
+   "median_hz": 195,
+   "range_semitones": 10.6
+  },
+  "joined_s": 4.27
+ },
+ {
+  "model": "eleven_multilingual_v2",
+  "phrase": "You still chose.",
+  "alone_s": 1.39,
+  "alone_heard": "You still chose.",
+  "alone_pitch": {
+   "median_hz": 160,
+   "range_semitones": 4.1
+  },
+  "sentence_pitch": {
+   "median_hz": 170,
+   "range_semitones": 9.2
+  },
+  "joined_s": 4.55
+ },
+ {
+  "model": "eleven_multilingual_v2",
+  "phrase": "Pick one.",
+  "alone_s": 1.39,
+  "alone_heard": "Pick one.",
+  "alone_pitch": {
+   "median_hz": 160,
+   "range_semitones": 16.8
+  },
+  "sentence_pitch": {
+   "median_hz": 178,
+   "range_semitones": 5.0
+  },
+  "joined_s": 9.61
+ },
+ {
+  "model": "eleven_multilingual_v2",
+  "phrase": "Just arrive.",
+  "alone_s": 1.35,
+  "alone_heard": "just arrive.",
+  "alone_pitch": {
+   "median_hz": 157,
+   "range_semitones": 3.5
+  },
+  "sentence_pitch": {
+   "median_hz": 154,
+   "range_semitones": 4.1
+  },
+  "joined_s": 3.39
+ },
+ {
+  "model": "eleven_v4",
+  "phrase": "Welcome.",
+  "alone_s": 1.12,
+  "alone_heard": "Welcome.",
+  "alone_pitch": {
+   "median_hz": 170,
+   "range_semitones": 4.9
+  },
+  "sentence_pitch": {
+   "median_hz": 184,
+   "range_semitones": 9.6
+  },
+  "joined_s": 5.12
+ },
+ {
+  "model": "eleven_v4",
+  "phrase": "You still chose.",
+  "alone_s": 2.32,
+  "alone_heard": "You still chose.",
+  "alone_pitch": {
+   "median_hz": 195,
+   "range_semitones": 4.5
+  },
+  "sentence_pitch": {
+   "median_hz": 188,
+   "range_semitones": 7.5
+  },
+  "joined_s": 5.44
+ },
+ {
+  "model": "eleven_v4",
+  "phrase": "Pick one.",
+  "alone_s": 1.12,
+  "alone_heard": "Pick one.",
+  "alone_pitch": {
+   "median_hz": 186,
+   "range_semitones": 27.3
+  },
+  "sentence_pitch": {
+   "median_hz": 184,
+   "range_semitones": 7.7
+  },
+  "joined_s": 9.2
+ },
+ {
+  "model": "eleven_v4",
+  "phrase": "Just arrive.",
+  "alone_s": 2.24,
+  "alone_heard": "Just arrive.",
+  "alone_pitch": {
+   "median_hz": 179,
+   "range_semitones": 3.8
+  },
+  "sentence_pitch": {
+   "median_hz": 195,
+   "range_semitones": 7.0
+  },
+  "joined_s": 4.64
+ }
+]

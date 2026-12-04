@@ -1,166 +1,492 @@
 {
   "config": {
+    "schema_version": 3,
     "planned_total": 200,
     "max_usage_pct": 7,
     "cap_mode": "dynamic",
-    "note": "Cap recalculates as library grows. max_allowed = floor(max(planned_total, meditations_produced) * max_usage_pct / 100). Minimum 1."
+    "note": "This is the narrator's canon (see research/timing/pipeline/NARRATOR.md). source.excerpt is what Dan said, with transcription stutters trimmed. persona_passage is the anonymized version scripts work from. Cap: max_allowed = floor(max(planned_total, meditations_produced) * max_usage_pct / 100), minimum 1."
+  },
+  "identifiers": {
+    "note": "Patterns tools/check_script.py treats as anonymization leaks (case-insensitive regex).",
+    "block": [
+      "\\bDan\\b",
+      "Cumberland",
+      "Meaning Movement",
+      "Trust ?Scout",
+      "Video ?Snap",
+      "Calling Course",
+      "Seattle",
+      "Ethan Stowell",
+      "\\bMuse\\b",
+      "\\bRaj\\b",
+      "youth pastor",
+      "\\bpastor\\b",
+      "\\bministry\\b",
+      "\\bchurch\\b",
+      "\\bGod\\b",
+      "\\btheolog",
+      "three kids",
+      "\\b800\\b",
+      "square f(oo|ee)t",
+      "seven, four",
+      "\\bmy (wife|husband|son|daughter|brother|sister)\\b",
+      "\\bas a (dad|father|mom|mother)\\b",
+      "\\b(19|20)\\d\\d\\b",
+      "aerospace",
+      "accountant",
+      "\\bSaaS\\b",
+      "software company",
+      "pizza"
+    ],
+    "warn": [
+      "\\blast (monday|tuesday|wednesday|thursday|friday|saturday|sunday|week|night|month|year)\\b",
+      "\\b\\d{1,2}(:\\d\\d)? ?(am|pm)\\b",
+      "\\b(a few|a couple of|several) (weeks|months) ago\\b"
+    ]
   },
   "stories": [
     {
-      "id": "youth-pastor-crisis",
-      "name": "The Youth Pastor Crisis",
-      "tier": 1,
-      "source": "02_Core_Stories.md - Story #1",
-      "themes": ["calling", "authenticity", "external-voices", "identity", "purpose"],
-      "key_beat": "Coach asked 'Who told you that you needed to be a youth pastor?' -- realized his youth pastor's voice wasn't God's voice",
-      "specific_details": ["early 20s", "5 years in role", "small retreat with 4 people", "coach's question"],
-      "best_for": ["finding calling", "external voices", "authenticity", "identity crisis"],
-      "avoid_for": ["sleep", "quick relaxation"],
-      "usage_count": 0
-    },
-    {
-      "id": "2022-burnout-looking-up",
-      "name": "The 2022 Burnout Wake-Up Call",
-      "tier": 1,
-      "source": "02_Core_Stories.md - Story #2",
-      "themes": ["manifestation", "gratitude", "burnout", "work-life-balance", "presence"],
-      "key_beat": "Looked up from desk, couldn't recognize the terrain -- had been so focused on destination he missed what was right in front of him",
-      "specific_details": ["beginning of 2022", "grandmother passed", "accountant battling cancer", "business partner moved on", "marketing effort collapsed"],
-      "best_for": ["manifestation", "gratitude", "presence", "work-life balance", "burnout"],
+      "id": "family-time",
+      "kind": "story",
+      "themes": [
+        "presence",
+        "priorities",
+        "time",
+        "work"
+      ],
+      "best_for": [
+        "manifestation",
+        "gratitude",
+        "presence",
+        "priorities"
+      ],
       "avoid_for": [],
-      "usage_count": 1
+      "source": {
+        "file": "ClientData/BrandVoice/TMM_Podcast_Voice/L1_DanSpeech/Inspiring Stories - Video Snap and Dan Cumberland_dan.md",
+        "excerpt": "that's something I think about a lot is every minute that I'm giving to the business is time away from my family. And I have three kids, they're seven, four and two at this time. And their childhood only happens once. It's happening right now. And if I'm not present for it, then I better be doing something that I love... if I'm going to give that time to something besides them, it better be something that I love"
+      },
+      "persona_passage": "I have kids. And something I think about a lot is that every minute I give to work is time away from them. Their childhood only happens once. It's happening right now. So if I'm going to give that time to something besides them, it had better be something I love.",
+      "removed": [
+        "number of kids",
+        "ages",
+        "home size",
+        "city",
+        "'the business'"
+      ],
+      "usage_count": 1,
+      "notes": "Was 'family-life'. Used in Today's Win v3."
     },
     {
-      "id": "family-background",
-      "name": "The Family Background Story",
-      "tier": 1,
-      "source": "02_Core_Stories.md - Story #3",
-      "themes": ["permission", "identity", "external-voices", "creativity"],
-      "key_beat": "Creative kid in left-brain family -- brother knew at 12, Dan had no model for creative entrepreneurship",
-      "specific_details": ["dad: aerospace engineer 20+ years", "mom: accountant", "brother: developer since age 12", "Dan: music, photography"],
-      "best_for": ["permission", "identity", "external voices", "creativity"],
-      "avoid_for": ["sleep", "quick relaxation"],
-      "usage_count": 0
-    },
-    {
-      "id": "calling-course-journey",
-      "name": "The Calling Course Journey",
-      "tier": 2,
-      "source": "02_Core_Stories.md - Story #4",
-      "themes": ["persistence", "failure", "letting-go", "entrepreneurship"],
-      "key_beat": "7-year product that never converted well -- launched between hospital stay and son being born, finally sunsetted it",
-      "specific_details": ["hospital for almost a month", "first child born", "7 years trying", "friend Raj said 'you might be burnt out'"],
-      "best_for": ["letting go", "persistence vs quitting", "failure", "entrepreneurship"],
-      "avoid_for": ["sleep", "quick relaxation"],
-      "usage_count": 0
-    },
-    {
-      "id": "conference-cry",
-      "name": "The Conference Cry Story",
-      "tier": 2,
-      "source": "02_Core_Stories.md - Story #5",
-      "themes": ["authenticity", "vulnerability", "masculinity", "courage"],
-      "key_beat": "Rewrote conference talk the night before to be authentic, got emotional on stage -- next speaker mocked crying",
-      "specific_details": ["affiliate marketing conference", "wife pregnant", "friend said 'needs more Dan'", "stayed up late rewriting"],
-      "best_for": ["authenticity", "vulnerability", "courage", "showing up"],
-      "avoid_for": ["sleep"],
-      "usage_count": 0
-    },
-    {
-      "id": "grad-school-mirror",
-      "name": "The Grad School Friend's Mirror",
-      "tier": 2,
-      "source": "02_Core_Stories.md - Story #6",
-      "themes": ["self-discovery", "external-perspective", "calling", "purpose"],
-      "key_beat": "Friend over coffee said 'you're doing this differently than I am' -- helped Dan see his calling to help others find their path",
-      "specific_details": ["interdisciplinary grad program", "psychology + theology + formation", "coffee conversation"],
-      "best_for": ["self-discovery", "purpose", "external perspective"],
-      "avoid_for": ["sleep", "quick relaxation"],
-      "usage_count": 0
-    },
-    {
-      "id": "partnership-journey",
-      "name": "The Partnership Journey",
-      "tier": 3,
-      "source": "02_Core_Stories.md - Story #7",
-      "themes": ["relationships", "trust", "generosity", "collaboration"],
-      "key_beat": "All good things in life come through relationships and partnerships -- give first, trust builds, opportunity follows",
-      "specific_details": ["SEO agency mentorship", "software company from friend", "Trust Scout from former client", "monthly calls with Andrew"],
-      "best_for": ["gratitude", "relationships", "trust", "generosity"],
+      "id": "looked-up-from-desk",
+      "kind": "story",
+      "themes": [
+        "presence",
+        "burnout",
+        "direction",
+        "work"
+      ],
+      "best_for": [
+        "manifestation",
+        "gratitude",
+        "presence",
+        "burnout",
+        "sleep"
+      ],
       "avoid_for": [],
-      "usage_count": 0
+      "source": {
+        "file": "ClientData/BrandVoice/TMM_Podcast_Voice/L1_DanSpeech/Inspiring Stories - Video Snap and Dan Cumberland_dan.md",
+        "excerpt": "I'd been just really hustling, really hard to push all these things forward. And it felt like everything just fell apart. And I kind of felt like I had this feeling of kind of looking up, right? Like I'm at my desk, just working and I look up and look out the window and couldn't really recognize the terrain I was in. It was like, as if I'd been on this road, just charging straight ahead and had lost track of where I was going... so often we sacrifice our short term, like our day in, day out life to a life that we don't love in order to get to some destination"
+      },
+      "persona_passage": "There was a stretch when a lot fell apart at the same time. I'd been hustling so hard to push everything forward. And I remember looking up from my desk, looking out the window, and not really recognizing the terrain I was in. Like I'd been on a road, charging straight ahead, and had lost track of where I was going.",
+      "removed": [
+        "year",
+        "who died",
+        "business partner",
+        "company and product names",
+        "marketing plan"
+      ],
+      "usage_count": 0,
+      "notes": "Was '2022-burnout-looking-up'. The line that follows it in the source is also usable: 'so often we sacrifice our day in, day out life to get to some destination that may never come.'"
     },
     {
-      "id": "restaurant-years",
-      "name": "The Restaurant Years",
-      "tier": 3,
-      "source": "02_Core_Stories.md - Story #8",
-      "themes": ["resilience", "presence", "meaning-in-work", "flow"],
-      "key_beat": "3 years in high-end pizza joint during grad school -- peak dinner rush taught resilience and finding flow under pressure",
-      "specific_details": ["Ethan Stowell restaurant", "Seattle", "3 years", "Friday night dinner rush"],
-      "best_for": ["presence", "resilience", "meaning in work", "flow"],
+      "id": "who-told-you",
+      "kind": "story",
+      "themes": [
+        "external-voices",
+        "identity",
+        "authenticity",
+        "permission"
+      ],
+      "best_for": [
+        "manifestation",
+        "self-trust",
+        "intention",
+        "identity"
+      ],
+      "avoid_for": [
+        "sleep"
+      ],
+      "source": {
+        "file": "ClientData/BrandVoice/TMM_Podcast_Voice/L1_DanSpeech/People in Transitions - 58. Dan Cumberland - an entrepreneur, a catalyst, and a people connector_dan.md",
+        "excerpt": "I was giving it my gosh darn best effort and it really wasn't working... I took my turn, presented where I've been, things that have happened, the good things, bad things, all of it... And immediately the first question that the coach in the room asked is, Dan, who told you that you needed to be a youth pastor. Immediately felt like my blood kind of start to boil inside of me because I'm like, no one told me that I needed to do this."
+      },
+      "persona_passage": "Years ago I was in work I was sure I was meant for. I was giving it my best effort and it really wasn't working. At a small retreat I told the whole story, the good and the bad, and the first thing the coach in the room asked was: who told you that you needed to be doing this? I felt my blood start to boil. No one told me. It took me a long time to see that someone had, without ever saying it out loud.",
+      "removed": [
+        "the job (youth pastor)",
+        "religion",
+        "years in the role",
+        "Dan's name in the quote",
+        "who the someone was"
+      ],
+      "usage_count": 0,
+      "notes": "Was 'youth-pastor-crisis'. The most identifying story in the source material; keep the job unnamed."
+    },
+    {
+      "id": "didnt-fit-the-frameworks",
+      "kind": "story",
+      "themes": [
+        "permission",
+        "identity",
+        "creativity"
+      ],
+      "best_for": [
+        "self-trust",
+        "permission",
+        "identity"
+      ],
+      "avoid_for": [
+        "sleep"
+      ],
+      "source": {
+        "file": "ClientData/BrandVoice/TMM_Podcast_Voice/L1_DanSpeech/Happen to Your Career - The 4 Keys to a Meaningful Career_dan.md",
+        "excerpt": "My father was an electronic engineer. My mother was an accountant. My brother is a computer programmer, and he knew from the time he was 12... I was really interested in music... If you asked me what I wanted to do, I would tell you I wanted to be a rock star. My family, I think they just didn't really, I just didn't fit into the frameworks of work and career."
+      },
+      "persona_passage": "I grew up around people whose work made sense. One of them knew as a kid exactly what they wanted to do, and then did it, in a straight line. If you'd asked me, I would have told you I wanted to be a rock star. I just didn't fit the frameworks for work that I'd been handed.",
+      "removed": [
+        "family members' professions",
+        "brother",
+        "age 12"
+      ],
+      "usage_count": 0,
+      "notes": "Was 'family-background'."
+    },
+    {
+      "id": "launched-anyway",
+      "kind": "story",
+      "themes": [
+        "persistence",
+        "letting-go",
+        "expectations"
+      ],
+      "best_for": [
+        "letting go",
+        "disappointment",
+        "gratitude"
+      ],
+      "avoid_for": [
+        "sleep"
+      ],
+      "source": {
+        "file": "ClientData/BrandVoice/TMM_Podcast_Voice/L1_DanSpeech/Selling the Couch - 330 How To Not Let Work Become Your Identity (Dan Cumberland)_dan.md",
+        "excerpt": "I've been building up to launch this course. I got sick, was in the hospital for almost a month, got out of the hospital, was out of the hospital for about two weeks. And then our first child was born... I launched the calling course between that hospital stay and my son being born... the launch, it did okay. But it didn't, you know, I didn't meet my expectations."
+      },
+      "persona_passage": "I once spent months building something, and right before it was supposed to go out I got sick enough to land in the hospital. I launched it anyway, in the gap between getting out and a baby arriving. It did okay. It didn't meet my expectations.",
+      "removed": [
+        "product name",
+        "length of hospital stay",
+        "son",
+        "how many years it ran"
+      ],
+      "usage_count": 0,
+      "notes": "Was 'calling-course-journey'. Use with care: it is a heavy story for a short meditation."
+    },
+    {
+      "id": "more-of-you-in-it",
+      "kind": "story",
+      "themes": [
+        "authenticity",
+        "vulnerability",
+        "courage"
+      ],
+      "best_for": [
+        "self-trust",
+        "showing up",
+        "courage"
+      ],
+      "avoid_for": [
+        "sleep"
+      ],
+      "source": {
+        "file": "ClientData/BrandVoice/TMM_Podcast_Voice/L1_DanSpeech/Selling the Couch - 330 How To Not Let Work Become Your Identity (Dan Cumberland)_dan.md",
+        "excerpt": "a friend of mine, the night before my talk, I was kind of running through what I was going to talk about. And he's like, this doesn't feel like you, I think you need more Dan in this. And so then I redid the whole thing and really just centered it on my story... I got up in front of this room of business leaders and shared, just really shared from my heart... I got all weepy about it, which is common for me. But it moved people."
+      },
+      "persona_passage": "I was about to give a talk, all about the wins. The night before, a friend heard me run through it and said, this doesn't feel like you. I think it needs more of you in it. So I redid the whole thing and told the real story. I got choked up in front of a room full of people, which is common for me. But it moved people.",
+      "removed": [
+        "Dan's name in the quote",
+        "conference type",
+        "software company",
+        "pregnancy",
+        "the next speaker's remark"
+      ],
+      "usage_count": 0,
+      "notes": "Was 'conference-cry'."
+    },
+    {
+      "id": "doing-it-differently",
+      "kind": "story",
+      "themes": [
+        "self-discovery",
+        "outside-perspective",
+        "purpose"
+      ],
+      "best_for": [
+        "self-trust",
+        "purpose",
+        "gratitude"
+      ],
+      "avoid_for": [
+        "sleep"
+      ],
+      "source": {
+        "file": "ClientData/BrandVoice/TMM_Podcast_Voice/L1_DanSpeech/Passion on Purpose - Pursuing a deeper meaning in work with Dan Cumberland, founder of the Meaning Movement_dan.md",
+        "excerpt": "over coffee one day he was like it's just different the way that you go about this and the way I go about this... I'm just trying to answer these questions myself but you're doing this differently than I am and that was like a really helpful reflection back to me"
+      },
+      "persona_passage": "A friend said something to me over coffee once. We'd both been wrestling with the same big questions, and he said, you're doing this differently than I am. I'm just trying to answer these for myself. It was a really helpful thing to have reflected back to me. I couldn't have seen it on my own.",
+      "removed": [
+        "grad school",
+        "field of study",
+        "the project name"
+      ],
+      "usage_count": 0,
+      "notes": "Was 'grad-school-mirror'. The last sentence paraphrases Dan's 'really helpful reflection back to me'."
+    },
+    {
+      "id": "through-people",
+      "kind": "observation",
+      "themes": [
+        "relationships",
+        "gratitude",
+        "trust"
+      ],
+      "best_for": [
+        "gratitude",
+        "relationships"
+      ],
       "avoid_for": [],
-      "usage_count": 0
+      "source": {
+        "file": "ClientData/BrandVoice/TMM_Podcast_Voice/L1_DanSpeech/Amplify Your Authority - Finding Fulfillment in Helping Others through Business and Meaningful Work_dan.md",
+        "excerpt": "A lot of it, honestly, has come through people. I find that all the good things in life, all the good things in my life come through relationships and come through partnerships."
+      },
+      "persona_passage": "When I look back, a lot of it, honestly, has come through people. All the good things in my life have come through relationships.",
+      "removed": [
+        "names of partners and companies"
+      ],
+      "usage_count": 0,
+      "notes": "Was 'partnership-journey'."
     },
     {
-      "id": "family-life",
-      "name": "Family Life References",
-      "tier": 3,
-      "source": "02_Core_Stories.md - Story #9",
-      "themes": ["presence", "priorities", "gratitude", "time"],
-      "key_beat": "Three kids, 800 sq ft home -- every minute working is time away from them, their childhood only happens once",
-      "specific_details": ["three kids ages 7/4/2", "800 sq ft home", "Seattle 12 years", "wife: photography partner"],
-      "best_for": ["gratitude", "presence", "priorities", "time"],
+      "id": "dinner-rush",
+      "kind": "story",
+      "themes": [
+        "presence",
+        "flow",
+        "pressure",
+        "work"
+      ],
+      "best_for": [
+        "presence",
+        "calm under pressure",
+        "focus"
+      ],
       "avoid_for": [],
-      "usage_count": 1
+      "source": {
+        "file": "ClientData/BrandVoice/TMM_Podcast_Voice/L1_DanSpeech/Serve Conscious - Work Hard...At Finding Meaningful Work - Interview w Dan Cumberland Ep. 25_dan.md",
+        "excerpt": "I spent three or so years in a high-end pizza joint. And it was just a phenomenal learning environment for me... at the peak dinner rush it is like you just have to be on it. And at its best you kind of get into this groove and at its worst it's like chaos and everything is falling apart."
+      },
+      "persona_passage": "I spent a few years waiting tables. At the peak of the dinner rush you just have to be on it. At its best you get into a groove. At its worst it's chaos and everything is falling apart.",
+      "removed": [
+        "restaurant and owner",
+        "city",
+        "type of food",
+        "that it was during school"
+      ],
+      "usage_count": 0,
+      "notes": "Was 'restaurant-years'."
     },
     {
-      "id": "client-manufacturing-manager",
-      "name": "The Manufacturing Manager",
-      "tier": "client",
-      "source": "02_Core_Stories.md - Client Stories",
-      "themes": ["calling", "meaning-in-work", "mentoring"],
-      "key_beat": "Discovered mentoring was his core calling -- spent 2 mornings/week with young warehouse workers, transformed how he felt about work",
-      "specific_details": ["custom packaging company", "higher up", "2 mornings per week", "young warehouse workers"],
-      "best_for": ["meaning in work", "calling", "purpose"],
-      "avoid_for": ["sleep"],
-      "usage_count": 0
+      "id": "warehouse-mornings",
+      "kind": "story-about-someone-else",
+      "themes": [
+        "meaning-in-work",
+        "mentoring",
+        "agency"
+      ],
+      "best_for": [
+        "purpose",
+        "gratitude",
+        "intention"
+      ],
+      "avoid_for": [
+        "sleep"
+      ],
+      "source": {
+        "file": "ClientData/BrandVoice/TMM_Podcast_Voice/L1_DanSpeech/It's Never About Money - Finding Meaning in Work [Dan Cumberland]_dan.md",
+        "excerpt": "he would go down to the warehouse two mornings a week and just hang out for 30, 45 minutes with the young guys that were working there and just invest in them, be a mentor... And it totally changed how he felt about his work, because all of a sudden it's not like, okay, I'm just doing this job to pay the bills."
+      },
+      "persona_passage": "Someone I worked with was sure he needed a whole new career. What actually made him feel alive was mentoring. So a couple of mornings a week he started going down to the warehouse and spending half an hour with the young guys working there. It totally changed how he felt about his work.",
+      "removed": [
+        "industry",
+        "his seniority"
+      ],
+      "usage_count": 0,
+      "notes": "Was 'client-manufacturing-manager'. Tell it as someone the narrator worked with."
     },
     {
-      "id": "client-delivery-nurse",
-      "name": "The Delivery Nurse",
-      "tier": "client",
-      "source": "02_Core_Stories.md - Client Stories",
-      "themes": ["loss", "identity", "resilience", "adaptation"],
-      "key_beat": "Hand surgery went wrong, couldn't deliver babies anymore -- had to zoom out to find new expressions of her calling",
-      "specific_details": ["hand injury", "surgery didn't go well", "devastating loss of identity"],
-      "best_for": ["resilience", "adaptation", "identity", "letting go"],
+      "id": "the-nurse",
+      "kind": "story-about-someone-else",
+      "themes": [
+        "loss",
+        "identity",
+        "adaptation"
+      ],
+      "best_for": [
+        "letting go",
+        "resilience"
+      ],
+      "avoid_for": [
+        "sleep"
+      ],
+      "source": {
+        "file": "ClientData/BrandVoice/TMM_Podcast_Voice/L1_DanSpeech/Superhero Lifestyle Show - 78 Finding Your Calling with Dan Cumberland_dan.md",
+        "excerpt": "I worked with this woman who was a nurse, delivery nurse, and then she had something go wrong with her hands, had a surgery that didn't go well. So she couldn't help, you know, deliver babies anymore. And it was just so devastating for her because she's like, that was my calling."
+      },
+      "persona_passage": "I worked with a woman who was a delivery nurse. Something went wrong with her hands, a surgery didn't go well, and she couldn't help deliver babies anymore. It was devastating for her. She said, that was my calling.",
+      "removed": [],
+      "usage_count": 0,
+      "notes": "Was 'client-delivery-nurse'. Already told publicly without a name."
+    },
+    {
+      "id": "mopped-twice",
+      "kind": "story-heard",
+      "themes": [
+        "meaning-in-work",
+        "service",
+        "care"
+      ],
+      "best_for": [
+        "gratitude",
+        "purpose",
+        "compassion"
+      ],
       "avoid_for": [],
-      "usage_count": 0
+      "source": {
+        "file": "ClientData/BrandVoice/TMM_Podcast_Voice/L1_DanSpeech/Business Misfit - Passion Versus Payoff Striking a Balance in Pursuit of Meaningful Work with 3X SaaS Founder Dan Cumb_dan.md",
+        "excerpt": "I remember hearing this story of, it was a janitor that worked at a hospital who mopped this room of a patient who was in a coma... the patient's family member came back and asked him to mop that room, which he had just done... why'd you do it again? And he said, because she asked me to, and I wanted to give that to her."
+      },
+      "persona_passage": "I remember hearing a story about a janitor at a hospital. He'd just mopped the room of a patient in a coma when a family member came back and asked him to mop it. So he did it again. Someone asked him why, and he said, because she asked me to, and I wanted to give that to her.",
+      "removed": [],
+      "usage_count": 0,
+      "notes": "Was 'client-janitor' and wrongly filed as a client story. Dan says he heard it. Always tell it as something heard, never as the narrator's own client."
     },
     {
-      "id": "client-dentists",
-      "name": "The Dentists",
-      "tier": "client",
-      "source": "02_Core_Stories.md - Client Stories",
-      "themes": ["trapped", "golden-handcuffs", "change"],
-      "key_beat": "Hundreds of thousands in education debt, handcuffed to a business they can't stand",
-      "specific_details": ["hundreds of thousands of dollars in education", "can't stand their business"],
-      "best_for": ["change", "trapped feeling", "letting go"],
-      "avoid_for": ["sleep", "gratitude"],
-      "usage_count": 0
+      "id": "morning-sit",
+      "kind": "practice",
+      "themes": [
+        "meditation",
+        "morning",
+        "orientation"
+      ],
+      "best_for": [
+        "manifestation",
+        "intention",
+        "morning"
+      ],
+      "avoid_for": [
+        "sleep"
+      ],
+      "source": {
+        "file": "ClientData/BrandVoice/TMM_Podcast_Voice/L1_DanSpeech/Serve Conscious - Work Hard...At Finding Meaningful Work - Interview w Dan Cumberland Ep. 25_dan.md",
+        "excerpt": "every day, I shouldn't say every day, but almost every day I spend some time, get up really early, spend some time meditating... meditating and then reading, do a little bit of journaling. That's kind of how I spend my morning before I jump into my work. It's just a good way for me to kind of orient myself to my day and who I am and where I am and the things that are occupying space in my mind"
+      },
+      "persona_passage": "Most mornings, I shouldn't say every morning, I get up early and sit for a while. Then I read, and write a little, before I jump into work. It's a good way for me to get oriented to my day, and who I am and where I am, and the things that are taking up space in my mind.",
+      "removed": [
+        "the headband brand",
+        "yoga",
+        "church and prayer"
+      ],
+      "usage_count": 0,
+      "notes": "New in v3. This is the narrator's real relationship to meditation: a practitioner, not a teacher."
     },
     {
-      "id": "client-janitor",
-      "name": "The Janitor Who Mopped Twice",
-      "tier": "client",
-      "source": "02_Core_Stories.md - Client Stories",
-      "themes": ["meaning-in-work", "service", "compassion", "purpose"],
-      "key_beat": "Mopped comatose patient's room again when family asked -- 'because she asked me to, and I wanted to give that to her'",
-      "specific_details": ["hospital", "comatose patient", "family member's request", "room already clean"],
-      "best_for": ["meaning in work", "service", "gratitude", "compassion"],
+      "id": "course-correct",
+      "kind": "observation",
+      "themes": [
+        "direction",
+        "pace",
+        "presence"
+      ],
+      "best_for": [
+        "manifestation",
+        "intention",
+        "gratitude"
+      ],
       "avoid_for": [],
-      "usage_count": 0
+      "source": {
+        "file": "ClientData/BrandVoice/TMM_Podcast_Voice/L1_DanSpeech/We've Got a Problem - Confessions of a Serial Entrepreneur wDan Cumberland_dan.md",
+        "excerpt": "I don't want to be in that spot again, and I want to help other people... course correct early and often so that we don't end up sacrificing our lives to a future that we may never get to."
+      },
+      "persona_passage": "I want us to course correct early and often, so that we don't end up sacrificing our lives to a future we may never get to.",
+      "removed": [],
+      "usage_count": 0,
+      "notes": "New in v3."
+    },
+    {
+      "id": "mini-experiment",
+      "kind": "observation",
+      "themes": [
+        "experiment",
+        "process",
+        "agency"
+      ],
+      "best_for": [
+        "manifestation",
+        "intention",
+        "self-trust"
+      ],
+      "avoid_for": [],
+      "source": {
+        "file": "ClientData/BrandVoice/TMM_Podcast_Voice/L1_DanSpeech/People in Transitions - 58. Dan Cumberland - an entrepreneur, a catalyst, and a people connector_dan.md",
+        "excerpt": "Treat it like a scientist studying yourself... What is a mini experiment that could put me into that context and see if that hypothesis proves to be true?"
+      },
+      "persona_passage": "I like to treat things like an experiment. What's one small thing I could try today, and what would I learn from it?",
+      "removed": [],
+      "usage_count": 0,
+      "notes": "New in v3. The second sentence compresses Dan's 'mini experiment' question."
+    },
+    {
+      "id": "golden-handcuffs",
+      "kind": "story-about-someone-else",
+      "themes": [
+        "trapped",
+        "change"
+      ],
+      "best_for": [
+        "change",
+        "letting go"
+      ],
+      "avoid_for": [
+        "sleep",
+        "gratitude"
+      ],
+      "source": {
+        "file": null,
+        "excerpt": null
+      },
+      "persona_passage": null,
+      "removed": [],
+      "usage_count": 0,
+      "notes": "Was 'client-dentists'. No source passage found in the speech transcripts, so it is retired until one turns up.",
+      "usable": false
     }
   ]
 }
